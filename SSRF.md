@@ -30,6 +30,12 @@
 * [SSRF to read AWS metaData at https://█████/ \[HtUS\]](https://hackerone.com/reports/1624140)
 * [SSRF on █████████ Allowing internal server data access](https://hackerone.com/reports/326040)
 * [The Unusual Case of Status code- 301 Redirection to AWS Security Credentials Compromise](https://logicbomb.medium.com/the-unusual-case-of-open-redirection-to-aws-security-credentials-compromise-59acc312f02b)
+* 2018 - [Slack - TURN server allows TCP and UDP proxying to internal network, localhost and meta-data services](https://hackerone.com/reports/333419) (unrestricted XOR-PEER-ADDRESS proxying to AWS EC2 metadata)
+* 2018 - [DuckDuckGo - SSRF vulnerability on proxy.duckduckgo.com (access to metadata server on AWS)](https://hackerone.com/reports/395521) (image_host parameter SSRF fetching AWS EC2 metadata)
+* 2019 - [Omise - SSRF in webhooks leads to AWS private keys disclosure](https://hackerone.com/reports/508459) (webhook SSRF reaching aws-opsworks-ec2-role metadata)
+* 2021 - [Concrete CMS - SSRF mitigation bypass using DNS Rebind attack](https://hackerone.com/reports/1369312) (CVE-2021-22969, DNS rebinding bypass of link-local blocklist to fetch AWS IAM credentials)
+* September 2025 - [Wiz - IMDS Abused: Hunting Rare Behaviors to Uncover Exploits](https://www.wiz.io/blog/imds-anomaly-hunting-zero-day) (in-the-wild CVE-2025-51591 Pandoc HTML-to-PDF SSRF querying AWS IMDS)
 * February 2026 - [Accessing $6 million worth of private key by a Web2 issue on SocialFi](https://x.com/0xaudron/status/2023323361309605941) (SSRF in OpenGraph endpoint to IMDS role credentials, wallet private keys found in CloudWatch Logs)
+* April 2026 - [Sysdig - CVE-2026-33626: How Attackers Exploited LMDeploy LLM Inference Engines in 12 Hours](https://www.sysdig.com/blog/cve-2026-33626-how-attackers-exploited-lmdeploy-llm-inference-engines-in-12-hours) (in-the-wild image_url SSRF probing AWS IMDS)
 
 For more about this attack, please see [Hacking the Cloud - Steal EC2 Metadata Credentials via SSRF](https://hackingthe.cloud/aws/exploitation/ec2-metadata-ssrf/)
