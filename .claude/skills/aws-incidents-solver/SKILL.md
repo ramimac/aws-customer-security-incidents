@@ -1,388 +1,174 @@
 ---
 name: aws-incidents-solver
-description: Solve open GitHub issues in the aws-customer-security-incidents repository. Use this skill when the user asks to address, solve, fix, or work on an issue number, or when they mention adding incidents, threat actors, or security research to this catalog. Triggers on phrases like "address issue #X", "solve issue", "add this incident", or "work on the backlog".
+description: Solve open GitHub issues and add catalog entries in the aws-customer-security-incidents repository. Use when the user asks to address, solve, triage, or work on an issue number or backlog, or asks to add an AWS security incident, vendor case study, threat actor, key-leak study, SSRF writeup, disclosure, or industry report to the catalog. Triggers on phrases like "address issue #X", "solve issue", "work on the backlog", or "add this incident".
 ---
 
-# AWS Customer Security Incidents Issue Solver
+# AWS Customer Security Incidents Solver
 
-This skill guides the process of resolving GitHub issues in the ramimac/aws-customer-security-incidents repository by researching security incidents and adding them to the appropriate catalog files.
+Research publicly disclosed AWS customer security incidents, threat actors, and cloud security research, and add verified entries to the `ramimac/aws-customer-security-incidents` catalog.
 
-## Repository Context
+## Catalog Files & Scope
 
-This is a documentation repository cataloging publicly disclosed AWS customer security incidents. It contains markdown tables tracking:
-- **README.md**: Main incident catalog (customer incidents + vendor-reported case studies)
-- **ACTORS.md**: Threat actors and their tools/techniques
-- **KEYLEAKS.md**: Research identifying bulk AWS credential leaks
-- **SSRF.md**: SSRF exploits targeting AWS environments
-- **DISCLOSURE.md**: Responsible disclosure incidents
-- **REPORTS.md**: Industry "state of the cloud" security report takeaways
+### Target File Matrix
 
-## Issue Resolution Workflow
+| File | What Belongs Here | Format | Ordering |
+|------|-------------------|--------|----------|
+| **README.md** (main table) | Named customer AWS security incidents | Table: `Name \| Date \| Root Cause \| Escalation Vector(s) \| Impact \| Link to details` | Chronological (oldest first) |
+| **README.md** (vendor table) | Anonymized vendor-reported IR case studies | Table: `Report \| Date \| Root Cause \| Escalation or Persistence Vector(s) \| Impact \| Link to details` | Chronological (oldest first) |
+| **ACTORS.md** | Threat actors/malware targeting AWS | Table: `Name \| Vectors \| Reports` | Alphabetical by actor name |
+| **KEYLEAKS.md** | Research identifying bulk AWS credential leaks | Table: `Date \| Leak \| Reference` | Chronological (oldest first) |
+| **SSRF.md** | SSRF exploits targeting AWS / IMDS | **Bulleted list** (not a table): `* Month YYYY - [Title](url) (summary)` | Chronological among dated entries, above the closing footer |
+| **DISCLOSURE.md** | Responsible/coordinated disclosures, bug bounties, individual compromises, attack chains with no breach | Table: `Date \| Vulnerability \| Reference` | Chronological (oldest first) |
+| **REPORTS.md** | Industry "state of the cloud" report takeaways | Table: `Report \| Takeaways` (`Org: [Title](url)`) | Chronological by report date |
+| **USAGES.md** | Talks, podcasts, blogs, and papers citing this repo | Categorized bullet lists (`Talks`, `Podcasts`, `Blogs`, `Research & Whitepapers`) | Reverse-chronological within section |
 
-### Step 1: Fetch the Issue
+An issue often spans multiple files—for example, a new incident in `README.md` AND a new (or updated) threat actor in `ACTORS.md`.
 
+### Scope & Exclusions
+
+- **Excluded from `README.md`**: Plain exposed data stores (e.g., publicly accessible S3 buckets, open managed/hosted databases) without a broader compromise or exploitation chain. These are explicitly out of scope per `README.md`.
+- **Excluded from `DISCLOSURE.md`**: Routine reports of individual accounts cryptomined via leaked credentials.
+- **Unknown root cause**: Known root cause is preferred, but notable confirmed AWS compromises with an undisclosed root cause (`Unknown`) are still cataloged.
+- **Multi-cloud incidents**: Include when AWS involvement is confirmed; note the multi-cloud scope in the entry where relevant.
+
+---
+
+## Workflow
+
+### Step 1: Intake & Deduplication
+
+**Issue-driven:**
 ```bash
-gh issue view <NUMBER> --repo ramimac/aws-customer-security-incidents
+# Single issue — always include --comments for follow-up sources and prior triage notes
+gh issue view <NUMBER> --comments --repo ramimac/aws-customer-security-incidents
+
+# Backlog triage — skip issues already labeled pending-details unless asked to re-check
+gh issue list --repo ramimac/aws-customer-security-incidents --state open --limit 50
 ```
 
-The issue contains:
-- **Title**: Short name describing the incident/actor/research
-- **Body**: One or more source URLs to research
+**Direct addition (no issue):** Use the user-provided incident name, actor, or URLs.
 
-### Step 2: Research the Sources
+**Check for duplicates before researching deeply:**
+- Search the relevant catalog file(s) (`README.md`, `ACTORS.md`, `KEYLEAKS.md`, `SSRF.md`, `DISCLOSURE.md`, `REPORTS.md`) for the victim, actor (including aliases), CVE, or report title.
+- If an entry already exists: decide whether the new source **updates** it (e.g., upgrades a Tier 3 news link to a Tier 1 victim postmortem, fills in a previously `Unknown` root cause, or appends new actor TTPs/reports) or is a **true duplicate** (inform the user; do not add a duplicate row).
 
-1. **Fetch the primary source** from the issue body using WebFetch to extract:
-   - Date of incident
-   - Root cause / attack vector
+### Step 2: Research & Source Selection
+
+1. **Fetch the primary source(s)** from the issue body/comments and extract:
+   - Incident/disclosure date
+   - Root cause / initial access vector (include CVEs when known)
    - Escalation or persistence vectors
-   - Impact (data stolen, services abused, etc.)
-   - Threat actor name (if known)
-   - AWS services involved
+   - Quantified impact (records, data volume, financial loss, services abused)
+   - Threat actor name and known aliases
+   - Specific AWS services or artifacts involved
 
-2. **Search for additional sources** using WebSearch to find better citations
+2. **Handle blocked or ephemeral URLs:**
+   - **403 / paywalled news**: Search for the same story on other outlets and follow links to the original disclosure or research post.
+   - **X / Twitter (`x.com`, `twitter.com`)**: Try `https://web.archive.org/web/<url>`, nitter mirrors, or search for the researcher's name + topic to find a blog post or writeup.
+   - If no source can be accessed, treat as insufficient evidence (Step 3).
 
-3. **Verify AWS involvement** (see AWS Verification below)
+3. **Always search for a higher-tier source** when the issue links to Tier 3 news coverage (news articles usually cite or name the original disclosure or researcher):
 
-4. **Cross-reference details** across sources - flag conflicts (see Source Conflict Detection below)
+| Tier | Source Type | Examples |
+|------|-------------|----------|
+| **Tier 1 (Best)** | Original victim disclosure, regulatory filing, court doc | Company security blog/bulletin, post-incident report, state AG breach letters (`dojmt.gov`, `oag.ca.gov`, `mass.gov`), FTC complaints, PDPC decisions |
+| **Tier 2** | Primary security research & government advisories | Wiz, Unit 42, Sysdig, CrowdStrike, Mandiant / Google Cloud, Datadog Security Labs, SentinelOne, Permiso, Expel, Cado, Aqua, Lacework, Rapid7, Sygnia, TruffleSecurity, AWS Security Blog, CISA, academic/conference papers |
+| **Tier 3 (Fallback)** | Tech/security journalism | The Register, The Record, BleepingComputer, TechCrunch, SecurityWeek, Krebs on Security, Wired, Ars Technica |
 
-5. **Select the best citation** using the source hierarchy below
+- Prefer earlier publication dates (often the original reporter) and greater technical depth (CVEs, specific AWS services, IOCs).
+- Multiple links may be listed comma-separated when a secondary source adds meaningful detail (e.g., victim notice + technical analysis).
 
-## AWS Verification
+### Step 3: Verify AWS Involvement, Scope & Source Consistency
 
-This repository specifically catalogs AWS customer incidents. Before adding an entry, confirm AWS involvement.
+Do not add an entry until all three checks pass.
 
-### Explicit AWS Evidence (clear to proceed)
-- Direct mention of "AWS", "Amazon Web Services"
-- AWS account compromise mentioned
-- AWS console or CLI access referenced
+#### A. AWS Verification
 
-### Implicit AWS Evidence (acceptable)
-Look for AWS-specific services or terminology:
+Confirm AWS was actually involved—do not assume "cloud" means AWS.
 
-| Category | AWS Services/Terms |
-|----------|-------------------|
-| Compute | EC2, Lambda, ECS, EKS, Fargate, Lightsail |
-| Storage | S3, EBS, EFS, Glacier |
-| Database | RDS, DynamoDB, Redshift, DocumentDB, Aurora |
-| Identity | IAM, Cognito, STS, SSO, Identity Center |
-| Secrets | Secrets Manager, KMS, Parameter Store |
-| Network | VPC, CloudFront, Route 53, API Gateway |
-| Mail | SES, SNS |
-| Container | ECR |
-| Metadata | IMDS, 169.254.169.254 |
+- **Explicit evidence (sufficient):** Direct mention of AWS / Amazon Web Services, AWS account/console/CLI compromise, or AWS GovCloud.
+- **Uniquely AWS services/artifacts (sufficient):**
+  - Compute/Containers: `EC2`, `Lambda`, `ECS`, `EKS`, `Fargate`, `Lightsail`, `ECR`, `AMI`
+  - Storage/DB: `S3` *(verify it is AWS S3, not an S3-compatible service like MinIO/R2)*, `EBS`, `EFS`, `Glacier`, `RDS`, `DynamoDB`, `Redshift`, `DocumentDB`, `Aurora`
+  - Identity/Security/Management: `IAM` (`AKIA*`/`ASIA*` keys, `arn:aws:` ARNs, IAM Identity Center), `Cognito`, `STS`, `CloudTrail`, `CloudWatch`, `CloudFormation`, `GuardDuty`, `SSM` (Systems Manager), `Parameter Store`
+  - Network/Messaging/AI: `CloudFront`, `Route 53`, `SES`, `SNS`, `Bedrock`, `SageMaker`, `~/.aws/`
+- **Ambiguous / multi-cloud terms (require corroborating AWS context):** `VPC`, `KMS`, `SSO`, `Secrets Manager`, `API Gateway`, `IMDS` / `169.254.169.254` (GCP, Azure, and other clouds also use these). Confirm AWS explicitly before accepting.
 
-Also acceptable: References to "cloud credentials" with context suggesting AWS (e.g., company known to use AWS, ~/.aws/ paths, AKIA* access key patterns)
+#### B. Source Conflict & Claim Verification
 
-### No AWS Evidence Found
+Cross-reference incident date, root cause, impact numbers, and actor attribution across sources:
 
-If sources don't confirm AWS involvement:
+- **Threat actor claims vs. verified facts:** Treat threat-actor data-volume and root-cause claims skeptically. Prefer official victim statements, regulatory filings, and technical analyses. When only actor claims exist, qualify clearly (e.g., `"17TB claimed"`, `"alleged..."`, `"~400K"`).
+- **Minor discrepancies (proceed carefully):** Same-month date differences → use most authoritative source. Differing impact estimates → prefer official/verified figures and qualify actor claims.
+- **Major conflicts (stop and flag):** Material disagreement on root cause, AWS involvement, or whether a breach occurred.
 
-1. **Add the `pending-details` label:**
-```bash
-gh issue edit <NUMBER> --repo ramimac/aws-customer-security-incidents --add-label "pending-details"
-```
+#### C. Gate Outcomes (When NOT to Add)
 
-2. **Comment asking for clarification:**
-```bash
-gh issue comment <NUMBER> --repo ramimac/aws-customer-security-incidents --body "Unable to confirm AWS involvement from the provided sources. The sources mention [what they do mention - e.g., 'cloud infrastructure' or 'Azure']. Can you provide additional context or sources confirming this incident involved AWS?"
-```
+If **AWS involvement cannot be confirmed**, **sources materially conflict**, or **the source is inaccessible**:
+1. Check existing issue comments first to avoid posting a duplicate note.
+2. Add the `pending-details` label and post a concise comment stating what was checked and what is needed:
+   ```bash
+   gh issue edit <NUMBER> --repo ramimac/aws-customer-security-incidents --add-label "pending-details"
+   gh issue comment <NUMBER> --repo ramimac/aws-customer-security-incidents --body "<concise explanation of missing AWS evidence, conflict, or inaccessible source>"
+   ```
+3. Stop without editing catalog files and report findings to the user.
 
-3. **Do not add the entry** - stop here and inform the user
+If **out of scope** (e.g., plain public S3 bucket leak or open database with no broader compromise):
+- Do not add to `README.md`. Report to the user and recommend closing as out of scope (or re-routing if it fits another file such as `DISCLOSURE.md` or `KEYLEAKS.md`).
 
-### Multi-Cloud Incidents
-Some incidents span multiple cloud providers. If AWS is one of several affected:
-- Still add the entry if AWS-specific details exist
-- Note the multi-cloud nature in the entry if relevant
+### Step 4: Edit the Catalog File(s)
 
-## Source Conflict Detection
+Follow existing conventions in the target file:
 
-Do not parrot unverified claims. Cross-reference key details across sources and flag discrepancies.
+- **Date format**:
+  - `README.md` (both tables), `KEYLEAKS.md`, `DISCLOSURE.md`: `YYYY, Month` with full month name (e.g., `2026, October`). For `README.md` incidents, use the incident occurrence date (or disclosure date if occurrence is unknown). For case studies/studies/disclosures, use the publication/disclosure date.
+  - `SSRF.md`: `* Month YYYY - [Title](url) (concise technical summary)` (or `* YYYY - ...` if month is unknown).
+- **Ordering**: Always insert in the proper chronological or alphabetical position—never blindly append to the end of a table.
+- **URLs**: Use verified, canonical live URLs. Use `web.archive.org` or `archive.ph` only when the original is dead, paywalled, or ephemeral (e.g., defaced site, social post)—and verify any archive URL before linking it.
+- **Style & tone**: Keep cells concise, factual, and neutral (blameless postmortem tone). Match the density of recent rows.
+- **Markdown table safety**:
+  - Escape literal pipe characters inside cells as `\|` (e.g., `[Sentinel Labs - Dissecting AlienFox \| ...](url)`).
+  - Match the exact column count of the table header.
+  - Use `N/A` when a column does not apply (e.g., no escalation vector) and `Unknown` when undisclosed.
+- **Updating existing entries**:
+  - In `ACTORS.md`, merge new aliases (`ActorA / ActorB`), expand `Vectors`, and append new links to `Reports` rather than creating a duplicate row.
+  - In `README.md`, upgrade news links to victim disclosures or fill in `Unknown` fields when authoritative follow-ups emerge.
 
-### Details to Verify Across Sources
-- **Date of incident** - Sources may report discovery date vs. actual breach date
-- **Root cause** - Early reports often speculate; later sources may have accurate details
-- **Impact numbers** - Threat actor claims vs. company statements often differ significantly
-- **Threat actor attribution** - May be disputed or unconfirmed
+### Step 5: Verify & Commit
 
-### When Sources Conflict
+1. Review `git diff` to verify:
+   - Correct chronological / alphabetical placement
+   - Valid markdown table syntax (matching column count, escaped `\|`, no stray characters)
+   - Accurate dates, CVEs, service names, and verified URLs
 
-**Minor discrepancies** (proceed with caution):
-- Slightly different dates (same month) → Use the most authoritative source's date
-- Different impact estimates → Use company's official statement if available, or note "claimed" for threat actor statements
-
-**Major conflicts** (flag for manual review):
-If sources materially disagree on root cause, AWS involvement, or impact:
-
-1. **Comment on the issue with findings:**
-```bash
-gh issue comment <NUMBER> --repo ramimac/aws-customer-security-incidents --body "Found conflicting information across sources:
-
-**[Detail in conflict]:**
-- Source A ([url]): [claim]
-- Source B ([url]): [claim]
-
-Flagging for manual review before adding entry."
-```
-
-2. **Add the `pending-details` label**
-
-3. **Do not add the entry** - inform the user of the conflict
-
-### Threat Actor Claims vs. Verified Facts
-
-Be especially skeptical of:
-- Data volume claims from threat actors (often inflated)
-- Root cause claims from threat actors (may be fabricated)
-- "Exclusive" details from news outlets citing anonymous sources
-
-Prefer:
-- Official company statements
-- Technical analysis from security researchers who examined evidence
-- Court documents, regulatory filings, breach notifications
-
-When only threat actor claims exist, use language like:
-- "Threat actor claims..." in impact column
-- "Alleged [root cause]" if unverified
-- Add note: details unverified by victim or researchers
-
-## Source Selection Hierarchy
-
-Always cite the most authoritative source available. When multiple sources exist, prefer higher tiers. Compare publish dates - earlier publication often indicates the original source.
-
-### Tier 1: Original Victim Reports (ALWAYS PREFER)
-The victim's own disclosure is the gold standard. Look for:
-- **Company security blogs**: `company.com/blog/security-incident`
-- **Official security bulletins**: `/security-bulletins/`, `/security-response/`
-- **Newsroom security updates**: `/newsroom/security-update`
-- **Breach notification letters**: State AG offices (e.g., `dojmt.gov`, `oag.ca.gov`)
-
-Examples from repo: Cloudflare's incident blog, Uber's newsroom, HPE Aruba's security bulletin, TinaCloud's disclosure, Kiln's post-incident report
-
-### Tier 2: Security Research Organizations
-Primary research with technical depth. These orgs investigate and publish original analysis:
-
-| Organization | Domain | Specialty |
-|--------------|--------|-----------|
-| Wiz | wiz.io/blog | Cloud security research |
-| Unit42 / Palo Alto | unit42.paloaltonetworks.com | Threat intelligence |
-| Sysdig | sysdig.com/blog | Container/cloud threats |
-| CrowdStrike | crowdstrike.com/blog | Threat actors, IR |
-| Mandiant / Google Cloud | mandiant.com, services.google.com | APT research, M-Trends |
-| Datadog Security Labs | securitylabs.datadoghq.com | Cloud attack analysis |
-| SentinelOne | sentinelone.com/labs | Malware, threat actors |
-| Permiso | permiso.io/blog | Cloud identity attacks |
-| Expel | expel.com/blog | IR case studies |
-| Cado Security | cadosecurity.com | Cloud forensics |
-| AWS Security Blog | aws.amazon.com/blogs/security | AWS-specific guidance |
-| CISA | cisa.gov | Advisories, joint alerts |
-
-Also valuable: Aqua Security, Lacework, Rapid7, Kroll, academic papers (DEFCON, Usenix, NDSS)
-
-### Tier 3: News Coverage (LEAST PREFERRED)
-News outlets report on incidents but rarely add technical depth. Only use when Tier 1/2 unavailable:
-- BleepingComputer, The Record, The Register, TechCrunch, Wired, Ars Technica, CyberNews
-
-**If the issue links to news coverage, always search for a better source.** The news article often cites or links to the original - find it.
-
-### Source Selection Decision Tree
-
-```
-1. Does victim have an official disclosure?
-   YES → Use it (Tier 1)
-   NO  → Continue
-
-2. Did a security research org publish analysis?
-   YES → Use the most detailed one (Tier 2)
-   NO  → Continue
-
-3. Is news coverage the only option?
-   YES → Use it, but note uncertainty in root cause if details are vague
-```
-
-### Comparing Multiple Sources
-
-When you find multiple sources:
-- **Check publish dates**: Earlier often = original source
-- **Compare technical depth**: Prefer sources with CVEs, specific AWS services, IOCs
-- **Look for citations**: News articles often cite the real source - follow the chain
-- **Prefer archived URLs**: Use web.archive.org or archive.ph for link longevity
-
-### Step 3: Determine Target File(s)
-
-Based on the issue title, labels, and content:
-
-| Indicator | Target File |
-|-----------|-------------|
-| General breach/incident | README.md (main table) |
-| Vendor case study (no company name) | README.md (vendor-reported table) |
-| Threat actor/group | ACTORS.md |
-| "KEYLEAKS" in title, bulk credential research | KEYLEAKS.md |
-| SSRF-related | SSRF.md |
-| Responsible disclosure, bug bounty | DISCLOSURE.md |
-| Industry report takeaways | REPORTS.md |
-
-Often an incident involves both a new entry AND a new threat actor - add to multiple files when appropriate.
-
-### Step 4: Add Entries
-
-#### README.md Incidents Table
-```
-| Name | Date | Root Cause | Escalation Vector(s) | Impact | Link to details |
-```
-- **Date format**: `YYYY, Month` (e.g., `2026, February`)
-- **Root cause**: Be specific (e.g., "Unpatched React2Shell vulnerability (CVE-2025-55182)")
-- **Escalation**: How attacker pivoted (e.g., "AWS Secrets Manager, Redshift accessed")
-- **Impact**: What was compromised (e.g., "2GB data including ~400K user profiles")
-- **Links**: Prefer archived URLs; use most authoritative/detailed source
-- **Position**: Add chronologically by date
-
-#### ACTORS.md Threat Actors Table
-```
-| Name | Vectors | Reports |
-```
-- **Name**: Threat actor/group name
-- **Vectors**: Attack methods (e.g., "Exploit unpatched vulnerabilities, data exfiltration")
-- **Reports**: Links to threat intelligence reports
-- **Position**: Add alphabetically by name
-
-#### KEYLEAKS.md Research Table
-```
-| Date | Leak | Reference |
-```
-
-#### Other files follow similar patterns - read the existing entries for format.
-
-### Step 5: Commit
-
-Format: `Fixes #<issue>: <short description>`
+2. **One commit per issue**: Always create a separate commit for each issue—even when working through a batch. GitHub reliably auto-closes issues only with single-issue `Fixes #<NUMBER>` commits, and separate commits remain cleanly revertible.
 
 ```bash
+# Issue-driven commit
 git add <files>
-git commit -m "$(cat <<'EOF'
-Fixes #<NUMBER>: <Short Description>
+git commit -m "Fixes #<NUMBER>: <short description>"
 
-Co-Authored-By: Claude <assistant>
-EOF
-)"
+# Direct addition (no GitHub issue)
+git add <files>
+git commit -m "Add <short description>"
 ```
 
-- Single-line subject when possible
-- `Fixes #` auto-closes the issue when merged
-- Include all changed files in one commit
-
-## Research Tips
-
-- **Always search for better sources** - if the issue links to news, search for victim disclosure or research org analysis
-- If the primary source returns 403/blocked, search for the same story on other outlets
-- Check if threat actors mentioned are already in ACTORS.md before adding
-- For new threat actors, search for additional context on their TTPs and other attacks
-- Government/enterprise breaches often have multiple news sources - cross-reference for accuracy
-- Look for CVE numbers, specific AWS services, and quantified impact data
-- When citing research orgs, prefer the org that discovered/reported the incident first
-
-## Example
-
-**Issue #288**: "LexisNexis" with BleepingComputer URL (news - Tier 3)
-
-**Source research**:
-1. BleepingComputer article returned 403
-2. Searched for additional sources, found:
-   - The Register (news, but more technical detail)
-   - The Record (news)
-   - CyberPress (news)
-3. No victim disclosure found (LexisNexis had no public blog post)
-4. No Tier 2 research org coverage yet
-5. **Selected**: The Register - most technical depth among available news sources
-
-**AWS Verification**: ✅ CONFIRMED
-- Explicit: "AWS infrastructure" mentioned in The Register
-- Implicit: Redshift tables, VPC databases, AWS Secrets Manager all referenced
-- Multiple sources consistent on AWS involvement
-
-**Source Conflict Check**:
-- Date: Consistent (February 2026 across sources)
-- Root cause: Consistent (CVE-2025-55182, React2Shell)
-- Impact: **Minor conflict** - Threat actor claims 2GB, company says "limited servers with legacy data"
-  - Resolution: Used "2GB data" as factual size, noted user count from threat actor claim with "~"
-
-**Research found**:
-- Date: February 2026
-- Root cause: CVE-2025-55182 (React2Shell) - unpatched React container
-- Escalation: AWS Secrets Manager (53 secrets), 536 Redshift tables, 430+ VPC database tables
-- Impact: 2GB data, ~400K user profiles including .gov accounts
-- Threat actor: FulcrumSec (new, not in ACTORS.md)
-
-**Result**: Added entry to README.md AND FulcrumSec to ACTORS.md, single commit.
+Do not push to remote unless the user asks.
 
 ---
 
-## Example: Insufficient AWS Evidence
+## Examples
 
-**Issue #XXX**: "Acme Corp Breach" with TechCrunch URL
+### Confirmed Multi-File Resolution
 
-**Source research**:
-1. TechCrunch mentions "cloud infrastructure" but no specific provider
-2. Searched for additional sources - no AWS confirmation
-3. Company statement says "third-party cloud services" - ambiguous
+**Issue #288**: `"LexisNexis"` linking to a BleepingComputer article (Tier 3).
+- **Research**: Primary URL returned 403. Searched for alternatives; no official victim blog post or Tier 2 research report existed yet. Selected *The Register* (most technical depth among Tier 3 sources).
+- **Verification**: Confirmed AWS (`"AWS infrastructure"`, Redshift, VPC databases, AWS Secrets Manager). Minor impact discrepancy (actor claimed 2GB / ~400K profiles vs. company calling it "limited servers with legacy data") → noted factual size and qualified user count with `~`.
+- **Edits**: Inserted chronologically (`2026, February`) in `README.md`; checked `ACTORS.md` for `FulcrumSec` (not present) and inserted alphabetically.
+- **Commit**: Single commit touching both `README.md` and `ACTORS.md`: `Fixes #288: LexisNexis breach and FulcrumSec threat actor`.
 
-**AWS Verification**: ❌ NOT CONFIRMED
-- No explicit AWS mention
-- No implicit AWS services referenced
-- Could be Azure, GCP, or other provider
+### Insufficient AWS Evidence
 
-**Action taken**:
-```bash
-gh issue edit XXX --add-label "pending-details"
-gh issue comment XXX --body "Unable to confirm AWS involvement..."
-```
-
-**Result**: Entry NOT added. User informed to provide AWS-confirming sources.
-
----
-
-## Lessons Learned
-
-### Chronological Ordering
-
-**Entries must be inserted in chronological order, not appended to the end of tables.**
-
-- README.md incidents: Order by date (oldest first)
-- DISCLOSURE.md: Order by date (oldest first)
-- ACTORS.md: Order alphabetically by threat actor name
-- REPORTS.md: Order chronologically by report date
-
-When adding an entry, find the correct position based on the date/name and insert there. Do not simply append to the last row.
-
-### Twitter/X Sources
-
-Twitter/X URLs are often inaccessible. When an issue links to `x.com` or `twitter.com`:
-
-1. Try nitter mirrors: `https://nitter.net/username/status/ID`
-2. Try archive.org: `https://web.archive.org/web/https://x.com/...`
-3. Search for the researcher's name + topic to find blog posts or other coverage
-4. If still inaccessible, add `pending-details` label and ask for alternative sources
-
-### One Commit Per Issue
-
-**Always create a separate commit for each issue**, even when processing multiple issues in a batch.
-
-- GitHub reliably auto-closes issues when `Fixes #<NUMBER>` appears in a single-issue commit
-- Batch commits with `Fixes #1, #2, #3` often fail to close all referenced issues
-- Separate commits also make it easier to revert individual changes if needed
-
-```bash
-# Correct: One commit per issue
-git add README.md ACTORS.md
-git commit -m "Fixes #281: Sysdig AI-assisted intrusion case"
-
-git add ACTORS.md
-git commit -m "Fixes #282: TeamPCP threat actor"
-```
-
-### Updating Existing Entries
-
-When new research expands on an existing threat actor:
-
-- Check ACTORS.md first to see if the actor already exists
-- Update the existing row with new TTPs and additional report links rather than creating a duplicate
-- Example: TraderTraitor already existed; added new Ctrl-Alt-Intel report link and expanded vectors
+**Issue #XXX**: `"Acme Corp Breach"` linking to a TechCrunch article mentioning only `"cloud infrastructure"`.
+- **Research**: Checked company notice (`"third-party cloud services"`) and secondary coverage—no explicit AWS mention or AWS-specific services found.
+- **Action**: Confirmed no prior `pending-details` comment existed, labeled `pending-details`, commented explaining that sources only reference generic cloud infrastructure and asking for AWS-confirming sources, and stopped without modifying catalog files.
