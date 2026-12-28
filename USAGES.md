@@ -11,7 +11,7 @@ A follow up talk was given at OWASP DevSlop in May 2022. [video](https://www.you
 * Nick Jones, AWS Meetup Copenhagen June 2023: [Avoiding Security Breaches in AWS](https://www.nojones.net/assets/slides/withsecure_avoiding-security-breaches-in-aws_2023-06-01%20copy.pdf)
 * Nick Jones, Telia Digital Hub 2023: [How to Avoid Security Breaches in the Cloud](https://www.nojones.net/assets/slides/withsecure_avoiding-security-breaches-in-the-cloud-2023-11-09.pdf)
 * Christopher Doman, SANS DFIR Summit 2023: [A New Perspective on Resource-Level Cloud Forensics](https://www.slideshare.net/slideshow/a-new-perspective-on-resourcelevel-cloud-forensics/259640162)
-PAUL SCHWARZENBERGER, DevSecOps London October 2023: [ROAD TO IAM ZERO](https://www.celidor.co/uploads/2/8/8/5/28854267/road_to_iam_zero.pdf)
+* PAUL SCHWARZENBERGER, DevSecOps London October 2023: [ROAD TO IAM ZERO](https://www.celidor.co/uploads/2/8/8/5/28854267/road_to_iam_zero.pdf)
 * Rami McCarthy, OWASP DevSlop: [Learning from AWS (Customer) Security Incidents [2022]](https://speakerdeck.com/ramimac/learning-from-aws-customer-security-incidents-2022), [video](https://www.youtube.com/watch?v=JBUgAXvcObU)
 * Chandrapal Badshah, 2022: [Automating Cloud Security AWS Edition](https://badshah.io/talks/slides/2022-10-12-Automating-Cloud-Security-AWS.pdf)
 * Christophe Tafani-Dereeper, SANS Now2Cyber Summit 2022: [Fantastic AWS Hacks and Where to Find Them](https://docs.google.com/presentation/d/1WIg9Zctp7emuEgnehArUEwvkHSpC6JOi7ojejMX6L_s/edit#slide=id.g11aa1ea64ff_8_0)
@@ -30,7 +30,7 @@ PAUL SCHWARZENBERGER, DevSecOps London October 2023: [ROAD TO IAM ZERO](https://
 * Chris Farris, 2023: [breaches.cloud](https://www.breaches.cloud/news/welcome/)
 * Nick Jones, 2022: [A Review of the AWS Security Model](https://www.nojones.net/posts/a-review-of-the-aws-security-maturity-model)
 * Datadog, 2022: [A retrospective on public cloud breaches of 2022, with Rami McCarthy and Houston Hopkins](https://securitylabs.datadoghq.com/articles/public-cloud-breaches-2022-mccarthy-hopkins/)
-*  Christophe Tafani-Dereeper, 2021: [Cloud Security Breaches and Vulnerabilities: 2021 in Review](https://blog.christophetd.fr/cloud-security-breaches-and-vulnerabilities-2021-in-review/)
+* Christophe Tafani-Dereeper, 2021: [Cloud Security Breaches and Vulnerabilities: 2021 in Review](https://blog.christophetd.fr/cloud-security-breaches-and-vulnerabilities-2021-in-review/)
 
 ## Research & Whitepapers
 
