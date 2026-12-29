@@ -52,6 +52,7 @@ FULL_MONTHS = {
 
 CATALOG_FILES = [
     "README.md",
+    "CASESTUDIES.md",
     "ACTORS.md",
     "KEYLEAKS.md",
     "SSRF.md",
@@ -60,9 +61,7 @@ CATALOG_FILES = [
     "USAGES.md",
 ]
 
-OPTIONAL_CATALOG_FILES = [
-    "CASESTUDIES.md",
-]
+OPTIONAL_CATALOG_FILES: list[str] = []
 
 CHRONO_DATE_COL = {
     "README.md": 1,
