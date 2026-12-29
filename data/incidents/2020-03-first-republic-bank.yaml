@@ -1,0 +1,11 @@
+id: 2020-03-first-republic-bank
+name: First Republic Bank
+date: 2020-03
+order: 2
+summary:
+  root_cause: Fired employee incompletely offboarded
+  escalation: N/A
+  impact: System interruption
+sources:
+- title: First Republic Bank
+  url: https://www.breaches.cloud/incidents/first-republic/

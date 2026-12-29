@@ -1,0 +1,13 @@
+id: 2026-03-carecloud
+name: CareCloud
+date: 2026-03
+order: 1
+summary:
+  root_cause: Unknown
+  escalation: AWS environment accessed
+  impact: 3.75M individuals' medical, financial, and identity data
+sources:
+- title: Breach Notification
+  url: https://www.mass.gov/doc/2026-1225-carecloud-inc/download
+- title: TechCrunch
+  url: https://techcrunch.com/2026/08/19/carecloud-confirms-3-7m-patients-had-their-medical-records-stolen-in-data-breach/

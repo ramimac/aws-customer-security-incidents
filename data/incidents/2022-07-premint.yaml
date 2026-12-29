@@ -1,0 +1,11 @@
+id: 2022-07-premint
+name: PREMINT
+date: 2022-07
+order: 1
+summary:
+  root_cause: S3 global write access
+  escalation: Unknown
+  impact: NFT Theft (supply chain)
+sources:
+- title: Full Analysis of the PREMINT Attack Incident
+  url: https://www.chaincatcher.com/en/article/2076680

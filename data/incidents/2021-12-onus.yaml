@@ -1,0 +1,11 @@
+id: 2021-12-onus
+name: Onus
+date: 2021-12
+order: 3
+summary:
+  root_cause: Log4Shell vulnerability in Cyclos server
+  escalation: AmazonS3FullAccess creds (and DB creds) in Cyclos config
+  impact: 2 million ONUS users’ information including EKYC data, personal information, and password hash was leaked.
+sources:
+- title: The attack on ONUS – A real-life case of the Log4Shell vulnerability
+  url: https://cystack.net/research/the-attack-on-onus-a-real-life-case-of-the-log4shell-vulnerability

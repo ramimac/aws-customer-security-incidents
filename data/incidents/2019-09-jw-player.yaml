@@ -1,0 +1,11 @@
+id: 2019-09-jw-player
+name: JW Player
+date: 2019-09
+order: 1
+summary:
+  root_cause: Weave Scope (publicly exposed), RCE by design
+  escalation: N/A
+  impact: Cryptojacking
+sources:
+- title: How A Cryptocurrency Miner Made Its Way onto Our Internal Kubernetes Clusters
+  url: https://web.archive.org/web/20210828044334/https://medium.com/jw-player-engineering/how-a-cryptocurrency-miner-made-its-way-onto-our-internal-kubernetes-clusters-9b09c4704205

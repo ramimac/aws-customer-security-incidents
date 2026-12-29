@@ -1,0 +1,11 @@
+id: 2018-02-tesla
+name: Tesla
+date: 2018-02
+order: 2
+summary:
+  root_cause: Globally exposed Kubernetes console, Pod with AWS credentials
+  escalation: N/A
+  impact: Cryptojacking
+sources:
+- title: 'Hack Brief: Hackers Enlisted Tesla''s Public Cloud to Mine Cryptocurrency'
+  url: https://www.wired.com/story/cryptojacking-tesla-amazon-cloud/

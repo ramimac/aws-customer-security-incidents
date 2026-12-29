@@ -1,0 +1,11 @@
+id: 2021-02-sendtech
+name: Sendtech
+date: 2021-02
+order: 1
+summary:
+  root_cause: (Current or former employee) Compromised credentials
+  escalation: Created additional admin account
+  impact: Accessed customer data in S3
+sources:
+- title: PERSONAL DATA PROTECTION COMMISSION Case No. DP-2102-B7884
+  url: https://web.archive.org/web/20220923025502/https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Commissions-Decisions/Decision---Sendtech-Pte-Ltd---220721.ashx?la=en

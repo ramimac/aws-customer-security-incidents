@@ -1,0 +1,11 @@
+id: 2025-03-angelone
+name: AngelOne
+date: 2025-03
+order: 1
+summary:
+  root_cause: Unknown
+  escalation: N/A
+  impact: Data exfiltration
+sources:
+- title: Indian Stock Broker Angel One Discloses Data Breach
+  url: https://www.securityweek.com/indian-stock-broker-angel-one-discloses-data-breach/

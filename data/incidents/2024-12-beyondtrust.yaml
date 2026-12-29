@@ -1,0 +1,11 @@
+id: 2024-12-beyondtrust
+name: BeyondTrust
+date: 2024-12
+order: 1
+summary:
+  root_cause: 0day vulnerability in a 3p application
+  escalation: infrastructure API key to pivot cross-account
+  impact: Customer Instances compromised
+sources:
+- title: BeyondTrust Remote Support SaaS Service Security Investigation
+  url: https://www.beyondtrust.com/remote-support-saas-service-security-investigation

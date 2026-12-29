@@ -1,0 +1,11 @@
+id: 2021-08-myrepublic
+name: MyRepublic
+date: 2021-08
+order: 1
+summary:
+  root_cause: AWS access key exposed via php-info URL, S3 bucket publicly accessible
+  escalation: N/A
+  impact: 79K customers' NRIC/identity documents stolen, extortion
+sources:
+- title: PDPC Decision
+  url: https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/commissions-decisions/decision---myrepublic-ltd---05082022.pdf

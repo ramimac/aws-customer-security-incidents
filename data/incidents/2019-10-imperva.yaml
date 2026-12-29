@@ -1,0 +1,11 @@
+id: 2019-10-imperva
+name: Imperva
+date: 2019-10
+order: 1
+summary:
+  root_cause: “Internal compute instance” globally accessible, “Contained” AWS API key
+  escalation: N/A
+  impact: RDS snapshot stolen
+sources:
+- title: Imperva Security Update
+  url: https://web.archive.org/web/20210620143023/https://www.imperva.com/blog/ceoblog/

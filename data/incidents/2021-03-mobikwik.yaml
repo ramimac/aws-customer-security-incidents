@@ -1,0 +1,13 @@
+id: 2021-03-mobikwik
+name: MobiKwik
+date: 2021-03
+order: 1
+summary:
+  root_cause: Compromised AWS access key, S3 bucket accessed
+  escalation: N/A
+  impact: 99M users' data, 3.5M KYC documents (Aadhaar, PAN), 8.2TB exfiltrated
+sources:
+- title: BankInfoSecurity
+  url: https://www.bankinfosecurity.com/blogs/mobikwik-data-breach-denial-be-nimble-but-so-quick-p-3010
+- title: TechCrunch
+  url: https://techcrunch.com/2021/03/30/mobikwik-investigating-data-breach-after-100m-user-records-found-online/

@@ -1,0 +1,11 @@
+id: 2019-09-malindo-air
+name: Malindo Air
+date: 2019-09
+order: 2
+summary:
+  root_cause: Former employee insider threat
+  escalation: N/A
+  impact: 35 million PII records
+sources:
+- title: 'Malindo Air: Data Breach Was Inside Job'
+  url: https://www.infosecurity-magazine.com/news/malindo-air-data-breach-was-inside/

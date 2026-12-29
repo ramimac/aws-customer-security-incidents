@@ -1,0 +1,11 @@
+id: 2026-03-resolv-labs
+name: Resolv Labs
+date: 2026-03
+order: 4
+summary:
+  root_cause: AWS KMS compromise (suspected Cisco firewall CVE-2026-20131)
+  escalation: KMS signing key access
+  impact: $23-25M stolen via unauthorized USR stablecoin minting
+sources:
+- title: 'Halborn - Explained: The Resolv Hack'
+  url: https://www.halborn.com/blog/post/explained-the-resolv-hack-march-2026

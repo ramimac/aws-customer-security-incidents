@@ -1,0 +1,15 @@
+id: 2022-10-lastpass
+name: Lastpass
+date: 2022-10
+order: 1
+summary:
+  root_cause: Stole source code and accessed development environment via compromised developer account (an IAM User)
+  escalation: Unknown pivot point into production environment. Later compromise of a privileged engineer's personal machine to gain access to decryption keys for stolen data
+  impact: Internal and customer data broadly compromised, including backups of MFA database
+sources:
+- title: Notice of Recent Security Incident
+  url: https://blog.lastpass.com/2022/12/notice-of-recent-security-incident/
+- title: Incident 2 – Additional details of the attack
+  url: https://support.lastpass.com/help/incident-2-additional-details-of-the-attack
+- title: 'Breaking the Vault: A Case Study of the 2022 LastPass Data Breach'
+  url: https://arxiv.org/pdf/2502.04287

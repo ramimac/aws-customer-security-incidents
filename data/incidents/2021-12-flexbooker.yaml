@@ -1,0 +1,11 @@
+id: 2021-12-flexbooker
+name: Flexbooker
+date: 2021-12
+order: 4
+summary:
+  root_cause: Unknown
+  escalation: Unknown
+  impact: 3.7M first and last names, email addresses, phone numbers, "encrypted" passwords
+sources:
+- title: Booking management platform FlexBooker leaks 3.7 million user records
+  url: https://therecord.media/booking-management-platform-flexbooker-leaks-3-7-million-user-records/

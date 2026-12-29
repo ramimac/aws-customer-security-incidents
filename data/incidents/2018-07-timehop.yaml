@@ -1,0 +1,11 @@
+id: 2018-07-timehop
+name: Timehop
+date: 2018-07
+order: 1
+summary:
+  root_cause: Compromised admin credentials without MFA
+  escalation: N/A
+  impact: 21 million users' data including emails, phone numbers, social media tokens
+sources:
+- title: TechCrunch
+  url: https://techcrunch.com/2018/07/09/timehop-discloses-july-4-data-breach-affecting-21-million/

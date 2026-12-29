@@ -1,0 +1,11 @@
+id: 2021-01-20-20-eye-care-network-and-hearing-care-network
+name: 20/20 Eye Care Network and Hearing Care Network
+date: 2021-01
+order: 2
+summary:
+  root_cause: Compromised credential
+  escalation: N/A
+  impact: S3 buckets accessed then deleted
+sources:
+- title: 20/20 Eye Care Network and Hearing Care Network notify 3,253,822 health plan members of breach that deleted contents of AWS buckets
+  url: https://www.databreaches.net/20-20-eye-care-network-and-hearing-care-network-notify-3253822-health-plan-members-of-breach-that-deleted-contents-of-aws-buckets/

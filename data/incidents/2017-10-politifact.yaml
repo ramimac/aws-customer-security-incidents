@@ -1,0 +1,11 @@
+id: 2017-10-politifact
+name: Politifact
+date: 2017-10
+order: 1
+summary:
+  root_cause: '"Misconfigured cloud computing server"'
+  escalation: N/A
+  impact: Coinhive cryptojacking
+sources:
+- title: Hackers have turned Politifact’s website into a trap for your PC
+  url: https://web.archive.org/web/20200806102838/https://www.washingtonpost.com/news/the-switch/wp/2017/10/13/hackers-have-turned-politifacts-website-into-a-trap-for-your-pc/

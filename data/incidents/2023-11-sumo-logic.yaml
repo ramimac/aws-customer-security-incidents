@@ -1,0 +1,11 @@
+id: 2023-11-sumo-logic
+name: Sumo Logic
+date: 2023-11
+order: 2
+summary:
+  root_cause: Compromised credential
+  escalation: N/A
+  impact: N/A
+sources:
+- title: Sumo Logic Security Notice
+  url: https://www.sumologic.com/solutions/security/response-center

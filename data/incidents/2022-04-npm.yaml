@@ -1,0 +1,11 @@
+id: 2022-04-npm
+name: npm
+date: 2022-04
+order: 1
+summary:
+  root_cause: Third party OAuth token compromise granting private repository access, containing AWS keys
+  escalation: Unknown
+  impact: 100k users data (from 2015)
+sources:
+- title: 'npm security update: Attack campaign using stolen OAuth tokens'
+  url: https://github.blog/2022-05-26-npm-security-update-oauth-tokens/

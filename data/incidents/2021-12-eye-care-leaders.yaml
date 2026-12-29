@@ -1,0 +1,11 @@
+id: 2021-12-eye-care-leaders
+name: Eye Care Leaders
+date: 2021-12
+order: 2
+summary:
+  root_cause: Unknown
+  escalation: Unknown
+  impact: deleted databases and system configuration files, potential theft of [1.5M patient records](https://healthitsecurity.com/news/eye-care-leaders-emr-breach-impacts-at-least-342k-individuals)
+sources:
+- title: Augusta University Health - Breach Disclosure [PDF]
+  url: https://dojmt.gov/wp-content/uploads/Augusta-University-Medical-Center-Consumer-Notification-Letter.pdf

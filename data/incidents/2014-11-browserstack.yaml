@@ -1,0 +1,11 @@
+id: 2014-11-browserstack
+name: BrowserStack
+date: 2014-11
+order: 1
+summary:
+  root_cause: Shellshock on exposed, outdated prototype machine
+  escalation: Access keys on server, used to create IAM user, create EC2, and mount backup
+  impact: Steal user data and email users
+sources:
+- title: BrowserStack analysis
+  url: http://archive.today/rsmmS

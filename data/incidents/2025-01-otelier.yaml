@@ -1,0 +1,11 @@
+id: 2025-01-otelier
+name: Otelier
+date: 2025-01
+order: 1
+summary:
+  root_cause: Infostealer
+  escalation: Credentials found in Bitbucket
+  impact: 8TB of data exfiltrated from S3
+sources:
+- title: Otelier data breach exposes info, hotel reservations of millions
+  url: https://www.bleepingcomputer.com/news/security/otelier-data-breach-exposes-info-hotel-reservations-of-millions/

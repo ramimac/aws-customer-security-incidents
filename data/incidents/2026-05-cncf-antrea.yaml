@@ -1,0 +1,11 @@
+id: 2026-05-cncf-antrea
+name: CNCF Antrea
+date: 2026-05
+order: 3
+summary:
+  root_cause: Malicious fork PR triggering Jenkins CI on AWS EC2 without maintainer approval
+  escalation: Job DSL payload queried IMDSv2 for EC2 role credentials and dumped `~/.aws/credentials`, kubeconfigs, and SSH keys
+  impact: CI/CD AWS credentials, kubeconfigs, and SSH keys exposed
+sources:
+- title: OpenSourceMalware - CNCF Antrea GitHub Attack
+  url: https://opensourcemalware.com/blog/cncf-project-antrea-compromised-in-daring-github-attack

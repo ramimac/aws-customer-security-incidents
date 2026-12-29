@@ -1,0 +1,13 @@
+id: 2025-12-eurail-b-v
+name: Eurail B.V.
+date: 2025-12
+order: 1
+summary:
+  root_cause: Unknown
+  escalation: S3, Zendesk, GitLab accessed
+  impact: 308,777 travelers' data (passports, addresses) stolen, 1.3TB exfiltrated
+sources:
+- title: SecurityWeek
+  url: https://www.securityweek.com/300000-people-impacted-by-eurail-data-breach/
+- title: Cybernews
+  url: https://cybernews.com/security/eurail-data-breach-passenger-data-sale/

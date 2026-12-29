@@ -1,0 +1,11 @@
+id: 2014-06-code-spaces
+name: Code Spaces
+date: 2014-06
+order: 1
+summary:
+  root_cause: AWS Console Credentials (Phishing?)
+  escalation: Attacker created additional accounts/access keys
+  impact: Wiped S3 buckets, EC2 instances, AMIs, EBS snapshots
+sources:
+- title: Hacker puts code spaces out of business
+  url: https://threatpost.com/hacker-puts-hosting-service-code-spaces-out-of-business/106761/

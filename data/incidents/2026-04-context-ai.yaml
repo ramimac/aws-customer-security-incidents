@@ -1,0 +1,13 @@
+id: 2026-04-context-ai
+name: Context.ai
+date: 2026-04
+order: 3
+summary:
+  root_cause: Infostealer on employee device (Lumma Stealer)
+  escalation: AWS environment accessed, OAuth tokens stolen enabling downstream Vercel breach
+  impact: Customer OAuth tokens compromised, downstream access to Vercel employee accounts
+sources:
+- title: Context.ai Security Update
+  url: https://context.ai/security-update
+- title: Vercel Bulletin
+  url: https://vercel.com/kb/bulletin/vercel-april-2026-security-incident

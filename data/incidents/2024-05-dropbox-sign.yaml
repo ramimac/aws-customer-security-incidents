@@ -1,0 +1,11 @@
+id: 2024-05-dropbox-sign
+name: Dropbox Sign
+date: 2024-05
+order: 1
+summary:
+  root_cause: Service account compromise
+  escalation: N/A
+  impact: Customer authentication data (emails, names, API keys, OAuth tokens)
+sources:
+- title: A Recent Security Incident Involving Dropbox Sign
+  url: https://sign.dropbox.com/blog/a-recent-security-incident-involving-dropbox-sign

@@ -1,0 +1,11 @@
+id: 2019-04-capital-one
+name: Capital One
+date: 2019-04
+order: 1
+summary:
+  root_cause: '"Misconfigured WAF" that allowed for a SSRF attack'
+  escalation: Over-privileged EC2 Role
+  impact: 100 million credit applications
+sources:
+- title: A Technical Analysis of the Capital One Cloud Misconfiguration Breach
+  url: https://cloudsecurityalliance.org/blog/2019/08/09/a-technical-analysis-of-the-capital-one-cloud-misconfiguration-breach

@@ -1,0 +1,11 @@
+id: 2019-03-voova
+name: Voova
+date: 2019-03
+order: 1
+summary:
+  root_cause: Stolen credentials by former employee
+  escalation: N/A
+  impact: Deleted 23 servers
+sources:
+- title: Sacked IT guy annihilates 23 of his ex-employer’s AWS servers
+  url: https://nakedsecurity.sophos.com/2019/03/22/sacked-it-guy-annihilates-23-of-his-ex-employers-aws-servers/

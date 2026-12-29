@@ -1,0 +1,11 @@
+id: 2021-04-logicgate
+name: LogicGate
+date: 2021-04
+order: 2
+summary:
+  root_cause: Compromised credentials
+  escalation: N/A
+  impact: Backup files in S3 stolen
+sources:
+- title: Risk startup LogicGate confirms data breach
+  url: https://web.archive.org/web/20210519233848/https://techcrunch.com/2021/04/13/logicgate-risk-cloud-data-breach/

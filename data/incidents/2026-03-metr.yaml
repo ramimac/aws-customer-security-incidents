@@ -1,0 +1,11 @@
+id: 2026-03-metr
+name: METR
+date: 2026-03
+order: 5
+summary:
+  root_cause: Fail-open authentication bug on publicly exposed AI agent dashboard on researcher's personal Amazon EC2 instance
+  escalation: Attacker prompted agent to reveal METR public-models API key and added SSH key for persistence
+  impact: ~$600K in donated AI model credits consumed over 3 weeks (no sensitive data accessed)
+sources:
+- title: Update on Security at METR
+  url: https://metr.org/blog/2026-08-31-security-update/

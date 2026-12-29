@@ -1,0 +1,11 @@
+id: 2023-02-episource
+name: Episource
+date: 2023-02
+order: 1
+summary:
+  root_cause: Unauthorized access to AWS environment
+  escalation: Ransomware
+  impact: 5.4 million healthcare records
+sources:
+- title: HIPAA Journal
+  url: https://www.hipaajournal.com/episource-data-breach/

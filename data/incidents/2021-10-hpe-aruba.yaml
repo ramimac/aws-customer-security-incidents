@@ -1,0 +1,11 @@
+id: 2021-10-hpe-aruba
+name: HPE Aruba
+date: 2021-10
+order: 1
+summary:
+  root_cause: Unknown exposure of Access Key
+  escalation: N/A
+  impact: Potential access to network telemetry and contact trace data
+sources:
+- title: Aruba Central Security Incident
+  url: https://www.arubanetworks.com/support-services/security-bulletins/central-incident-faq/

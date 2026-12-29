@@ -1,0 +1,11 @@
+id: 2020-09-redmart
+name: RedMart
+date: 2020-09
+order: 2
+summary:
+  root_cause: AWS keys embedded in source code in S3 bucket
+  escalation: N/A
+  impact: '1.1M users'' data (multi-cloud: AWS + Alibaba)'
+sources:
+- title: PDPC Decision
+  url: https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/commissions-decisions/decision---redmart-limited---28102022.pdf

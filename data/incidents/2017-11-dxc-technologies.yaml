@@ -1,0 +1,11 @@
+id: 2017-11-dxc-technologies
+name: DXC Technologies
+date: 2017-11
+order: 1
+summary:
+  root_cause: Private AWS key exposed via GitHub
+  escalation: 244 EC2 instance started
+  impact: Cryptomining
+sources:
+- title: DXC spills AWS private keys on public GitHub
+  url: https://web.archive.org/web/20210228215919/https://www.theregister.com/2017/11/14/dxc_github_aws_keys_leaked/

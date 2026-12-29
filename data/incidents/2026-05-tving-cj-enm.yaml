@@ -1,0 +1,13 @@
+id: 2026-05-tving-cj-enm
+name: TVING (CJ ENM)
+date: 2026-05
+order: 4
+summary:
+  root_cause: Hardcoded developer AWS access key in source code
+  escalation: Unauthorized access to internal databases over ~3 days
+  impact: 39.54M accounts (~19.53M unique users), encryption keys, and 361 dev projects (>30GB source code) exposed
+sources:
+- title: The Korea Herald
+  url: https://www.koreaherald.com/article/10862171
+- title: News1 (KO)
+  url: https://www.news1.kr/it-science/security-hacking/6190664

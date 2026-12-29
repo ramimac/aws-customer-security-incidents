@@ -1,0 +1,11 @@
+id: 2026-11-empirical
+name: Empirical
+date: 2026-11
+order: 5
+summary:
+  root_cause: Leaked static Terraform admin AWS IAM access key left in GitHub Actions secrets
+  escalation: Harvested retired LLM API keys (Anthropic, Google, OpenAI) from AWS Secrets Manager
+  impact: Stolen LLM API keys abused externally for ~4 hours (no customer data or S3 buckets accessed)
+sources:
+- title: Empirical November 2026 Security Incident
+  url: https://empirical.run/blog/nov-2026-security-incident

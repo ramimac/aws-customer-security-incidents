@@ -1,0 +1,11 @@
+id: 2018-06-imtoken
+name: imToken
+date: 2018-06
+order: 1
+summary:
+  root_cause: Email account compromise
+  escalation: Reset AWS account password
+  impact: Minimal customer device data
+sources:
+- title: Disclosure of Security Incidents on imToken
+  url: https://archive.ph/bRjXi

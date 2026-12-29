@@ -1,0 +1,13 @@
+id: 2025-01-gravy-analytics
+name: Gravy Analytics
+date: 2025-01
+order: 2
+summary:
+  root_cause: Misappropriated AWS access key
+  escalation: AWS cloud storage accessed
+  impact: 17TB claimed, 30M+ verified location data points from thousands of apps
+sources:
+- title: TechCrunch
+  url: https://techcrunch.com/2025/01/13/gravy-analytics-data-broker-breach-trove-of-location-data-threatens-privacy-millions/
+- title: The Record
+  url: https://therecord.media/location-data-broker-gravy-breach

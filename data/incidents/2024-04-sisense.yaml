@@ -1,0 +1,11 @@
+id: 2024-04-sisense
+name: Sisense
+date: 2024-04
+order: 1
+summary:
+  root_cause: Credentials stolen from Gitlab repository
+  escalation: N/A
+  impact: Terabytes of customer data exfiltrated from S3
+sources:
+- title: Why CISA is Warning CISOs About a Breach at Sisense
+  url: https://krebsonsecurity.com/2024/04/why-cisa-is-warning-cisos-about-a-breach-at-sisense/

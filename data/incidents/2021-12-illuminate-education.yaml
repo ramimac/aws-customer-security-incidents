@@ -1,0 +1,11 @@
+id: 2021-12-illuminate-education
+name: Illuminate Education
+date: 2021-12
+order: 1
+summary:
+  root_cause: Stale former employee credentials (3.5 years post-departure)
+  escalation: AWS security groups modified, database passwords reset, resources deleted
+  impact: 10.1M students' data exfiltrated from S3/SQL backups
+sources:
+- title: FTC Action
+  url: https://www.ftc.gov/news-events/news/press-releases/2025/12/ftc-takes-action-against-education-technology-provider-failing-secure-students-personal-data

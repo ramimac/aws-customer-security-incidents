@@ -1,0 +1,11 @@
+id: 2026-11-easydns
+name: easyDNS
+date: 2026-11
+order: 4
+summary:
+  root_cause: Internal monitoring system with remote command execution compromised
+  escalation: Lateral movement to internal AWS account and customer databases; ~600 customer BYOK Route 53 AWS keys and ~150 sub-account keys exposed with active misuse
+  impact: Unauthorized AWS account logins, customer AWS key misuse, customer PII/billing metadata, and 28,941 unsalted SHA256 easyMail hashes exposed
+sources:
+- title: easyDNS Data Breach Notice
+  url: https://easydns.com/blog/2026/11/27/easydns-data-breach/

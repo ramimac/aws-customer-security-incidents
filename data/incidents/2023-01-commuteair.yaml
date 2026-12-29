@@ -1,0 +1,13 @@
+id: 2023-01-commuteair
+name: CommuteAir
+date: 2023-01
+order: 1
+summary:
+  root_cause: Publicly Exposed Jenkins with hardcoded credentials
+  escalation: N/A
+  impact: 2019 FAA No Fly List
+sources:
+- title: how to completely own an airline in 3 easy steps
+  url: https://maia.crimew.gay/posts/how-to-hack-an-airline/
+- title: U.S. airline accidentally exposes ‘No Fly List’ on unsecured server
+  url: https://www.dailydot.com/debug/no-fly-list-us-tsa-unprotected-server-commuteair/

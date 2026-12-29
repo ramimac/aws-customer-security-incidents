@@ -1,0 +1,11 @@
+id: 2016-12-lynda-com
+name: Lynda.com
+date: 2016-12
+order: 1
+summary:
+  root_cause: Private GitHub Repo with AWS credentials
+  escalation: N/A
+  impact: User data for 9.5m users, attempted extortion
+sources:
+- title: 2 Plead Guilty in 2016 Uber and Lynda.com Hacks
+  url: http://archive.today/oU2ZL

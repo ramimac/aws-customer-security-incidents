@@ -1,0 +1,13 @@
+id: 2022-10-medibank
+name: Medibank
+date: 2022-10
+order: 2
+summary:
+  root_cause: Compromised credentials
+  escalation: Unknown
+  impact: Data exfiltration from Redshift / "Ransomware"
+sources:
+- title: Medibank now says hackers accessed all its customers’ personal data
+  url: https://www.bleepingcomputer.com/news/security/medibank-now-says-hackers-accessed-all-its-customers-personal-data/
+- title: Amazon Redshift gets new default settings to prevent data breaches
+  url: https://www.bleepingcomputer.com/news/security/amazon-redshift-gets-new-default-settings-to-prevent-data-breaches/

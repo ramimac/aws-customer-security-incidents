@@ -1,0 +1,11 @@
+id: 2020-07-twilio
+name: Twilio
+date: 2020-07
+order: 2
+summary:
+  root_cause: S3 global write access
+  escalation: N/A
+  impact: Magecart[<sup>2</sup>](#2)
+sources:
+- title: 'Incident Report: TaskRouter JS SDK Security Incident'
+  url: https://web.archive.org/web/20210813010417/https://www.twilio.com/blog/incident-report-taskrouter-js-sdk-july-2020

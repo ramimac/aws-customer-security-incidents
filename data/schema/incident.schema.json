@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ramimac/aws-customer-security-incidents/data/schema/incident.schema.json",
+  "title": "AWS Customer Security Incident",
+  "description": "Schema for publicly disclosed AWS customer security incidents.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "date", "summary", "sources"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9]{4}(?:-[0-9]{2}|-unknown)?-[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Stable unique identifier matching the YAML filename (<id>.yaml)."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Victim or organization name displayed in README.md."
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^([0-9]{4}-(0[1-9]|1[0-2])|[0-9]{4}|[0-9]{4}-unknown)$",
+      "description": "Incident date in YYYY-MM, YYYY, or YYYY-unknown format."
+    },
+    "disclosed": {
+      "type": "string",
+      "pattern": "^([0-9]{4}-(0[1-9]|1[0-2])(-[0-3][0-9])?|[0-9]{4})$",
+      "description": "Optional public disclosure date if different from incident date."
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Optional tie-breaker for ordering multiple incidents within the same month."
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["root_cause", "escalation", "impact"],
+      "properties": {
+        "root_cause": {
+          "type": "string",
+          "minLength": 1
+        },
+        "escalation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "impact": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "url"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://[^\\s]+$"
+          },
+          "tier": {
+            "type": "integer",
+            "enum": [1, 2, 3],
+            "description": "1 = victim/regulator, 2 = security research org, 3 = news."
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 1
+          },
+          "archive_url": {
+            "type": ["string", "null"],
+            "pattern": "^https?://[^\\s]+$"
+          }
+        }
+      }
+    },
+    "clouds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["aws", "gcp", "azure", "alibaba", "oracle", "cloudflare", "other"]
+      }
+    },
+    "ai_assisted": {
+      "type": "boolean"
+    },
+    "initial_access": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "leaked_credentials",
+          "compromised_credentials",
+          "social_engineering",
+          "vulnerability_exploit",
+          "ssrf_imds",
+          "ci_cd_supply_chain",
+          "misconfiguration",
+          "insider_threat",
+          "third_party_pivot",
+          "unknown"
+        ]
+      }
+    },
+    "credential_type": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "root",
+          "long_lived_iam_key",
+          "sts_session",
+          "imds_role",
+          "oidc_federated",
+          "console_password",
+          "ses_smtp",
+          "third_party_token",
+          "ssh_key"
+        ]
+      }
+    },
+    "impact_categories": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "data_exfiltration",
+          "ransomware_extortion",
+          "cryptojacking",
+          "llmjacking",
+          "email_sms_abuse",
+          "sabotage_deletion",
+          "financial_crypto_theft",
+          "supply_chain_downstream",
+          "credential_harvesting",
+          "outage",
+          "prevented",
+          "unknown"
+        ]
+      }
+    },
+    "aws_services": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+      }
+    },
+    "cloudtrail_apis": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+:[A-Za-z0-9]+$"
+      }
+    },
+    "mitre_attack": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^T[0-9]{4}(?:\\.[0-9]{3})?$"
+      }
+    },
+    "cves": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^CVE-[0-9]{4}-[0-9]{4,}$"
+      }
+    },
+    "actors": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+      }
+    }
+  }
+}

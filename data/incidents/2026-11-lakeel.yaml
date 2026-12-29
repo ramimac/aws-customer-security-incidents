@@ -1,0 +1,11 @@
+id: 2026-11-lakeel
+name: LaKeel (株式会社ラキール)
+date: 2026-11
+order: 3
+summary:
+  root_cause: Access-control misconfiguration on source-code management server exposing AWS access keys
+  escalation: Unauthorized access to company AWS environment
+  impact: Personal information of ~140 individuals exposed
+sources:
+- title: LaKeel Security Notice (JA)
+  url: https://www.lakeel.com/ja/news-event/news/detail_20261113.html

@@ -1,0 +1,13 @@
+id: 2014-05-uber
+name: Uber
+date: 2014-05
+order: 1
+summary:
+  root_cause: GitHub Gist (data analysis script) with AWS credentials
+  escalation: N/A
+  impact: 50,000 records, including names and driver’s licenses from S3 hosted database prunes
+sources:
+- title: 'Exclusive: In lawsuit over hacking, Uber probes IP address assigned to Lyft exec - sources'
+  url: https://www.reuters.com/article/uk-uber-tech-lyft-hacking-exclusive/exclusive-in-lawsuit-over-hacking-uber-probes-ip-address-assigned-to-lyft-exec-sources-idUKKCN0S20D020151008
+- title: A blameless post-mortem of USA v. Joseph Sullivan
+  url: https://magoo.medium.com/a-blameless-post-mortem-of-usa-v-joseph-sullivan-a137162f7fc9

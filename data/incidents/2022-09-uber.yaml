@@ -1,0 +1,11 @@
+id: 2022-09-uber
+name: Uber
+date: 2022-09
+order: 1
+summary:
+  root_cause: Contractor account compromise leading to AWS credential discovery on a shared drive
+  escalation: Unknown
+  impact: N/A
+sources:
+- title: Uber - Security update
+  url: https://www.uber.com/newsroom/security-update/

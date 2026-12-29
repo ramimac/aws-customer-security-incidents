@@ -1,0 +1,13 @@
+id: 2026-02-tsukuru-ai
+name: つくるAI (Tsukuru AI)
+date: 2026-02
+order: 1
+summary:
+  root_cause: Credentials stolen
+  escalation: N/A
+  impact: AWS SES abused for 176K spam emails
+sources:
+- title: Security NEXT
+  url: https://www.security-next.com/181807
+- title: Company site
+  url: https://tsukuru-ai.co.jp/

@@ -1,0 +1,11 @@
+id: 2017-05-onelogin
+name: OneLogin
+date: 2017-05
+order: 1
+summary:
+  root_cause: AWS keys
+  escalation: Created EC2 instances
+  impact: Accessed database tables (with encrypted data)
+sources:
+- title: May 31, 2017 Security Incident
+  url: https://web.archive.org/web/20210620180614/https://www.onelogin.com/blog/may-31-2017-security-incident

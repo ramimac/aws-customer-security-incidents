@@ -1,0 +1,11 @@
+id: 2024-06-coinstats
+name: CoinStats
+date: 2024-06
+order: 1
+summary:
+  root_cause: Social engineering leading employee to execute malware
+  escalation: AWS infrastructure and HashiCorp Vault accessed (wallet 2FA PINs and WaaS API keys exposed)
+  impact: ~$2.2M drained from 1,590 wallets; production rebuilt
+sources:
+- title: CoinStats Security Incident Report
+  url: https://coinstats.app/blog/security-incident-report/

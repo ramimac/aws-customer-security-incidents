@@ -1,0 +1,11 @@
+id: 2026-12-julia-programming-language
+name: Julia programming language
+date: 2026-12
+order: 1
+summary:
+  root_cause: Reused CI sealing key leaked in benchmark logs (following May 2026 compromise)
+  escalation: 4 AWS IAM access keys compromised; attempted enumeration and Amazon Bedrock inference (blocked by narrow IAM policies)
+  impact: Non-prod S3 testing buckets scoped to keys; PyPI/R2/SSH tokens compromised (no artifact tampering)
+sources:
+- title: Julia Discourse Security Advisory
+  url: https://discourse.julialang.org/t/security-advisory-no-user-action-required-wide-scale-compromise-of-ci-secrets/143871

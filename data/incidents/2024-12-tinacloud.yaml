@@ -1,0 +1,11 @@
+id: 2024-12-tinacloud
+name: TinaCloud
+date: 2024-12
+order: 2
+summary:
+  root_cause: Credentials leaked in JS file
+  escalation: N/A
+  impact: SES abuse for phishing
+sources:
+- title: 'TinaCloud: Public Disclosure of Security Breach'
+  url: https://tina.io/blog/2024-12-tinacloud-public-disclosure-security-breach

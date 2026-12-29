@@ -1,0 +1,13 @@
+id: 2025-05-bitopro
+name: BitoPro
+date: 2025-05
+order: 1
+summary:
+  root_cause: Social engineering of cloud ops employee, malware
+  escalation: AWS session token hijacked to bypass MFA
+  impact: $11M cryptocurrency stolen
+sources:
+- title: BleepingComputer
+  url: https://www.bleepingcomputer.com/news/security/bitopro-exchange-links-lazarus-hackers-to-11-million-crypto-heist/
+- title: lazarus.day
+  url: https://lazarus.day/incidents/bitopro/

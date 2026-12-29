@@ -1,0 +1,11 @@
+id: 2022-12-circleci
+name: CircleCI
+date: 2022-12
+order: 2
+summary:
+  root_cause: Malware on engineer laptop stealing MFA-authenticated SSO session cookie
+  escalation: Exfiltrated encrypted customer environment variables, tokens (including AWS IAM keys), and encryption keys
+  impact: Customer secrets and AWS IAM access keys exposed
+sources:
+- title: CircleCI Security Alert
+  url: https://circleci.com/blog/january-4-2023-security-alert/

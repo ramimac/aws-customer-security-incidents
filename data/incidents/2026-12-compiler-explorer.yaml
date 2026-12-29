@@ -1,0 +1,11 @@
+id: 2026-12-compiler-explorer
+name: Compiler Explorer
+date: 2026-12
+order: 3
+summary:
+  root_cause: Linux kernel vulnerability enabling sandbox breakout
+  escalation: Reached admin infrastructure, provisioned unauthorized AWS GPU instance to host DeepSeek
+  impact: ~$700 unauthorized AWS GPU charges, ~$100 stolen AI API credits
+sources:
+- title: Matt Godbolt Postmortem
+  url: https://www.patreon.com/mattgodbolt/posts/postmortem-on-12-178783593

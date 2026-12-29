@@ -1,1 +1,5 @@
 RESEARCH_NOTES.md
+.venv/
+dist/
+__pycache__/
+*.pyc

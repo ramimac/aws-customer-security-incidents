@@ -1,0 +1,13 @@
+id: 2022-12-teqtivity-uber-vendor
+name: Teqtivity (Uber Vendor)
+date: 2022-12
+order: 1
+summary:
+  root_cause: Unknown
+  escalation: Unknown
+  impact: '"AWS backup server" with device and user information'
+sources:
+- title: Breach Notification Statement
+  url: https://www.teqtivity.com/breach-notification-statement
+- title: Uber suffers new data breach after attack on vendor, info leaked online
+  url: https://www.bleepingcomputer.com/news/security/uber-suffers-new-data-breach-after-attack-on-vendor-info-leaked-online/

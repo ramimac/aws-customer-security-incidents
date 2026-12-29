@@ -1,0 +1,11 @@
+id: 2021-09-reddoorz-com
+name: reddoorz.com
+date: 2021-09
+order: 1
+summary:
+  root_cause: Access Key leaked via APK
+  escalation: N/A
+  impact: Customer database stolen
+sources:
+- title: PERSONAL DATA PROTECTION COMMISSION Case No. DP-2009-B7057
+  url: https://web.archive.org/web/20211130202805/https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Commissions-Decisions/Decision---Commeasure-Pte-Ltd---15092021.pdf?la=en

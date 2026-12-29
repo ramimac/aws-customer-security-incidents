@@ -1,0 +1,11 @@
+id: 2020-11-animal-jam
+name: Animal Jam
+date: 2020-11
+order: 1
+summary:
+  root_cause: Slack compromise exposes AWS credentials
+  escalation: N/A
+  impact: User database
+sources:
+- title: Kids' gaming website Animal Jam breached
+  url: https://web.archive.org/web/20210122070047/https://www.theregister.com/2020/11/12/animal_jam_breached/

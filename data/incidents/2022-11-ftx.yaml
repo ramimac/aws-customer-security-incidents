@@ -1,0 +1,11 @@
+id: 2022-11-ftx
+name: FTX
+date: 2022-11
+order: 1
+summary:
+  root_cause: Private keys in Secrets Manager without HSM protection, GuardDuty not enabled
+  escalation: Unknown, credentials broadly accessible to employees
+  impact: $432M+ cryptocurrency stolen during bankruptcy chaos
+sources:
+- title: breaches.cloud
+  url: https://www.breaches.cloud/incidents/ftx/

@@ -1,0 +1,11 @@
+id: 2020-12-cisco
+name: Cisco
+date: 2020-12
+order: 1
+summary:
+  root_cause: Former employee with AWS access 5 months post-resignation
+  escalation: N/A
+  impact: Deleted \~450 EC2 instances
+sources:
+- title: Former Cisco engineer sentenced to prison
+  url: https://web.archive.org/web/20210304053727/https://www.zdnet.com/article/former-cisco-engineer-sentenced-to-prison-for-deleting-16k-webex-accounts/

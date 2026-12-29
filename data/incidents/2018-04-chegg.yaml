@@ -1,0 +1,11 @@
+id: 2018-04-chegg
+name: Chegg
+date: 2018-04
+order: 1
+summary:
+  root_cause: Former contractor abuses broadly shared root credential
+  escalation: Unknown
+  impact: 40 million users' data (from S3 bucket)
+sources:
+- title: FTC Complaint
+  url: https://www.ftc.gov/system/files/ftc_gov/pdf/2023151-Chegg-Complaint.pdf

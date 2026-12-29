@@ -1,0 +1,11 @@
+id: 2021-01-juspay
+name: Juspay
+date: 2021-01
+order: 1
+summary:
+  root_cause: Compromised old, unrecycled Amazon Web Services (AWS) access key
+  escalation: N/A
+  impact: Masked card data, email IDs and phone numbers
+sources:
+- title: Data from August Breach of Amazon Partner Juspay Dumped Online
+  url: https://web.archive.org/web/20210127001214/https://threatpost.com/data-from-august-breach-of-amazon-partner-juspay-dumped-online/162740/

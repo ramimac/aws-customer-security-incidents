@@ -1,0 +1,13 @@
+id: 2024-05-finwise-bank-american-first-finance
+name: FinWise Bank / American First Finance
+date: 2024-05
+order: 4
+summary:
+  root_cause: Former employee insider threat
+  escalation: RDS database accessed via residual credentials
+  impact: 689K customers' SSNs, financial data
+sources:
+- title: BleepingComputer
+  url: https://www.bleepingcomputer.com/news/security/finwise-insider-breach-impacts-689k-american-first-finance-customers/
+- title: The Register
+  url: https://www.theregister.com/2025/09/15/finwise_insider_data_breach/

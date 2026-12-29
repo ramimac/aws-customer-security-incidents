@@ -1,0 +1,11 @@
+id: 2026-10-qubole
+name: Qubole
+date: 2026-10
+order: 2
+summary:
+  root_cause: Compromised IAM credentials in Qubole's AWS account
+  escalation: Cross-account IAM role assumption into customer AWS accounts; harvested AWS Secrets Manager, Parameter Store, and Lambda env vars
+  impact: Customer secrets harvested and S3 bucket data exfiltrated
+sources:
+- title: Wiz Research - Qubole Cross-Account Access Abused in the Wild
+  url: https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild

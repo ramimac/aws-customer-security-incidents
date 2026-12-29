@@ -1,0 +1,11 @@
+id: 2017-unknown-dataspline
+name: Dataspline
+date: 2017-unknown
+order: 1
+summary:
+  root_cause: Monero miner in container base image dependency
+  escalation: N/A
+  impact: Monero cryptojacking
+sources:
+- title: LinkedIn post from co-founder
+  url: https://www.linkedin.com/feed/update/urn:li:activity:7219713829528563712

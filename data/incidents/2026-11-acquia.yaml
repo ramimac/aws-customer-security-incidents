@@ -1,0 +1,13 @@
+id: 2026-11-acquia
+name: Acquia
+date: 2026-11
+order: 2
+summary:
+  root_cause: Compromised credentials (ARTEX-style AI-assisted intrusion)
+  escalation: Internal service keys and cloud access keys harvested across multiple accounts, new identities created
+  impact: Customer environment variables, secrets, access keys, signing keys, and DAM contact data exposed
+sources:
+- title: Acquia Preliminary Incident Report
+  url: https://www.acquia.com/blog/preliminary-incident-report-security-incident-november-2026
+- title: Status Incident
+  url: https://status.acquia.com/incidents/289tg0v47fx0

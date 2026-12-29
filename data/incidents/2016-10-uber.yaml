@@ -1,0 +1,13 @@
+id: 2016-10-uber
+name: Uber
+date: 2016-10
+order: 1
+summary:
+  root_cause: ~13 Hacked Uber credentials purchased from forum gave access to private GitHub Repo with AWS credentials
+  escalation: N/A
+  impact: Names and driver’s license numbers of 600k drivers, PII of 57 million users in unencrypted manual backup
+sources:
+- title: Uber concealed cyberattack ...
+  url: https://web.archive.org/web/20210824171652/https://www.bloomberg.com/news/articles/2017-11-21/uber-concealed-cyberattack-that-exposed-57-million-people-s-data
+- title: A blameless post-mortem of USA v. Joseph Sullivan
+  url: https://magoo.medium.com/a-blameless-post-mortem-of-usa-v-joseph-sullivan-a137162f7fc9

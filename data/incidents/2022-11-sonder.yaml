@@ -1,0 +1,13 @@
+id: 2022-11-sonder
+name: Sonder
+date: 2022-11
+order: 2
+summary:
+  root_cause: Unknown
+  escalation: Unknown
+  impact: Theft of customer information, attempted extortion
+sources:
+- title: Security Update
+  url: https://blog.sonder.com/news/security-update/
+- title: Breach Notification
+  url: https://dojmt.gov/wp-content/uploads/Consumer-Notification-Letter-816.pdf

@@ -1,0 +1,11 @@
+id: 2026-10-zeabur
+name: Zeabur
+date: 2026-10
+order: 1
+summary:
+  root_cause: Plaintext AWS keys and cluster admin tokens in private config repository (suspected access via GitHub App private key leaked in August 2026)
+  escalation: Over-privileged IAM key read all S3 buckets including user database backups, attempted Amazon Bedrock calls; shared cluster admin across 9 regions, commands run in 865 database containers, user impersonation
+  impact: 3.2M+ environment variable records, 321,810 accounts (email, username, phone)
+sources:
+- title: October 2026 Security Incident
+  url: https://zeabur.com/blogs/october-2026-security-incident

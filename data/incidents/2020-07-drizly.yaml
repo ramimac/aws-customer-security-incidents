@@ -1,0 +1,11 @@
+id: 2020-07-drizly
+name: Drizly
+date: 2020-07
+order: 3
+summary:
+  root_cause: Inactive GitHub account compromised via reused password, granting AWS credential access in source code
+  escalation: N/A
+  impact: RDS Instance with 2.5 million users data exfiltrated
+sources:
+- title: FTC Takes Action Against Drizly and its CEO James Cory Rellas for Security Failures that Exposed Data of 2.5 Million Consumers
+  url: https://archive.ph/p21Vk

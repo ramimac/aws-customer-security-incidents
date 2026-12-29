@@ -1,0 +1,13 @@
+id: 2024-05-pctattletale
+name: pcTattletale
+date: 2024-05
+order: 2
+summary:
+  root_cause: Application vulnerability disclosed `root` AWS keys
+  escalation: N/A
+  impact: Data published publicly
+sources:
+- title: Spyware app pcTattletale was hacked and its website defaced
+  url: https://techcrunch.com/2024/05/25/spyware-app-pctattletale-was-hacked-and-its-website-defaced/
+- title: defaced site
+  url: https://web.archive.org/web/20240525013915/https://www.pctattletale.com/

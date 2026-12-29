@@ -1,0 +1,11 @@
+id: 2020-08-cryptomining-ami
+name: Cryptomining AMI
+date: 2020-08
+order: 1
+summary:
+  root_cause: Windows 2008 Server Community AMI
+  escalation: N/A
+  impact: Monero miner
+sources:
+- title: Cryptominer Found Embedded in AWS Community AMI
+  url: https://web.archive.org/web/20210625192906/https://www.darkreading.com/cloud/cryptominer-found-embedded-in-aws-community-ami/d/d-id/1338713/

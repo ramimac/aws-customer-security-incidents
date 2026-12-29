@@ -1,0 +1,11 @@
+id: 2021-07-uran-company
+name: Uran Company
+date: 2021-07
+order: 1
+summary:
+  root_cause: Compromised Drupal with API keys
+  escalation: N/A
+  impact: Cryptomining
+sources:
+- title: Clear and Uncommon Story About Overcoming Issues With AWS
+  url: https://web.archive.org/web/20221205145546/https://topdigital.agency/clear-and-uncommon-story-about-overcoming-issues-with-aws/

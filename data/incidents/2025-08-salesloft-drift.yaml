@@ -1,0 +1,13 @@
+id: 2025-08-salesloft-drift
+name: Salesloft (Drift)
+date: 2025-08
+order: 1
+summary:
+  root_cause: GitHub repository compromise (UNC6395)
+  escalation: AWS environment accessed, OAuth tokens stolen
+  impact: 700+ Salesforce instances compromised
+sources:
+- title: Google Cloud
+  url: https://cloud.google.com/blog/topics/threat-intelligence/unc6395-github-malware-salesforce-data
+- title: Salesloft Security Update
+  url: https://trust.salesloft.com/

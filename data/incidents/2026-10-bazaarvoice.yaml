@@ -1,0 +1,11 @@
+id: 2026-10-bazaarvoice
+name: Bazaarvoice
+date: 2026-10
+order: 3
+summary:
+  root_cause: Compromised third-party integration access into an isolated AWS environment
+  escalation: Data exfiltrated across subset of retail client accounts (claimed by threat actor n0n)
+  impact: Consumer names, emails, IP addresses, city-level locations, and online order details exposed
+sources:
+- title: Bazaarvoice Cybersecurity Incident
+  url: https://www.bazaarvoice.com/press/cybersecurity-incident-nov-2026

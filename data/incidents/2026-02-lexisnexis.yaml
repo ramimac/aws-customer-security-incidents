@@ -1,0 +1,11 @@
+id: 2026-02-lexisnexis
+name: LexisNexis
+date: 2026-02
+order: 2
+summary:
+  root_cause: Unpatched React2Shell vulnerability (CVE-2025-55182)
+  escalation: AWS Secrets Manager, Redshift, VPC databases accessed
+  impact: 2GB data including ~400K user profiles
+sources:
+- title: LexisNexis Legal & Professional confirms data breach
+  url: https://www.theregister.com/2026/03/04/lexisnexis_legal_professional_confirms_data/

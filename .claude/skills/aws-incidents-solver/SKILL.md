@@ -13,8 +13,8 @@ Research publicly disclosed AWS customer security incidents, threat actors, and 
 
 | File | What Belongs Here | Format | Ordering |
 |------|-------------------|--------|----------|
-| **README.md** (main table) | Named customer AWS security incidents | Table: `Name \| Date \| Root Cause \| Escalation Vector(s) \| Impact \| Link to details` | Chronological (oldest first) |
-| **README.md** (vendor table) | Anonymized vendor-reported IR case studies | Table: `Report \| Date \| Root Cause \| Escalation or Persistence Vector(s) \| Impact \| Link to details` | Chronological (oldest first) |
+| **README.md** (generated from `data/incidents/*.yaml`) | Named customer AWS security incidents | YAML in `data/incidents/<yyyy-mm>-<slug>.yaml` → regenerated 6-col table | Chronological (oldest first, auto-sorted by `scripts/build.py`) |
+| **CASESTUDIES.md** | Anonymized vendor-reported IR case studies | Table: `Report \| Date \| Root Cause \| Escalation or Persistence Vector(s) \| Impact \| Link to details` | Chronological (oldest first) |
 | **ACTORS.md** | Threat actors/malware targeting AWS | Table: `Name \| Vectors \| Reports` | Alphabetical by actor name |
 | **KEYLEAKS.md** | Research identifying bulk AWS credential leaks | Table: `Date \| Leak \| Reference` | Chronological (oldest first) |
 | **SSRF.md** | SSRF exploits targeting AWS / IMDS | **Bulleted list** (not a table): `* Month YYYY - [Title](url) (summary)` | Chronological among dated entries, above the closing footer |
@@ -49,7 +49,7 @@ gh issue list --repo ramimac/aws-customer-security-incidents --state open --limi
 **Direct addition (no issue):** Use the user-provided incident name, actor, or URLs.
 
 **Check for duplicates before researching deeply:**
-- Search the relevant catalog file(s) (`README.md`, `ACTORS.md`, `KEYLEAKS.md`, `SSRF.md`, `DISCLOSURE.md`, `REPORTS.md`) for the victim, actor (including aliases), CVE, or report title.
+- Search the relevant catalog file(s) (`README.md`, `CASESTUDIES.md`, `ACTORS.md`, `KEYLEAKS.md`, `SSRF.md`, `DISCLOSURE.md`, `REPORTS.md`) for the victim, actor (including aliases), CVE, or report title.
 - If an entry already exists: decide whether the new source **updates** it (e.g., upgrades a Tier 3 news link to a Tier 1 victim postmortem, fills in a previously `Unknown` root cause, or appends new actor TTPs/reports) or is a **true duplicate** (inform the user; do not add a duplicate row).
 
 ### Step 2: Research & Source Selection
@@ -120,8 +120,11 @@ If **out of scope** (e.g., plain public S3 bucket leak or open database with no 
 
 Follow existing conventions in the target file:
 
-- **Date format**:
-  - `README.md` (both tables), `KEYLEAKS.md`, `DISCLOSURE.md`: `YYYY, Month` with full month name (e.g., `2026, October`). For `README.md` incidents, use the incident occurrence date (or disclosure date if occurrence is unknown). For case studies/studies/disclosures, use the publication/disclosure date.
+- **Named customer incidents (`README.md`):**
+  - Do **not** edit the `README.md` table directly—add or update `data/incidents/<id>.yaml` (validated against `data/schema/incident.schema.json`), then run `python3 scripts/build.py` (or `.venv/bin/python scripts/build.py`) to regenerate `README.md`.
+  - Use `date` in `YYYY-MM` format (e.g., `"2026-10"`), matching filename `<yyyy-mm>-<slug>.yaml` and `id: <yyyy-mm>-<slug>`. Populate optional enrichment fields (`initial_access`, `credential_type`, `impact_categories`, `aws_services`, `cloudtrail_apis`, `mitre_attack`, `cves`, `actors`, `clouds`, `ai_assisted`, `sources[].tier`) whenever confirmed by primary sources.
+- **Date format (other markdown tables)**:
+  - `CASESTUDIES.md`, `KEYLEAKS.md`, `DISCLOSURE.md`: `YYYY, Month` with full month name (e.g., `2026, October`). Use the publication/disclosure date (or incident date when explicitly stated).
   - `SSRF.md`: `* Month YYYY - [Title](url) (concise technical summary)` (or `* YYYY - ...` if month is unknown).
 - **Ordering**: Always insert in the proper chronological or alphabetical position—never blindly append to the end of a table.
 - **URLs**: Use verified, canonical live URLs. Use `web.archive.org` or `archive.ph` only when the original is dead, paywalled, or ephemeral (e.g., defaced site, social post)—and verify any archive URL before linking it.
@@ -136,10 +139,11 @@ Follow existing conventions in the target file:
 
 ### Step 5: Verify & Commit
 
-1. Review `git diff` to verify:
-   - Correct chronological / alphabetical placement
-   - Valid markdown table syntax (matching column count, escaped `\|`, no stray characters)
-   - Accurate dates, CVEs, service names, and verified URLs
+1. Run automated checks and review `git diff`:
+   ```bash
+   python3 scripts/build.py --check && python3 scripts/validate.py
+   ```
+   Verify correct placement, valid schema/table syntax, accurate dates, CVEs, service names, and verified URLs. Include both `data/incidents/<id>.yaml` and the regenerated `README.md` in the commit.
 
 2. **One commit per issue**: Always create a separate commit for each issue—even when working through a batch. GitHub reliably auto-closes issues only with single-issue `Fixes #<NUMBER>` commits, and separate commits remain cleanly revertible.
 

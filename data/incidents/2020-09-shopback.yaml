@@ -1,0 +1,11 @@
+id: 2020-09-shopback
+name: ShopBack
+date: 2020-09
+order: 1
+summary:
+  root_cause: AWS access key exposed in GitHub commit history
+  escalation: Modified security settings, created staging database instance
+  impact: 1.45M users' data including emails, bank accounts, partial credit cards
+sources:
+- title: PDPC Decision
+  url: https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Commissions-Decisions/Decision---Ecommerce-Enablers.pdf

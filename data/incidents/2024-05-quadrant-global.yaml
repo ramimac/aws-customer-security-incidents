@@ -1,0 +1,11 @@
+id: 2024-05-quadrant-global
+name: Quadrant Global
+date: 2024-05
+order: 3
+summary:
+  root_cause: Jenkins CVE-2024-23897 exploited on EC2
+  escalation: AWS access key stolen, S3 bucket accessed
+  impact: 75K Geolancer app users' data sold on dark web
+sources:
+- title: PDPC Undertaking
+  url: https://www.pdpc.gov.sg/undertakings/undertaking-by-quadrant-global-pte-ltd

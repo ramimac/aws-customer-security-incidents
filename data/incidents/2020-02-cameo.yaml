@@ -1,0 +1,11 @@
+id: 2020-02-cameo
+name: Cameo
+date: 2020-02
+order: 1
+summary:
+  root_cause: Credentials in mobile app package
+  escalation: N/A
+  impact: Access to backend infrastructure, including user data
+sources:
+- title: Celeb Shout-Out App Cameo Exposes Private Videos and User Data
+  url: https://www.vice.com/en/article/akwj5z/cameo-app-exposed-private-videos-user-data-passwords

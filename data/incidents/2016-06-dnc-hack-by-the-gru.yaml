@@ -1,0 +1,11 @@
+id: 2016-06-dnc-hack-by-the-gru
+name: DNC Hack by the GRU
+date: 2016-06
+order: 1
+summary:
+  root_cause: Unknown, test clusters breached
+  escalation: EC2 Snapshots copied to attacker AWS accounts
+  impact: Tableau and Vertica Queries
+sources:
+- title: DEMOCRATIC NATIONAL COMMITTEE v. THE RUSSIAN FEDERATION
+  url: https://www.politico.com/f/?id=00000168-6161-de11-af7d-ef7327ea0000
