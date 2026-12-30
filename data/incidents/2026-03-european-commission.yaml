@@ -1,6 +1,7 @@
 id: 2026-03-european-commission
 name: European Commission
 date: 2026-03
+disclosed: '2026-03-27'
 order: 3
 clouds:
 - aws
@@ -15,15 +16,22 @@ credential_type:
 - long_lived_iam_key
 impact_categories:
 - data_exfiltration
+- ransomware_extortion
+- credential_harvesting
 aws_services:
 - iam
+- sts
+cloudtrail_apis:
+- iam:CreateAccessKey
 mitre_attack:
 - T1195.002
 - T1078.004
+- T1098.001
 cves:
 - CVE-2026-33634
 actors:
 - teampcp
+- shinyhunters
 sources:
 - title: CERT-EU - European Commission hack exposes data of 30 EU entities
   url: https://www.bleepingcomputer.com/news/security/cert-eu-european-commission-hack-exposes-data-of-30-eu-entities/

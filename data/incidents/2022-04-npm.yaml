@@ -1,11 +1,45 @@
 id: 2022-04-npm
 name: npm
 date: 2022-04
+disclosed: '2022-04-15'
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Third party OAuth token compromise granting private repository access, containing AWS keys
-  escalation: Unknown
-  impact: 100k users data (from 2015)
+  escalation: Used AWS API key from private repo to access npm S3 buckets and backups
+  impact: 100k legacy user records (2015), private package manifests/metadata, and private packages from 2 orgs exfiltrated
+initial_access:
+- third_party_pivot
+- compromised_credentials
+credential_type:
+- third_party_token
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- s3
+- iam
+cloudtrail_apis:
+- s3:ListObjects
+- s3:GetObject
+mitre_attack:
+- T1199
+- T1528
+- T1530
+- T1552.001
+- T1078.004
 sources:
 - title: 'npm security update: Attack campaign using stolen OAuth tokens'
   url: https://github.blog/2022-05-26-npm-security-update-oauth-tokens/
+  tier: 1
+  publisher: GitHub
+- title: GitHub Security Alert on Stolen OAuth Tokens
+  url: https://blog.github.com/news-insights/company-news/security-alert-stolen-oauth-user-tokens/
+  tier: 1
+  publisher: GitHub
+- title: Heroku Security Incident Review
+  url: https://www.heroku.com/blog/april-2022-incident-review/
+  tier: 1
+  publisher: Heroku

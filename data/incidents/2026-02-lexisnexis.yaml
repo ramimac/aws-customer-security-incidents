@@ -1,6 +1,7 @@
 id: 2026-02-lexisnexis
 name: LexisNexis
 date: 2026-02
+disclosed: 2026-03
 order: 2
 clouds:
 - aws
@@ -11,18 +12,23 @@ summary:
   impact: 2GB data including ~400K user profiles
 initial_access:
 - vulnerability_exploit
+credential_type:
+- sts_session
 impact_categories:
 - data_exfiltration
 - credential_harvesting
 aws_services:
-- secrets-manager
+- secretsmanager
 - redshift
 - vpc
+- ecs
+- iam
 cloudtrail_apis:
 - secretsmanager:GetSecretValue
 mitre_attack:
 - T1190
 - T1555.006
+- T1078.004
 cves:
 - CVE-2025-55182
 actors:

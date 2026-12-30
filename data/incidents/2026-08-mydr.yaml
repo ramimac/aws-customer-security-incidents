@@ -15,6 +15,7 @@ credential_type:
 - third_party_token
 impact_categories:
 - data_exfiltration
+- supply_chain_downstream
 mitre_attack:
 - T1190
 - T1552.001
@@ -27,3 +28,11 @@ sources:
   url: https://www.govinfosecurity.com/hack-on-med-software-firm-hits-half-polands-population-a-32580
   tier: 3
   publisher: GovInfoSecurity
+- title: UODO Controller Notification Guidance (MyDr)
+  url: https://uodo.gov.pl/pl/138/4538
+  tier: 1
+  publisher: UODO
+- title: UODO Q&A on MyDr Security Incident
+  url: https://uodo.gov.pl/pl/615/4550
+  tier: 1
+  publisher: UODO

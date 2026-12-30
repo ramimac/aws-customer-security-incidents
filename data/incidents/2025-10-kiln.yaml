@@ -1,14 +1,16 @@
 id: 2025-10-kiln
 name: Kiln
 date: 2025-10
+disclosed: '2025-09-08'
 order: 2
 clouds:
 - aws
+- gcp
 ai_assisted: false
 summary:
   root_cause: Compromised GitHub Access Token
   escalation: Credentials stolen from GitHub Actions, modify running API logic
-  impact: Cryptocurrency theft
+  impact: ~$41M (192,600 SOL) stolen from SwissBorg
 initial_access:
 - compromised_credentials
 - ci_cd_supply_chain
@@ -16,6 +18,7 @@ credential_type:
 - third_party_token
 impact_categories:
 - financial_crypto_theft
+- supply_chain_downstream
 mitre_attack:
 - T1528
 - T1552.001

@@ -1,6 +1,7 @@
 id: 2025-10-kodex
 name: Kodex
 date: 2025-10
+disclosed: '2025-10-01'
 order: 1
 clouds:
 - aws

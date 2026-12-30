@@ -13,6 +13,7 @@ initial_access:
 - ci_cd_supply_chain
 credential_type:
 - third_party_token
+- long_lived_iam_key
 impact_categories:
 - supply_chain_downstream
 - credential_harvesting
@@ -33,3 +34,15 @@ sources:
   url: https://trust.salesloft.com/
   tier: 1
   publisher: Salesloft
+- title: FBI FLASH-20250912-001 Advisory
+  url: https://www.ic3.gov/CSA/2025/250912.pdf
+  tier: 1
+  publisher: FBI IC3
+- title: Salesloft Drift Security Notification
+  url: https://trust.salesloft.com/?uid=Drift%2FSalesforce+Security+Notification
+  tier: 1
+  publisher: Salesloft
+- title: GTIG Salesloft Drift Compromise Advisory
+  url: https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift
+  tier: 2
+  publisher: Google Threat Intelligence Group

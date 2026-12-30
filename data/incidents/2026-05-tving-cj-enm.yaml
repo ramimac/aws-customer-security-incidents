@@ -1,7 +1,7 @@
 id: 2026-05-tving-cj-enm
 name: TVING (CJ ENM)
 date: 2026-05
-disclosed: 2026-09
+disclosed: '2026-06-04'
 order: 4
 clouds:
 - aws
@@ -30,3 +30,7 @@ sources:
   url: https://www.news1.kr/it-science/security-hacking/6190664
   tier: 3
   publisher: News1
+- title: PIPC Investigation Launch Notice
+  url: https://pipc.go.kr/eng/user/ltn/new/noticeDetail.do?bbsId=BBSMSTR_000000000001&nttId=3071
+  tier: 1
+  publisher: Personal Information Protection Commission

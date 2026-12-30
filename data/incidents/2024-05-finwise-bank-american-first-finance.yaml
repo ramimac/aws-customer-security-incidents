@@ -1,13 +1,35 @@
 id: 2024-05-finwise-bank-american-first-finance
 name: FinWise Bank / American First Finance
 date: 2024-05
+disclosed: 2025-09
 order: 4
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Former employee insider threat
   escalation: RDS database accessed via residual credentials
-  impact: 689K customers' SSNs, financial data
+  impact: ~689K American First Finance customers' SSNs and financial data exposed; $2.8M class-action settlement in 2026
+initial_access:
+- insider_threat
+- compromised_credentials
+impact_categories:
+- data_exfiltration
+aws_services:
+- rds
+mitre_attack:
+- T1078.004
+- T1530
 sources:
 - title: BleepingComputer
   url: https://www.bleepingcomputer.com/news/security/finwise-insider-breach-impacts-689k-american-first-finance-customers/
+  tier: 3
+  publisher: BleepingComputer
 - title: The Register
   url: https://www.theregister.com/2025/09/15/finwise_insider_data_breach/
+  tier: 3
+  publisher: The Register
+- title: Official Class Action Settlement Portal (Minter v. FinWise Bank)
+  url: https://www.finwisedatasettlement.com
+  tier: 1
+  publisher: FinWise Data Settlement

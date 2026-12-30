@@ -1,11 +1,27 @@
 id: 2020-07-live-auctioneers
 name: Live Auctioneers
 date: 2020-07
+disclosed: '2020-07-11'
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Compromised third party software granting access to cloud environment
   escalation: N/A
-  impact: User database, including MD5 hashed credentials
+  impact: 3.4M users' database exfiltrated, including unsalted MD5 hashed passwords
+initial_access:
+- third_party_pivot
+- compromised_credentials
+credential_type:
+- third_party_token
+impact_categories:
+- data_exfiltration
+mitre_attack:
+- T1199
+- T1078.004
 sources:
 - title: Washington State OAG -  Live Auctioneers
   url: https://www.atg.wa.gov/live-auctioneers/
+  tier: 1
+  publisher: Washington State Office of the Attorney General

@@ -1,11 +1,27 @@
 id: 2019-09-malindo-air
 name: Malindo Air
 date: 2019-09
+disclosed: '2019-09-18'
 order: 2
+clouds:
+- aws
+ai_assisted: false
 summary:
-  root_cause: Former employee insider threat
+  root_cause: Two former employees of third-party e-commerce vendor GoQuo improperly accessed customer data on AWS
   escalation: N/A
   impact: 35 million PII records
+initial_access:
+- insider_threat
+- third_party_pivot
+impact_categories:
+- data_exfiltration
+aws_services:
+- s3
+mitre_attack:
+- T1078.004
+- T1530
 sources:
 - title: 'Malindo Air: Data Breach Was Inside Job'
   url: https://www.infosecurity-magazine.com/news/malindo-air-data-breach-was-inside/
+  tier: 3
+  publisher: Infosecurity Magazine

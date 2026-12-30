@@ -1,11 +1,37 @@
 id: 2017-05-onelogin
 name: OneLogin
 date: 2017-05
+disclosed: '2017-05-31'
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: AWS keys
-  escalation: Created EC2 instances
-  impact: Accessed database tables (with encrypted data)
+  escalation: Used stolen AWS keys via intermediate host to spin up EC2 instances for reconnaissance
+  impact: Accessed US-region database tables containing users, apps, and keys; OneLogin could not rule out attacker ability to decrypt sensitive customer data
+initial_access:
+- compromised_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+- credential_harvesting
+aws_services:
+- ec2
+- iam
+cloudtrail_apis:
+- ec2:RunInstances
+mitre_attack:
+- T1078.004
+- T1578.002
+- T1552
 sources:
 - title: May 31, 2017 Security Incident
   url: https://web.archive.org/web/20210620180614/https://www.onelogin.com/blog/may-31-2017-security-incident
+  tier: 1
+  publisher: OneLogin
+- title: OneLogin Breach Exposed Ability to Decrypt Data
+  url: https://krebsonsecurity.com/2017/06/onelogin-breach-exposed-ability-to-decrypt-data/
+  tier: 3
+  publisher: KrebsOnSecurity

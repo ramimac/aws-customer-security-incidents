@@ -1,11 +1,31 @@
 id: 2019-03-voova
 name: Voova
 date: 2019-03
+disclosed: '2019-03-01'
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Stolen credentials by former employee
   escalation: N/A
-  impact: Deleted 23 servers
+  impact: Deleted 23 AWS servers with unrecoverable data (~£500k damages); perpetrator sentenced to 2 years in prison
+initial_access:
+- insider_threat
+- compromised_credentials
+credential_type:
+- console_password
+impact_categories:
+- sabotage_deletion
+- outage
+aws_services:
+- ec2
+- iam
+mitre_attack:
+- T1078.004
+- T1485
 sources:
 - title: Sacked IT guy annihilates 23 of his ex-employer’s AWS servers
   url: https://nakedsecurity.sophos.com/2019/03/22/sacked-it-guy-annihilates-23-of-his-ex-employers-aws-servers/
+  tier: 3
+  publisher: Sophos Naked Security

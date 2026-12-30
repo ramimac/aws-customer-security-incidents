@@ -1,10 +1,12 @@
 id: 2026-05-arup-group
 name: Arup Group
 date: 2026-05
+disclosed: '2026-05-10'
 order: 2
 clouds:
 - aws
 - azure
+- gcp
 ai_assisted: false
 summary:
   root_cause: GitHub personal access token in JavaScript file
@@ -16,11 +18,15 @@ credential_type:
 - third_party_token
 impact_categories:
 - data_exfiltration
+- ransomware_extortion
+- credential_harvesting
 aws_services:
 - s3
 mitre_attack:
 - T1552.001
 - T1530
+actors:
+- fulcrumsec
 sources:
 - title: BushidoToken
   url: https://blog.bushidotoken.net/2026/06/uk-cybercrime-journal-arup-group.html

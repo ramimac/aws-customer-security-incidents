@@ -1,11 +1,34 @@
 id: 2023-11-cloudflare
 name: Cloudflare
 date: 2023-11
+disclosed: '2024-02-01'
 order: 1
+clouds:
+- aws
+- cloudflare
+ai_assisted: false
 summary:
   root_cause: Pivot from Okta compromise due to un-rotated access token
-  escalation: N/A
-  impact: N/A
+  escalation: Accessed internal Atlassian (Jira, Confluence, Bitbucket) and an isolated AWS environment via 1 unrotated token and 3 service accounts
+  impact: Internal wiki, bug database, and source code accessed; no customer data or production systems impacted
+initial_access:
+- third_party_pivot
+- compromised_credentials
+credential_type:
+- third_party_token
+impact_categories:
+- data_exfiltration
+aws_services:
+- iam
+mitre_attack:
+- T1078.004
+- T1199
 sources:
 - title: Cloudflare - Thanksgiving 2023 security incident
   url: https://web.archive.org/web/20240201200520/https://blog.cloudflare.com/thanksgiving-2023-security-incident/
+  tier: 1
+  publisher: Cloudflare
+- title: Cloudflare Official Incident Report
+  url: https://blog.cloudflare.com/thanksgiving-2023-security-incident/
+  tier: 1
+  publisher: Cloudflare

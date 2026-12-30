@@ -1,6 +1,7 @@
 id: 2025-02-bybit-safe-wallet
 name: Bybit / Safe{Wallet}
 date: 2025-02
+disclosed: '2025-02-21'
 order: 1
 clouds:
 - aws
@@ -19,6 +20,7 @@ impact_categories:
 aws_services:
 - s3
 - sts
+- cloudfront
 cloudtrail_apis:
 - s3:PutObject
 mitre_attack:
@@ -36,3 +38,11 @@ sources:
   url: https://lazarus.day/incidents/bybit/
   tier: 2
   publisher: lazarus.day
+- title: FBI Public Service Announcement I-022625-PSA
+  url: https://www.ic3.gov/PSA/2025/PSA250226
+  tier: 1
+  publisher: FBI
+- title: Safe Ecosystem Foundation Statement on Bybit Incident
+  url: https://safefoundation.org/blog/safe-ecosystem-foundation-statement
+  tier: 1
+  publisher: Safe Ecosystem Foundation

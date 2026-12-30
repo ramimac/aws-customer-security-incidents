@@ -2,10 +2,33 @@ id: 2021-07-uran-company
 name: Uran Company
 date: 2021-07
 order: 1
+clouds:
+- aws
 summary:
-  root_cause: Compromised Drupal with API keys
+  root_cause: Overprivileged AWS API key shared for SES exposed via compromised outdated Drupal site
   escalation: N/A
-  impact: Cryptomining
+  impact: Dozens of high-tier EC2 instances launched for cryptomining; AWS froze account for a week
+initial_access:
+- vulnerability_exploit
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- cryptojacking
+- outage
+aws_services:
+- ec2
+- ses
+- iam
+cloudtrail_apis:
+- ec2:RunInstances
+mitre_attack:
+- T1190
+- T1552.001
+- T1496.001
+- T1578.002
 sources:
 - title: Clear and Uncommon Story About Overcoming Issues With AWS
   url: https://web.archive.org/web/20221205145546/https://topdigital.agency/clear-and-uncommon-story-about-overcoming-issues-with-aws/
+  tier: 3
+  publisher: Top Digital Agency

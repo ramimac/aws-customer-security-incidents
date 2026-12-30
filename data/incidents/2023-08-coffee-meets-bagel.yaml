@@ -2,10 +2,26 @@ id: 2023-08-coffee-meets-bagel
 name: Coffee Meets Bagel
 date: 2023-08
 order: 1
+clouds:
+- aws
 summary:
   root_cause: Unknown
   escalation: N/A
-  impact: Data deletion, 7-day service outage
+  impact: Malicious data/file deletion causing 7-day outage (Aug 27–Sep 3, 2023) and unauthorized access to user PII (names, emails, phones, DOBs)
+initial_access:
+- unknown
+impact_categories:
+- sabotage_deletion
+- outage
+- data_exfiltration
+mitre_attack:
+- T1485
 sources:
 - title: The Register
   url: https://www.theregister.com/2023/08/15/coffee_meets_bagel_hack/
+  tier: 3
+  publisher: The Register
+- title: Washington AG Data Breach Notification
+  url: https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA26672.pdf
+  tier: 1
+  publisher: Washington Attorney General

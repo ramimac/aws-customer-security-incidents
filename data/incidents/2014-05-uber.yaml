@@ -1,13 +1,36 @@
 id: 2014-05-uber
 name: Uber
 date: 2014-05
+disclosed: 2015-02
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: GitHub Gist (data analysis script) with AWS credentials
   escalation: N/A
-  impact: 50,000 records, including names and driver’s licenses from S3 hosted database prunes
+  impact: Over 100,000 drivers' records (initially reported as 50,000), including names, driver's licenses, and some SSNs/bank details from unencrypted S3 storage; led to NY AG and FTC settlements
+initial_access:
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- s3
+- iam
+cloudtrail_apis:
+- s3:GetObject
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1530
 sources:
 - title: 'Exclusive: In lawsuit over hacking, Uber probes IP address assigned to Lyft exec - sources'
   url: https://www.reuters.com/article/uk-uber-tech-lyft-hacking-exclusive/exclusive-in-lawsuit-over-hacking-uber-probes-ip-address-assigned-to-lyft-exec-sources-idUKKCN0S20D020151008
+  tier: 3
+  publisher: Reuters
 - title: A blameless post-mortem of USA v. Joseph Sullivan
   url: https://magoo.medium.com/a-blameless-post-mortem-of-usa-v-joseph-sullivan-a137162f7fc9
+  tier: 2
+  publisher: Ryan McGeehan (Medium)

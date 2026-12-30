@@ -1,11 +1,32 @@
 id: 2019-10-imperva
 name: Imperva
 date: 2019-10
+disclosed: '2019-08-27'
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: “Internal compute instance” globally accessible, “Contained” AWS API key
-  escalation: N/A
-  impact: RDS snapshot stolen
+  escalation: Stolen administrative AWS API key from compromised EC2 instance used to access production RDS snapshot
+  impact: Legacy Cloud WAF RDS snapshot stolen (emails, hashed passwords, ~1,400 API keys, ~13,500 SSL certificates)
+initial_access:
+- misconfiguration
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+- credential_harvesting
+aws_services:
+- ec2
+- iam
+- rds
+mitre_attack:
+- T1190
+- T1552.001
+- T1078.004
 sources:
 - title: Imperva Security Update
   url: https://web.archive.org/web/20210620143023/https://www.imperva.com/blog/ceoblog/
+  tier: 1
+  publisher: Imperva

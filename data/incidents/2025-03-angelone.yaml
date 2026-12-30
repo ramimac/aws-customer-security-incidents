@@ -1,6 +1,7 @@
 id: 2025-03-angelone
 name: AngelOne
 date: 2025-03
+disclosed: '2025-02-28'
 order: 1
 clouds:
 - aws

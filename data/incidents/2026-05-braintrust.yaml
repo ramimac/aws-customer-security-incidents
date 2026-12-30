@@ -1,18 +1,26 @@
 id: 2026-05-braintrust
 name: Braintrust
 date: 2026-05
+disclosed: '2026-05-05'
 order: 1
 clouds:
 - aws
 ai_assisted: false
 summary:
-  root_cause: Unknown (under investigation)
-  escalation: N/A
-  impact: Customer API keys for AI models exposed
+  root_cause: Compromised employee credential accessing temporary AWS EC2 migration instance
+  escalation: Accessed control plane database migration backup containing decrypted AI provider API keys
+  impact: Customer AI provider API keys exposed; 30 customers reported suspicious activity
 initial_access:
-- unknown
+- compromised_credentials
 impact_categories:
 - credential_harvesting
+- data_exfiltration
+aws_services:
+- ec2
+- iam
+mitre_attack:
+- T1078.004
+- T1552.001
 sources:
 - title: TechCrunch - Braintrust confirms breach
   url: https://techcrunch.com/2026/05/06/ai-evaluation-startup-braintrust-confirms-breach-tells-every-customer-to-rotate-sensitive-keys/

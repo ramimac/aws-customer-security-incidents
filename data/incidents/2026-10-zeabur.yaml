@@ -4,11 +4,12 @@ date: 2026-10
 order: 1
 clouds:
 - aws
+- gcp
 ai_assisted: false
 summary:
   root_cause: Plaintext AWS keys and cluster admin tokens in private config repository (suspected access via GitHub App private key leaked in August 2026)
   escalation: Over-privileged IAM key read all S3 buckets including user database backups, attempted Amazon Bedrock calls; shared cluster admin across 9 regions, commands run in 865 database containers, user impersonation
-  impact: 3.2M+ environment variable records, 321,810 accounts (email, username, phone)
+  impact: 3.2M+ environment variable records, 321,810 accounts, and 101 GCP dedicated servers compromised; Zeabur permanently shut down Dec 31, 2026
 initial_access:
 - leaked_credentials
 credential_type:
@@ -17,6 +18,7 @@ credential_type:
 impact_categories:
 - data_exfiltration
 - credential_harvesting
+- llmjacking
 aws_services:
 - iam
 - s3
@@ -29,9 +31,13 @@ mitre_attack:
 - T1552.001
 - T1078.004
 - T1530
-- T1496
+- T1496.004
 sources:
 - title: October 2026 Security Incident
   url: https://zeabur.com/blogs/october-2026-security-incident
+  tier: 1
+  publisher: Zeabur
+- title: Zeabur Shutdown Announcement
+  url: https://zeabur.com/blogs/zeabur-is-shutting-down
   tier: 1
   publisher: Zeabur

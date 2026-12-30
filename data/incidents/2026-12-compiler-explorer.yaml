@@ -1,18 +1,20 @@
 id: 2026-12-compiler-explorer
 name: Compiler Explorer
 date: 2026-12
+disclosed: '2026-12-19'
 order: 3
 clouds:
 - aws
 ai_assisted: true
 summary:
-  root_cause: Linux kernel vulnerability enabling sandbox breakout
+  root_cause: Linux kernel vulnerabilities (CVE-2026-145930 'Dirty Wrap' and CVE-2026-143204) enabling sandbox breakout
   escalation: Reached admin infrastructure, provisioned unauthorized AWS GPU instance to host DeepSeek
   impact: ~$700 unauthorized AWS GPU charges, ~$100 stolen AI API credits
 initial_access:
 - vulnerability_exploit
 impact_categories:
 - llmjacking
+- outage
 aws_services:
 - ec2
 cloudtrail_apis:
@@ -20,7 +22,12 @@ cloudtrail_apis:
 mitre_attack:
 - T1190
 - T1611
-- T1496
+- T1496.001
+- T1496.004
+- T1578.002
+cves:
+- CVE-2026-145930
+- CVE-2026-143204
 sources:
 - title: Matt Godbolt Postmortem
   url: https://www.patreon.com/mattgodbolt/posts/postmortem-on-12-178783593

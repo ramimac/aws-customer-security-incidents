@@ -1,11 +1,23 @@
 id: 2020-08-global-tel-link-gtl
 name: Global Tel*Link (GTL)
 date: 2020-08
+disclosed: 2021-05
 order: 2
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Unprotected test data in AWS cloud
   escalation: N/A
-  impact: 650K users' sensitive data (SSN, DOB, messages) sold on dark web
+  impact: ~650K users' sensitive data (SSN, DOB, messages) exposed and sold on dark web; FTC final order (Feb 2024)
+initial_access:
+- misconfiguration
+impact_categories:
+- data_exfiltration
+mitre_attack:
+- T1530
 sources:
 - title: FTC Complaint
   url: https://www.ftc.gov/system/files/ftc_gov/pdf/Complaint-GlobalTelLink.pdf
+  tier: 1
+  publisher: Federal Trade Commission

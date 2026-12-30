@@ -1,11 +1,30 @@
 id: 2018-drizly
 name: Drizly
 date: '2018'
+disclosed: '2022-10-24'
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: AWS Credentials committed to public github repo
   escalation: N/A
   impact: Cryptojacking
+initial_access:
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- cryptojacking
+aws_services:
+- ec2
+- iam
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1496.001
 sources:
 - title: FEDERAL TRADE COMMISSION - Drizly Complaint
   url: https://www.ftc.gov/news-events/news/press-releases/2022/10/ftc-takes-action-against-drizly-its-ceo-james-cory-rellas-security-failures-exposed-data-25-million
+  tier: 1
+  publisher: Federal Trade Commission

@@ -1,11 +1,27 @@
 id: 2021-10-hpe-aruba
 name: HPE Aruba
 date: 2021-10
+disclosed: 2021-11
 order: 1
+clouds:
+- aws
 summary:
   root_cause: Unknown exposure of Access Key
   escalation: N/A
-  impact: Potential access to network telemetry and contact trace data
+  impact: 18-day unauthorized access (Oct 9-27, 2021) to Aruba Central network telemetry and Wi-Fi contact tracing repositories
+initial_access:
+- compromised_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- iam
+mitre_attack:
+- T1078.004
+- T1530
 sources:
 - title: Aruba Central Security Incident
   url: https://www.arubanetworks.com/support-services/security-bulletins/central-incident-faq/
+  tier: 1
+  publisher: HPE Aruba Networking

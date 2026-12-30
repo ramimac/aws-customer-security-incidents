@@ -1,11 +1,29 @@
 id: 2023-11-sumo-logic
 name: Sumo Logic
 date: 2023-11
+disclosed: '2023-11-07'
 order: 2
+clouds:
+- aws
+ai_assisted: false
 summary:
-  root_cause: Compromised credential
+  root_cause: Compromised static AWS infrastructure credential detected via CloudTrail logs
   escalation: N/A
-  impact: N/A
+  impact: No customer data impacted or exfiltrated; customers advised to rotate API access keys and webhook credentials
+initial_access:
+- compromised_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- prevented
+aws_services:
+- iam
+- cloudtrail
+mitre_attack:
+- T1078.004
+- T1552
 sources:
 - title: Sumo Logic Security Notice
   url: https://www.sumologic.com/solutions/security/response-center
+  tier: 1
+  publisher: Sumo Logic

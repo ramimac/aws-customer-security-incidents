@@ -1,11 +1,51 @@
 id: 2019-04-capital-one
 name: Capital One
 date: 2019-04
+disclosed: '2019-07-29'
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: '"Misconfigured WAF" that allowed for a SSRF attack'
   escalation: Over-privileged EC2 Role
-  impact: 100 million credit applications
+  impact: 106M credit card applicants (100M US, 6M Canada); $80M OCC fine and $190M class-action settlement
+initial_access:
+- ssrf_imds
+- misconfiguration
+credential_type:
+- imds_role
+impact_categories:
+- data_exfiltration
+aws_services:
+- ec2
+- iam
+- s3
+cloudtrail_apis:
+- s3:ListBuckets
+- s3:GetObject
+mitre_attack:
+- T1190
+- T1552.005
+- T1530
 sources:
 - title: A Technical Analysis of the Capital One Cloud Misconfiguration Breach
   url: https://cloudsecurityalliance.org/blog/2019/08/09/a-technical-analysis-of-the-capital-one-cloud-misconfiguration-breach
+  tier: 2
+  publisher: Cloud Security Alliance
+- title: Capital One 2019 Cyber Incident Disclosure
+  url: https://www.capitalone.com/digital/facts2019/
+  tier: 1
+  publisher: Capital One
+- title: DOJ Sentencing Press Release
+  url: https://www.justice.gov/usao-wdwa/pr/former-hacker-sentenced-stealing-computer-power-mine-cryptocurrency-and-stealing
+  tier: 1
+  publisher: U.S. Department of Justice
+- title: OCC $80 Million Civil Money Penalty Press Release
+  url: https://www.occ.gov/news-issuances/news-releases/2020/nr-occ-2020-101.html
+  tier: 1
+  publisher: Office of the Comptroller of the Currency
+- title: Federal Reserve Consent Order Press Release
+  url: https://www.federalreserve.gov/newsevents/pressreleases/enforcement20200806a.htm
+  tier: 1
+  publisher: Federal Reserve Board

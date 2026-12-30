@@ -1,11 +1,35 @@
 id: 2021-01-20-20-eye-care-network-and-hearing-care-network
 name: 20/20 Eye Care Network and Hearing Care Network
 date: 2021-01
+disclosed: 2021-05
 order: 2
+clouds:
+- aws
 summary:
   root_cause: Compromised credential
   escalation: N/A
-  impact: S3 buckets accessed then deleted
+  impact: S3 buckets containing PHI/SSNs for 3.25M members accessed and deleted; $3M class-action settlement approved
+initial_access:
+- compromised_credentials
+impact_categories:
+- data_exfiltration
+- sabotage_deletion
+aws_services:
+- s3
+mitre_attack:
+- T1078.004
+- T1530
+- T1485
 sources:
 - title: 20/20 Eye Care Network and Hearing Care Network notify 3,253,822 health plan members of breach that deleted contents of AWS buckets
   url: https://www.databreaches.net/20-20-eye-care-network-and-hearing-care-network-notify-3253822-health-plan-members-of-breach-that-deleted-contents-of-aws-buckets/
+  tier: 3
+  publisher: DataBreaches.net
+- title: California AG Data Breach Notification Filing
+  url: https://oag.ca.gov/ecrime/databreach/reports/sb24-541414
+  tier: 1
+  publisher: California Office of the Attorney General
+- title: Desue v. 20/20 Eye Care Network Settlement Approval Order
+  url: https://law.justia.com/cases/federal/district-courts/florida/flsdce/0:2021cv61275/594926/100/
+  tier: 1
+  publisher: U.S. District Court (S.D. Fla.) via Justia

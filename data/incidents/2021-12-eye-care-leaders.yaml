@@ -1,11 +1,35 @@
 id: 2021-12-eye-care-leaders
 name: Eye Care Leaders
 date: 2021-12
+disclosed: '2022-03-01'
 order: 2
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Unknown
   escalation: Unknown
-  impact: deleted databases and system configuration files, potential theft of [1.5M patient records](https://healthitsecurity.com/news/eye-care-leaders-emr-breach-impacts-at-least-342k-individuals)
+  impact: Deleted AWS-hosted EMR databases and configs; exposed PHI of 2M-3.6M+ patients across downstream clinics; $4M+ class-action settlement
+initial_access:
+- unknown
+impact_categories:
+- sabotage_deletion
+- data_exfiltration
+- supply_chain_downstream
+- outage
+mitre_attack:
+- T1485
+- T1070
 sources:
 - title: Augusta University Health - Breach Disclosure [PDF]
   url: https://dojmt.gov/wp-content/uploads/Augusta-University-Medical-Center-Consumer-Notification-Letter.pdf
+  tier: 1
+  publisher: Montana Department of Justice
+- title: Eye Care Leaders Breach Impact Tally
+  url: https://www.hipaajournal.com/eye-care-leaders-impacts-millions-of-patients/
+  tier: 3
+  publisher: The HIPAA Journal
+- title: Eye Care Leaders $4M+ Class Action Settlement
+  url: https://topclassactions.com/lawsuit-settlements/closed-settlements/eye-care-leaders-ecl-data-breach-class-action-settlement/
+  tier: 3
+  publisher: Top Class Actions

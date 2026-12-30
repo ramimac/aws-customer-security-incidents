@@ -1,11 +1,25 @@
 id: 2024-11-relay-graduate-school-of-education
 name: Relay Graduate School of Education
 date: 2024-11
+disclosed: '2025-01-10'
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Unknown
   escalation: AWS-hosted applications accessed, files deleted
   impact: 22,769 student records (PII)
+initial_access:
+- unknown
+impact_categories:
+- data_exfiltration
+- sabotage_deletion
+mitre_attack:
+- T1530
+- T1485
 sources:
 - title: Breach Notification
   url: https://www.mass.gov/doc/2025-81-relay-graduate-school-of-education/download
+  tier: 1
+  publisher: Massachusetts OCABR

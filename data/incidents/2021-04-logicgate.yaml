@@ -1,11 +1,29 @@
 id: 2021-04-logicgate
 name: LogicGate
 date: 2021-04
+disclosed: '2021-04-13'
 order: 2
+clouds:
+- aws
 summary:
   root_cause: Compromised credentials
   escalation: N/A
-  impact: Backup files in S3 stolen
+  impact: Encrypted Risk Cloud S3 backups decrypted; 47,035 individuals' PHI potentially exposed
+initial_access:
+- compromised_credentials
+impact_categories:
+- data_exfiltration
+aws_services:
+- s3
+mitre_attack:
+- T1078.004
+- T1530
 sources:
 - title: Risk startup LogicGate confirms data breach
   url: https://web.archive.org/web/20210519233848/https://techcrunch.com/2021/04/13/logicgate-risk-cloud-data-breach/
+  tier: 3
+  publisher: TechCrunch
+- title: HIPAA Journal Breach Report (47,035 PHI Records)
+  url: https://www.hipaajournal.com/risk-and-compliance-firm-reports-breach-of-47035-records/
+  tier: 3
+  publisher: The HIPAA Journal

@@ -1,6 +1,7 @@
 id: 2026-07-hugging-face
 name: Hugging Face
 date: 2026-07
+disclosed: '2026-07-16'
 order: 2
 clouds:
 - aws
@@ -20,12 +21,27 @@ aws_services:
 - eks
 - ec2
 - iam
+- sts
+- ecr
+- vpc
+- secretsmanager
+cloudtrail_apis:
+- sts:GetCallerIdentity
+- ec2:DescribeVpcs
+- eks:ListClusters
+- ecr:DescribeRepositories
+- secretsmanager:ListSecrets
 mitre_attack:
 - T1190
 - T1552.005
 - T1611
+- T1555.006
 sources:
 - title: Technical Timeline of the July 2026 Incident
   url: https://huggingface.co/blog/agent-intrusion-technical-timeline
+  tier: 1
+  publisher: Hugging Face
+- title: Security Incident Disclosure - July 2026
+  url: https://huggingface.co/blog/security-incident-july-2026
   tier: 1
   publisher: Hugging Face

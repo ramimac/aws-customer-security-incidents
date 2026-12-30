@@ -1,11 +1,35 @@
 id: 2021-12-flexbooker
 name: Flexbooker
 date: 2021-12
+disclosed: 2022-01
 order: 4
+clouds:
+- aws
+ai_assisted: false
 summary:
-  root_cause: Unknown
+  root_cause: Compromised AWS account (vector undisclosed)
   escalation: Unknown
-  impact: 3.7M first and last names, email addresses, phone numbers, "encrypted" passwords
+  impact: 3.7M user records stolen (names, emails, phones, password hashes, partial payment data); ~12-hour outage
+initial_access:
+- compromised_credentials
+impact_categories:
+- data_exfiltration
+- outage
+mitre_attack:
+- T1078.004
+- T1530
+actors:
+- uawrongteam
 sources:
 - title: Booking management platform FlexBooker leaks 3.7 million user records
   url: https://therecord.media/booking-management-platform-flexbooker-leaks-3-7-million-user-records/
+  tier: 3
+  publisher: The Record
+- title: Imperva Analysis of FlexBooker AWS Breach
+  url: https://www.imperva.com/blog/five-takeaways-from-flexbookers-data-breach/
+  tier: 2
+  publisher: Imperva
+- title: Bitdefender Coverage of FlexBooker Breach
+  url: https://www.bitdefender.com/en-us/blog/hotforsecurity/over-3-7-million-accounts-compromised-in-flexbooker-data-breach
+  tier: 2
+  publisher: Bitdefender

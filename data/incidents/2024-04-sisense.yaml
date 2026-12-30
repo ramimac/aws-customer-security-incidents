@@ -1,11 +1,41 @@
 id: 2024-04-sisense
 name: Sisense
 date: 2024-04
+disclosed: '2024-04-11'
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Credentials stolen from Gitlab repository
-  escalation: N/A
-  impact: Terabytes of customer data exfiltrated from S3
+  escalation: Hardcoded token in self-managed GitLab used to access AWS S3 buckets
+  impact: Terabytes of customer data, access tokens, passwords, and SSL certificates exfiltrated from S3; CISA issued emergency alert
+initial_access:
+- compromised_credentials
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+- credential_harvesting
+- supply_chain_downstream
+aws_services:
+- s3
+- iam
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1530
 sources:
 - title: Why CISA is Warning CISOs About a Breach at Sisense
   url: https://krebsonsecurity.com/2024/04/why-cisa-is-warning-cisos-about-a-breach-at-sisense/
+  tier: 3
+  publisher: KrebsOnSecurity
+- title: 'CISA Alert: Compromise of Sisense Customer Data'
+  url: https://www.cisa.gov/news-events/alerts/2024/04/11/compromise-sisense-customer-data
+  tier: 1
+  publisher: CISA
+- title: Sisense Official Security Incident Update
+  url: https://www.sisense.com/blog/more-on-the-april-2024-security-incident/
+  tier: 1
+  publisher: Sisense

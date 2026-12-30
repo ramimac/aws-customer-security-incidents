@@ -1,11 +1,44 @@
 id: 2022-11-ftx
 name: FTX
 date: 2022-11
+disclosed: '2022-11-11'
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
-  root_cause: Private keys in Secrets Manager without HSM protection, GuardDuty not enabled
-  escalation: Unknown, credentials broadly accessible to employees
+  root_cause: SIM-swap attack bypassing SMS MFA; private keys and decryption keys stored in AWS Secrets Manager without HSM and GuardDuty disabled
+  escalation: Shared single AWS account across FTX and Alameda with broad access to Secrets Manager private keys
   impact: $432M+ cryptocurrency stolen during bankruptcy chaos
+initial_access:
+- social_engineering
+- compromised_credentials
+impact_categories:
+- financial_crypto_theft
+- credential_harvesting
+aws_services:
+- secretsmanager
+- guardduty
+- ec2
+- iam
+mitre_attack:
+- T1078.004
+- T1111
+- T1555.006
 sources:
 - title: breaches.cloud
   url: https://www.breaches.cloud/incidents/ftx/
+  tier: 2
+  publisher: breaches.cloud
+- title: FTX Bankruptcy Docket and Interim Reports Portal
+  url: https://restructuring.ra.kroll.com/FTX/
+  tier: 1
+  publisher: Kroll Restructuring Administration
+- title: Cloud Security Alliance Analysis of FTX Hack
+  url: https://cloudsecurityalliance.org/blog/2025/09/02/a-successful-sim-swap-attack-unpacking-the-2022-ftx-hack
+  tier: 2
+  publisher: Cloud Security Alliance
+- title: Federal Indictment Links SIM-Swapping Ring to FTX Hack
+  url: https://krebsonsecurity.com/2024/02/arrests-in-400m-sim-swap-tied-to-heist-at-ftx/
+  tier: 3
+  publisher: Krebs on Security

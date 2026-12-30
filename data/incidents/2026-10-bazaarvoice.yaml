@@ -9,13 +9,16 @@ ai_assisted: false
 summary:
   root_cause: Compromised third-party integration access into an isolated AWS environment
   escalation: Data exfiltrated across subset of retail client accounts (claimed by threat actor n0n)
-  impact: Consumer names, emails, IP addresses, city-level locations, and online order details exposed
+  impact: Consumer names, emails, IP addresses, city-level locations, and online order details exposed across retail clients; data leaked by n0n in Dec 2026
 initial_access:
 - third_party_pivot
 impact_categories:
 - data_exfiltration
+- ransomware_extortion
+- supply_chain_downstream
 mitre_attack:
 - T1199
+- T1567
 actors:
 - n0n
 sources:

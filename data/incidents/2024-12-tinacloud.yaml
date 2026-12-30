@@ -1,11 +1,33 @@
 id: 2024-12-tinacloud
 name: TinaCloud
 date: 2024-12
+disclosed: '2024-12-23'
 order: 2
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Credentials leaked in JS file
   escalation: N/A
   impact: SES abuse for phishing
+initial_access:
+- leaked_credentials
+- ci_cd_supply_chain
+credential_type:
+- root
+- long_lived_iam_key
+impact_categories:
+- email_sms_abuse
+aws_services:
+- iam
+- ses
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1566
+- T1496.004
 sources:
 - title: 'TinaCloud: Public Disclosure of Security Breach'
   url: https://tina.io/blog/2024-12-tinacloud-public-disclosure-security-breach
+  tier: 1
+  publisher: TinaCMS

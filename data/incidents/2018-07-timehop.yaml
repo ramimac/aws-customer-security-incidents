@@ -1,11 +1,39 @@
 id: 2018-07-timehop
 name: Timehop
 date: 2018-07
+disclosed: '2018-07-08'
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Compromised admin credentials without MFA
-  escalation: N/A
+  escalation: Created rogue IAM admin users and access keys for persistence
   impact: 21 million users' data including emails, phone numbers, social media tokens
+initial_access:
+- compromised_credentials
+credential_type:
+- console_password
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+- credential_harvesting
+aws_services:
+- iam
+cloudtrail_apis:
+- signin:ConsoleLogin
+- iam:CreateUser
+- iam:CreateAccessKey
+mitre_attack:
+- T1078.004
+- T1136.003
+- T1098.001
 sources:
 - title: TechCrunch
   url: https://techcrunch.com/2018/07/09/timehop-discloses-july-4-data-breach-affecting-21-million/
+  tier: 3
+  publisher: TechCrunch
+- title: Timehop Security Incident Report
+  url: https://www.timehop.com/security
+  tier: 1
+  publisher: Timehop

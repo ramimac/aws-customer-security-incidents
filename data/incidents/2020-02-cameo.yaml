@@ -1,11 +1,29 @@
 id: 2020-02-cameo
 name: Cameo
 date: 2020-02
+disclosed: '2020-02-20'
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Credentials in mobile app package
   escalation: N/A
   impact: Access to backend infrastructure, including user data
+initial_access:
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- prevented
+aws_services:
+- iam
+- s3
+mitre_attack:
+- T1552.001
+- T1530
 sources:
 - title: Celeb Shout-Out App Cameo Exposes Private Videos and User Data
   url: https://www.vice.com/en/article/akwj5z/cameo-app-exposed-private-videos-user-data-passwords
+  tier: 3
+  publisher: VICE Motherboard

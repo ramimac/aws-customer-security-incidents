@@ -1,6 +1,7 @@
 id: 2025-12-eurail-b-v
 name: Eurail B.V.
 date: 2025-12
+disclosed: '2026-03-27'
 order: 1
 clouds:
 - aws
@@ -13,6 +14,7 @@ initial_access:
 - unknown
 impact_categories:
 - data_exfiltration
+- ransomware_extortion
 aws_services:
 - s3
 mitre_attack:

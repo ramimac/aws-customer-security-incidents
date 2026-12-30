@@ -1,11 +1,34 @@
 id: 2024-06-coinstats
 name: CoinStats
 date: 2024-06
+disclosed: '2024-06-22'
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Social engineering leading employee to execute malware
   escalation: AWS infrastructure and HashiCorp Vault accessed (wallet 2FA PINs and WaaS API keys exposed)
   impact: ~$2.2M drained from 1,590 wallets; production rebuilt
+initial_access:
+- social_engineering
+credential_type:
+- third_party_token
+impact_categories:
+- financial_crypto_theft
+- outage
+mitre_attack:
+- T1566
+- T1555.006
+- T1078.004
+actors:
+- lazarus-group
 sources:
 - title: CoinStats Security Incident Report
   url: https://coinstats.app/blog/security-incident-report/
+  tier: 1
+  publisher: CoinStats
+- title: lazarus.day CoinStats Incident Profile
+  url: https://lazarus.day/incidents/coinstats/
+  tier: 2
+  publisher: lazarus.day

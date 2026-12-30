@@ -2,10 +2,50 @@ id: 2021-12-illuminate-education
 name: Illuminate Education
 date: 2021-12
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Stale former employee credentials (3.5 years post-departure)
   escalation: AWS security groups modified, database passwords reset, resources deleted
-  impact: 10.1M students' data exfiltrated from S3/SQL backups
+  impact: 10.1M students' data exfiltrated from S3/SQL backups; $5.1M multistate AG settlement and FTC final order
+initial_access:
+- compromised_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+- sabotage_deletion
+aws_services:
+- iam
+- ec2
+- rds
+- s3
+cloudtrail_apis:
+- ec2:AuthorizeSecurityGroupIngress
+- iam:CreateUser
+- iam:CreateAccessKey
+- s3:GetObject
+mitre_attack:
+- T1078.004
+- T1136.003
+- T1098.001
+- T1530
+- T1562.007
 sources:
 - title: FTC Action
   url: https://www.ftc.gov/news-events/news/press-releases/2025/12/ftc-takes-action-against-education-technology-provider-failing-secure-students-personal-data
+  tier: 1
+  publisher: Federal Trade Commission
+- title: California AG $5.1M Multistate Settlement
+  url: https://oag.ca.gov/news/press-releases/attorney-general-bonta-joins-states-securing-51-million-settlements-education
+  tier: 1
+  publisher: California Attorney General
+- title: New York AG $5.1M Multistate Settlement
+  url: https://ag.ny.gov/sites/default/files/settlements-agreements/illuminate-education-inc-assurance-of-discontinuance-2025.pdf
+  tier: 1
+  publisher: New York Attorney General
+- title: Connecticut AG $5.1M Multistate Settlement
+  url: https://portal.ct.gov/ag/press-releases/2025-press-releases/attorney-general-tong-enters-into-settlement-in-first-action-under-student-data-privacy-law
+  tier: 1
+  publisher: Connecticut Attorney General

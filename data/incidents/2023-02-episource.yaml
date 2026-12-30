@@ -2,10 +2,26 @@ id: 2023-02-episource
 name: Episource
 date: 2023-02
 order: 1
+clouds:
+- aws
 summary:
   root_cause: Unauthorized access to AWS environment
-  escalation: Ransomware
-  impact: 5.4 million healthcare records
+  escalation: Unknown
+  impact: PHI accessed across client health plans (no SSNs); note 5.4M–6.7M ransomware breach occurred separately in Feb 2025
+initial_access:
+- unknown
+impact_categories:
+- data_exfiltration
 sources:
 - title: HIPAA Journal
   url: https://www.hipaajournal.com/episource-data-breach/
+  tier: 3
+  publisher: The HIPAA Journal
+- title: California AG Data Breach Notification (Feb 2023 AWS Incident)
+  url: https://oag.ca.gov/system/files/EpiSource%20Notice%20Letter%20%285.27.23%29.pdf
+  tier: 1
+  publisher: California Office of the Attorney General
+- title: HIPAA Journal Report on Feb 2023 Episource AWS Breach
+  url: https://www.hipaajournal.com/great-valley-cardiology-181700-data-breach/
+  tier: 3
+  publisher: The HIPAA Journal

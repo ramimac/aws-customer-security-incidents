@@ -2,10 +2,28 @@ id: 2020-09-shopback
 name: ShopBack
 date: 2020-09
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: AWS access key exposed in GitHub commit history
   escalation: Modified security settings, created staging database instance
-  impact: 1.45M users' data including emails, bank accounts, partial credit cards
+  impact: 1.45M users' data (emails, bank accounts, partial credit cards) exfiltrated; fined S$74,400 by PDPC
+initial_access:
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- iam
+- rds
+mitre_attack:
+- T1078.004
+- T1552.001
+- T1562.007
 sources:
 - title: PDPC Decision
   url: https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Commissions-Decisions/Decision---Ecommerce-Enablers.pdf
+  tier: 1
+  publisher: PDPC Singapore

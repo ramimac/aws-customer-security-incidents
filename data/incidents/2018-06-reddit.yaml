@@ -1,11 +1,27 @@
 id: 2018-06-reddit
 name: Reddit
 date: 2018-06
+disclosed: '2018-08-01'
 order: 2
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Employee SMS intercepted for 2FA bypass
   escalation: N/A
   impact: Internal systems accessed, user data including messages
+initial_access:
+- compromised_credentials
+credential_type:
+- console_password
+impact_categories:
+- data_exfiltration
+mitre_attack:
+- T1078.004
+- T1111
+- T1530
 sources:
 - title: We had a security incident. Here's what you need to know.
   url: https://www.reddit.com/r/announcements/comments/93qnm5/we_had_a_security_incident_heres_what_you_need_to/
+  tier: 1
+  publisher: Reddit

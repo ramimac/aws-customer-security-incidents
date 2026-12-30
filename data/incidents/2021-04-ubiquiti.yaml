@@ -1,11 +1,39 @@
 id: 2021-04-ubiquiti
 name: Ubiquiti
 date: 2021-04
+disclosed: '2021-01-11'
 order: 3
+clouds:
+- aws
 summary:
-  root_cause: Compromised credentials from IT employee Lastpass (alleged former employee insider threat)
+  root_cause: 'Insider threat: senior cloud engineer Nickolas Sharp abused admin AWS and GitHub credentials'
   escalation: N/A
-  impact: root administrator access to all AWS accounts, extortion
+  impact: Gigabytes of AWS and GitHub data stolen, $1.9M extortion attempt, log retention altered, $4B market cap drop; perpetrator sentenced to 6 years
+initial_access:
+- insider_threat
+impact_categories:
+- data_exfiltration
+- ransomware_extortion
+aws_services:
+- s3
+mitre_attack:
+- T1078.004
+- T1530
+- T1562.008
 sources:
 - title: Ubiquiti All But Confirms Breach Response Iniquity
   url: https://web.archive.org/web/20210731152054/https://krebsonsecurity.com/2021/04/ubiquiti-all-but-confirms-breach-response-iniquity/
+  tier: 3
+  publisher: KrebsOnSecurity
+- title: Ubiquiti Update to January 2021 Account Notification
+  url: https://community.ui.com/questions/Update-to-January-2021-Account-Notification/496fddf0-589f-431b-b46d-c54d7ab708eb
+  tier: 1
+  publisher: Ubiquiti
+- title: DOJ Indictment Press Release (Nickolas Sharp)
+  url: https://www.justice.gov/usao-sdny/pr/former-employee-technology-company-charged-stealing-confidential-data-and-extorting
+  tier: 1
+  publisher: U.S. Department of Justice
+- title: DOJ Sentencing Press Release (Nickolas Sharp)
+  url: https://www.justice.gov/usao-sdny/pr/former-employee-technology-company-sentenced-six-years-prison-stealing-confidential-data
+  tier: 1
+  publisher: U.S. Department of Justice

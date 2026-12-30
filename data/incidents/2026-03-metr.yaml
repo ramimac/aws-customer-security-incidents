@@ -23,7 +23,7 @@ aws_services:
 mitre_attack:
 - T1190
 - T1098.004
-- T1496
+- T1496.004
 sources:
 - title: Update on Security at METR
   url: https://metr.org/blog/2026-08-31-security-update/

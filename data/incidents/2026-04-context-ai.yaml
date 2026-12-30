@@ -1,6 +1,7 @@
 id: 2026-04-context-ai
 name: Context.ai
 date: 2026-04
+disclosed: '2026-04-19'
 order: 3
 clouds:
 - aws

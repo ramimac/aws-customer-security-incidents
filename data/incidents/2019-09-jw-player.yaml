@@ -1,11 +1,27 @@
 id: 2019-09-jw-player
 name: JW Player
 date: 2019-09
+disclosed: '2018-09-20'
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Weave Scope (publicly exposed), RCE by design
   escalation: N/A
   impact: Cryptojacking
+initial_access:
+- misconfiguration
+impact_categories:
+- cryptojacking
+aws_services:
+- ec2
+- elb
+mitre_attack:
+- T1190
+- T1496.001
 sources:
 - title: How A Cryptocurrency Miner Made Its Way onto Our Internal Kubernetes Clusters
   url: https://web.archive.org/web/20210828044334/https://medium.com/jw-player-engineering/how-a-cryptocurrency-miner-made-its-way-onto-our-internal-kubernetes-clusters-9b09c4704205
+  tier: 1
+  publisher: JW Player

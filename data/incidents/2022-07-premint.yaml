@@ -1,11 +1,37 @@
 id: 2022-07-premint
 name: PREMINT
 date: 2022-07
+disclosed: '2022-07-17'
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: S3 global write access
-  escalation: Unknown
-  impact: NFT Theft (supply chain)
+  escalation: Injected malicious JS into S3-hosted frontend prompting setApprovalForAll wallet approvals
+  impact: 314 NFTs (~275 ETH / ~$375K-$438K) stolen from users; victims later reimbursed
+initial_access:
+- misconfiguration
+impact_categories:
+- financial_crypto_theft
+- supply_chain_downstream
+aws_services:
+- s3
+cloudtrail_apis:
+- s3:PutObject
+mitre_attack:
+- T1195.002
+- T1189
 sources:
 - title: Full Analysis of the PREMINT Attack Incident
   url: https://www.chaincatcher.com/en/article/2076680
+  tier: 3
+  publisher: ChainCatcher
+- title: CertiK PREMINT Incident Analysis
+  url: https://www.certik.com/blog/premint-nft-incident-analysis
+  tier: 2
+  publisher: CertiK
+- title: PREMINT Victim Reimbursement Report
+  url: https://decrypt.co/105809/should-victims-of-nft-hacks-be-compensated-by-creators
+  tier: 3
+  publisher: Decrypt

@@ -1,11 +1,38 @@
 id: 2020-09-redmart
 name: RedMart
 date: 2020-09
+disclosed: 2020-10
 order: 2
+clouds:
+- aws
+- alibaba
+ai_assisted: false
 summary:
-  root_cause: AWS keys embedded in source code in S3 bucket
-  escalation: N/A
-  impact: '1.1M users'' data (multi-cloud: AWS + Alibaba)'
+  root_cause: Compromised GitHub account exposed unrotated AWS Chef key, leading to S3 key theft and EC2/OpenVPN pivot to Alibaba Cloud
+  escalation: Launched EC2 instance and altered firewall rules to pivot via OpenVPN to unauthenticated Alibaba Cloud database
+  impact: 898,791 individuals' data exfiltrated (initially reported as 1.1M; AWS + Alibaba); fined S$72,000 by PDPC
+initial_access:
+- compromised_credentials
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- s3
+- ec2
+- iam
+- vpc
+cloudtrail_apis:
+- s3:GetObject
+- ec2:RunInstances
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1562.007
+- T1578.002
 sources:
 - title: PDPC Decision
   url: https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/commissions-decisions/decision---redmart-limited---28102022.pdf
+  tier: 1
+  publisher: Personal Data Protection Commission (Singapore)

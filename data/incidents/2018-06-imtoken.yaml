@@ -2,10 +2,34 @@ id: 2018-06-imtoken
 name: imToken
 date: 2018-06
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Email account compromise
   escalation: Reset AWS account password
-  impact: Minimal customer device data
+  impact: ~36,000 device IDs, ~73,000 public wallet addresses, and ~10,000 emails from 2.0 Beta servers (no funds affected)
+initial_access:
+- compromised_credentials
+credential_type:
+- root
+- console_password
+impact_categories:
+- data_exfiltration
+aws_services:
+- iam
+cloudtrail_apis:
+- signin:PasswordRecoveryRequested
+- signin:ConsoleLogin
+mitre_attack:
+- T1078.004
+- T1098
 sources:
 - title: Disclosure of Security Incidents on imToken
   url: https://archive.ph/bRjXi
+  tier: 1
+  publisher: imToken
+- title: Official Security Incident Disclosure
+  url: https://support.token.im/hc/en-us/articles/360005681954-Disclosure-of-Security-Incidents-on-imToken
+  tier: 1
+  publisher: imToken

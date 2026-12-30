@@ -1,11 +1,30 @@
 id: 2020-08-cryptomining-ami
 name: Cryptomining AMI
 date: 2020-08
+disclosed: '2020-08-21'
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Windows 2008 Server Community AMI
   escalation: N/A
   impact: Monero miner
+initial_access:
+- ci_cd_supply_chain
+impact_categories:
+- cryptojacking
+aws_services:
+- ec2
+mitre_attack:
+- T1195.002
+- T1496.001
 sources:
 - title: Cryptominer Found Embedded in AWS Community AMI
   url: https://web.archive.org/web/20210625192906/https://www.darkreading.com/cloud/cryptominer-found-embedded-in-aws-community-ami/d/d-id/1338713/
+  tier: 3
+  publisher: Dark Reading
+- title: Mitiga Security Advisory
+  url: https://medium.com/mitiga-io/security-advisory-mitiga-recommends-all-aws-customers-running-community-amis-to-verify-them-for-5c3e8b47d2d8
+  tier: 2
+  publisher: Mitiga

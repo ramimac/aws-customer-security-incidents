@@ -1,11 +1,34 @@
 id: 2021-02-sendtech
 name: Sendtech
 date: 2021-02
+disclosed: '2021-09-21'
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
-  root_cause: (Current or former employee) Compromised credentials
+  root_cause: Compromised unrotated 2015 AWS admin access key
   escalation: Created additional admin account
-  impact: Accessed customer data in S3
+  impact: Unauthorized S3 access exposing 64,196 customers' and 3,401 contractors' data (no confirmed exfiltration); fined S$9,000 by PDPC
+initial_access:
+- compromised_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- unknown
+aws_services:
+- iam
+- s3
+mitre_attack:
+- T1078.004
+- T1136.003
+- T1530
 sources:
 - title: PERSONAL DATA PROTECTION COMMISSION Case No. DP-2102-B7884
   url: https://web.archive.org/web/20220923025502/https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Commissions-Decisions/Decision---Sendtech-Pte-Ltd---220721.ashx?la=en
+  tier: 1
+  publisher: PDPC Singapore
+- title: PDPC Decision (PDF)
+  url: https://www.pdpc.gov.sg/assets/51342b7d-edaf-484b-82d5-e0dec632f4fc
+  tier: 1
+  publisher: PDPC Singapore

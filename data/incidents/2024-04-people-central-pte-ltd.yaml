@@ -1,11 +1,30 @@
 id: 2024-04-people-central-pte-ltd
 name: People Central Pte. Ltd.
 date: 2024-04
+disclosed: '2026-01-08'
 order: 2
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Missing MFA/2FA on RDP for AWS cloud servers
   escalation: N/A
-  impact: Databases deleted; PII of ~95K client employees and 24,765 contacts exfiltrated
+  impact: Databases deleted, extortion demanded, and PII of ~95K employees and 24,765 contacts exfiltrated; fined S$17,500 by PDPC
+initial_access:
+- misconfiguration
+- vulnerability_exploit
+impact_categories:
+- data_exfiltration
+- ransomware_extortion
+- sabotage_deletion
+aws_services:
+- ec2
+- vpc
+mitre_attack:
+- T1133
+- T1485
 sources:
 - title: PDPC Decision [2025] SGPDPCS 4
   url: https://www.pdpc.gov.sg/assets/f9fdd00e-2e3d-4e69-a017-4da0db04d1ad?v=1
+  tier: 1
+  publisher: PDPC Singapore

@@ -1,11 +1,41 @@
 id: 2022-09-uber
 name: Uber
 date: 2022-09
+disclosed: '2022-09-15'
 order: 1
+clouds:
+- aws
+- gcp
+ai_assisted: false
 summary:
-  root_cause: Contractor account compromise leading to AWS credential discovery on a shared drive
-  escalation: Unknown
-  impact: N/A
+  root_cause: Contractor credentials stolen via malware; MFA fatigue and social engineering enabled network entry
+  escalation: Found hardcoded Thycotic PAM admin credentials in PowerShell script on share, unlocking AWS, GCP, Slack, and HackerOne
+  impact: Internal tools, codebases, and cloud consoles compromised; internal systems temporarily halted; Lapsus$ attacker convicted
+initial_access:
+- compromised_credentials
+- social_engineering
+credential_type:
+- console_password
+impact_categories:
+- credential_harvesting
+- data_exfiltration
+- outage
+mitre_attack:
+- T1078.004
+- T1621
+- T1552.001
+actors:
+- lapsus
 sources:
 - title: Uber - Security update
   url: https://www.uber.com/newsroom/security-update/
+  tier: 1
+  publisher: Uber
+- title: City of London Police Lapsus$ Hospital Order Release
+  url: https://www.cityoflondon.police.uk/news/city-of-london/news/2023/december/city-of-london-police-urge-parents-to-be-aware-of-their-childrens-internet-usage-after-teenager-hackers-sentenced/
+  tier: 1
+  publisher: City of London Police
+- title: Lapsus$ Member Resentenced to Seven Years
+  url: https://therecord.media/gta-vi-hacker-arion-kurtaj-released-on-license
+  tier: 3
+  publisher: The Record

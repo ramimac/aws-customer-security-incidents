@@ -3,10 +3,22 @@ name: Dataspline
 date: '2017'
 disclosed: '2024-07-18'
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Monero miner in container base image dependency
   escalation: N/A
   impact: Monero cryptojacking
+initial_access:
+- ci_cd_supply_chain
+impact_categories:
+- cryptojacking
+mitre_attack:
+- T1195.002
+- T1496.001
 sources:
 - title: LinkedIn post from co-founder
   url: https://www.linkedin.com/feed/update/urn:li:activity:7219713829528563712
+  tier: 1
+  publisher: Dataspline

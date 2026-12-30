@@ -1,11 +1,45 @@
 id: 2024-12-beyondtrust
 name: BeyondTrust
 date: 2024-12
+disclosed: '2024-12-16'
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: 0day vulnerability in a 3p application
   escalation: infrastructure API key to pivot cross-account
-  impact: Customer Instances compromised
+  impact: 17 Remote Support SaaS customers compromised, including U.S. Department of the Treasury (unclassified documents accessed)
+initial_access:
+- vulnerability_exploit
+credential_type:
+- third_party_token
+impact_categories:
+- supply_chain_downstream
+- data_exfiltration
+mitre_attack:
+- T1190
+- T1199
+- T1078.004
+cves:
+- CVE-2024-12356
+- CVE-2024-12686
+actors:
+- silk-typhoon
 sources:
 - title: BeyondTrust Remote Support SaaS Service Security Investigation
   url: https://www.beyondtrust.com/remote-support-saas-service-security-investigation
+  tier: 1
+  publisher: BeyondTrust
+- title: BeyondTrust Security Advisory BT24-10
+  url: https://www.beyondtrust.com/trust-center/security-advisories/bt24-10
+  tier: 1
+  publisher: BeyondTrust
+- title: CISA KEV Advisory for CVE-2024-12356
+  url: https://www.cisa.gov/news-events/alerts/2024/12/19/cisa-adds-one-known-exploited-vulnerability-catalog
+  tier: 1
+  publisher: CISA
+- title: Microsoft Threat Intelligence Analysis of Silk Typhoon
+  url: https://www.microsoft.com/en-us/security/blog/2025/03/05/silk-typhoon-targeting-it-supply-chain/
+  tier: 2
+  publisher: Microsoft Threat Intelligence

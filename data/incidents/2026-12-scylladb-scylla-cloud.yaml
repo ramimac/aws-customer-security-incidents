@@ -14,6 +14,7 @@ initial_access:
 - vulnerability_exploit
 credential_type:
 - third_party_token
+- sts_session
 impact_categories:
 - data_exfiltration
 - supply_chain_downstream

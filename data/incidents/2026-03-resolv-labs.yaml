@@ -1,27 +1,36 @@
 id: 2026-03-resolv-labs
 name: Resolv Labs
 date: 2026-03
+disclosed: '2026-03-22'
 order: 4
 clouds:
 - aws
 ai_assisted: false
 summary:
-  root_cause: AWS KMS compromise (suspected Cisco firewall CVE-2026-20131)
-  escalation: KMS signing key access
+  root_cause: Compromised contractor GitHub credentials and malicious CI/CD workflow exposing AWS credentials
+  escalation: Privileged IAM role abused to alter AWS KMS key policy and sign unauthorized mints
   impact: $23-25M stolen via unauthorized USR stablecoin minting
 initial_access:
-- vulnerability_exploit
+- compromised_credentials
+- ci_cd_supply_chain
+- third_party_pivot
 impact_categories:
 - financial_crypto_theft
 aws_services:
 - kms
+- iam
+cloudtrail_apis:
+- kms:PutKeyPolicy
 mitre_attack:
-- T1190
 - T1078.004
-cves:
-- CVE-2026-20131
+- T1195.002
+- T1098
 sources:
 - title: 'Halborn - Explained: The Resolv Hack'
   url: https://www.halborn.com/blog/post/explained-the-resolv-hack-march-2026
   tier: 2
   publisher: Halborn
+- title: 'Resolv Postmortem: March 22, 2026 Incident'
+  url: https://resolv.xyz/blog/resolv-postmortem-march-22-2026-incident
+  tier: 1
+  publisher: Resolv Labs

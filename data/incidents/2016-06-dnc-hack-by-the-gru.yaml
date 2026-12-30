@@ -2,10 +2,41 @@ id: 2016-06-dnc-hack-by-the-gru
 name: DNC Hack by the GRU
 date: 2016-06
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
-  root_cause: Unknown, test clusters breached
+  root_cause: Spearphishing and stolen credentials used by GRU (APT28) to breach DCCC/DNC networks and access DNC AWS environment
   escalation: EC2 Snapshots copied to attacker AWS accounts
-  impact: Tableau and Vertica Queries
+  impact: Exfiltrated ~300 GB via AWS snapshots including Vertica voter analytics database and Tableau/Vertica queries; 12 GRU officers indicted by DOJ in July 2018
+initial_access:
+- social_engineering
+- compromised_credentials
+impact_categories:
+- data_exfiltration
+aws_services:
+- ec2
+- ebs
+cloudtrail_apis:
+- ec2:CreateSnapshot
+- ec2:ModifySnapshotAttribute
+mitre_attack:
+- T1566
+- T1078.004
+- T1537
+- T1578.001
+actors:
+- apt28
 sources:
 - title: DEMOCRATIC NATIONAL COMMITTEE v. THE RUSSIAN FEDERATION
   url: https://www.politico.com/f/?id=00000168-6161-de11-af7d-ef7327ea0000
+  tier: 1
+  publisher: Democratic National Committee (via Politico)
+- title: 'DOJ Press Release: Grand Jury Indicts 12 Russian Intelligence Officers'
+  url: https://www.justice.gov/archives/opa/pr/grand-jury-indicts-12-russian-intelligence-officers-hacking-offenses-related-2016-election
+  tier: 1
+  publisher: U.S. Department of Justice
+- title: 'Bears in the Midst: Intrusion into the Democratic National Committee'
+  url: https://www.crowdstrike.com/en-us/blog/bears-midst-intrusion-democratic-national-committee/
+  tier: 2
+  publisher: CrowdStrike

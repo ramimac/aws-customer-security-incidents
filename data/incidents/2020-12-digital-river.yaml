@@ -2,12 +2,30 @@ id: 2020-12-digital-river
 name: Digital River
 date: 2020-12
 order: 2
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Former engineer insider threat accessing AWS account
   escalation: N/A
-  impact: Ethereum cryptomining incurring $45K+ in AWS charges
+  impact: Ethereum cryptomining incurring $45K+ in AWS charges; sentenced to 3 years probation and full restitution
+initial_access:
+- insider_threat
+impact_categories:
+- cryptojacking
+mitre_attack:
+- T1078.004
+- T1496.001
 sources:
 - title: DOJ Guilty Plea
   url: https://www.justice.gov/usao-mn/pr/minnesota-man-pleads-guilty-cryptojacking-scheme
+  tier: 1
+  publisher: U.S. Department of Justice
 - title: DOJ Indictment
   url: https://www.justice.gov/usao-mn/pr/northern-minnesota-man-indicted-cryptojacking-scheme
+  tier: 1
+  publisher: U.S. Department of Justice
+- title: Decrypt Sentencing Coverage
+  url: https://decrypt.co/345323/man-earns-5-8k-in-ethereum-gets-three-years-probation
+  tier: 3
+  publisher: Decrypt

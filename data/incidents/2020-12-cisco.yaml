@@ -1,11 +1,40 @@
 id: 2020-12-cisco
 name: Cisco
 date: 2020-12
+disclosed: '2020-08-26'
 order: 1
+clouds:
+- aws
+- gcp
+ai_assisted: false
 summary:
   root_cause: Former employee with AWS access 5 months post-resignation
   escalation: N/A
-  impact: Deleted \~450 EC2 instances
+  impact: Deleted 456 EC2 instances, disrupting 16,000+ WebEx Teams accounts ($2.4M+ damages); sentenced to 24 months prison
+initial_access:
+- insider_threat
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- sabotage_deletion
+- outage
+aws_services:
+- ec2
+- iam
+mitre_attack:
+- T1078.004
+- T1485
+- T1489
 sources:
 - title: Former Cisco engineer sentenced to prison
   url: https://web.archive.org/web/20210304053727/https://www.zdnet.com/article/former-cisco-engineer-sentenced-to-prison-for-deleting-16k-webex-accounts/
+  tier: 3
+  publisher: ZDNet
+- title: DOJ Sentencing Press Release
+  url: https://www.justice.gov/usao-ndca/pr/san-jose-man-sentenced-two-years-imprisonment-damaging-cisco-s-network
+  tier: 1
+  publisher: U.S. Department of Justice
+- title: DOJ Guilty Plea Press Release
+  url: https://www.justice.gov/usao-ndca/pr/san-jose-man-pleads-guilty-damaging-cisco-s-network
+  tier: 1
+  publisher: U.S. Department of Justice

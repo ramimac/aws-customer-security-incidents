@@ -1,11 +1,38 @@
 id: 2020-03-first-republic-bank
 name: First Republic Bank
 date: 2020-03
+disclosed: 2021-03
 order: 2
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Fired employee incompletely offboarded
   escalation: N/A
-  impact: System interruption
+  impact: Terminated AWS instances, deleted code repos/logs, stole code; insider sentenced to 24 months and $529K restitution
+initial_access:
+- insider_threat
+impact_categories:
+- sabotage_deletion
+- outage
+- data_exfiltration
+aws_services:
+- ec2
+- emr
+cloudtrail_apis:
+- ec2:TerminateInstances
+mitre_attack:
+- T1078.004
+- T1485
+- T1070.004
+- T1562.008
+- T1578.003
 sources:
 - title: First Republic Bank
   url: https://www.breaches.cloud/incidents/first-republic/
+  tier: 2
+  publisher: Breaches.cloud
+- title: DOJ Sentencing Press Release
+  url: https://www.justice.gov/usao-ndca/pr/disgruntled-cloud-engineer-sentenced-two-years-prison-intentionally-damaging-his-former
+  tier: 1
+  publisher: U.S. Department of Justice

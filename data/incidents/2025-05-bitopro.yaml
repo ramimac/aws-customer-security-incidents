@@ -1,6 +1,7 @@
 id: 2025-05-bitopro
 name: BitoPro
 date: 2025-05
+disclosed: '2025-06-02'
 order: 1
 clouds:
 - aws
@@ -31,3 +32,7 @@ sources:
   url: https://lazarus.day/incidents/bitopro/
   tier: 2
   publisher: lazarus.day
+- title: BitoPro Security Incident Progress Update
+  url: https://www.bitopro.com/ns/en-US/announcements/1226
+  tier: 1
+  publisher: BitoPro

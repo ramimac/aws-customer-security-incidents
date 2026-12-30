@@ -1,6 +1,7 @@
 id: 2026-03-carecloud
 name: CareCloud
 date: 2026-03
+disclosed: '2026-03-27'
 order: 1
 clouds:
 - aws
@@ -13,6 +14,7 @@ initial_access:
 - unknown
 impact_categories:
 - data_exfiltration
+- outage
 mitre_attack:
 - T1078.004
 sources:
@@ -24,3 +26,7 @@ sources:
   url: https://techcrunch.com/2026/08/19/carecloud-confirms-3-7m-patients-had-their-medical-records-stolen-in-data-breach/
   tier: 3
   publisher: TechCrunch
+- title: SEC Form 8-K (Item 1.05)
+  url: https://www.sec.gov/Archives/edgar/data/1582982/000149315226013239/form8-k.htm
+  tier: 1
+  publisher: SEC

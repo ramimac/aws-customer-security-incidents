@@ -15,6 +15,7 @@ initial_access:
 - compromised_credentials
 credential_type:
 - long_lived_iam_key
+- sts_session
 impact_categories:
 - supply_chain_downstream
 - credential_harvesting
@@ -22,7 +23,7 @@ impact_categories:
 aws_services:
 - iam
 - sts
-- secrets-manager
+- secretsmanager
 - ssm
 - lambda
 - s3
@@ -42,3 +43,7 @@ sources:
   url: https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild
   tier: 2
   publisher: Wiz Research
+- title: Inside the Qubole Supply Chain Attack
+  url: https://sentra.io/blog/breaches/inside-the-qubole-supply-chain-attack
+  tier: 2
+  publisher: Sentra

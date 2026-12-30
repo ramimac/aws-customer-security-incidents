@@ -2,10 +2,46 @@ id: 2014-11-browserstack
 name: BrowserStack
 date: 2014-11
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
-  root_cause: Shellshock on exposed, outdated prototype machine
+  root_cause: Shellshock (CVE-2014-6271) on exposed, outdated prototype EC2 machine
   escalation: Access keys on server, used to create IAM user, create EC2, and mount backup
-  impact: Steal user data and email users
+  impact: Copied partial user database (emails, bcrypt-hashed passwords, last tested URLs) and used Amazon SES to send fake shutdown emails to ~5,000 users (<1%)
+initial_access:
+- vulnerability_exploit
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+- email_sms_abuse
+- outage
+aws_services:
+- ec2
+- iam
+- ebs
+- ses
+- vpc
+cloudtrail_apis:
+- iam:CreateUser
+- ec2:RunInstances
+- ec2:AuthorizeSecurityGroupIngress
+mitre_attack:
+- T1190
+- T1552.001
+- T1136.003
+- T1578.002
+- T1562.007
+- T1496.004
+cves:
+- CVE-2014-6271
 sources:
 - title: BrowserStack analysis
   url: http://archive.today/rsmmS
+  tier: 1
+  publisher: BrowserStack (via archive.today)
+- title: BrowserStack Security Incident Report
+  url: https://www.browserstack.com/security-incident-report
+  tier: 1
+  publisher: BrowserStack

@@ -15,6 +15,7 @@ credential_type:
 - long_lived_iam_key
 impact_categories:
 - data_exfiltration
+- credential_harvesting
 aws_services:
 - iam
 mitre_attack:
@@ -29,3 +30,7 @@ sources:
   url: https://isc.sans.edu/diary/32880
   tier: 2
   publisher: SANS ISC
+- title: FBI IC3 Advisory on TeamPCP Supply Chain Campaign
+  url: https://www.ic3.gov/CSA/2026/260702.pdf
+  tier: 1
+  publisher: FBI IC3

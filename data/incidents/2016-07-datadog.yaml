@@ -1,11 +1,34 @@
 id: 2016-07-datadog
 name: DataDog
 date: 2016-07
+disclosed: '2016-07-08'
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: CI/CD AWS access key and SSH private key leaked
   escalation: Attacker attempted to pivot with customer credentials
   impact: 3 EC2 instances and subset of S3 buckets
+initial_access:
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+- ssh_key
+impact_categories:
+- data_exfiltration
+- credential_harvesting
+aws_services:
+- ec2
+- s3
+- iam
+mitre_attack:
+- T1552.001
+- T1552.004
+- T1078.004
+- T1530
 sources:
 - title: 2016-07-08 Security Notice
   url: https://web.archive.org/web/20201128071102/https://www.datadoghq.com/blog/2016-07-08-security-notice/
+  tier: 1
+  publisher: Datadog

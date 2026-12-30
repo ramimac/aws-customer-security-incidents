@@ -1,11 +1,33 @@
 id: 2021-11-kaspersky
 name: Kaspersky
 date: 2021-11
+disclosed: '2021-11-01'
 order: 1
+clouds:
+- aws
 summary:
-  root_cause: Compromised SES token from third party
+  root_cause: Amazon SES token issued to third-party contractor for 2050.earth testing compromised
   escalation: N/A
-  impact: Phishing attacks
+  impact: Office 365 credential-harvesting phishing sent via noreply@sm.kaspersky.com; no server or database compromise
+initial_access:
+- third_party_pivot
+- compromised_credentials
+credential_type:
+- ses_smtp
+impact_categories:
+- email_sms_abuse
+aws_services:
+- ses
+mitre_attack:
+- T1078.004
+- T1566
+- T1496.004
 sources:
 - title: Kaspersky's stolen Amazon SES token used in Office 365 phishing
   url: https://www.bleepingcomputer.com/news/security/kasperskys-stolen-amazon-ses-token-used-in-office-365-phishing/
+  tier: 3
+  publisher: BleepingComputer
+- title: Kaspersky Official Security Advisory
+  url: https://support.kaspersky.com/vulnerability/list-of-advisories/12430
+  tier: 1
+  publisher: Kaspersky

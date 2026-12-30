@@ -5,6 +5,7 @@ disclosed: '2026-12-16'
 order: 1
 clouds:
 - aws
+- cloudflare
 ai_assisted: true
 summary:
   root_cause: Reused CI sealing key leaked in benchmark logs (following May 2026 compromise)
@@ -14,6 +15,8 @@ initial_access:
 - leaked_credentials
 credential_type:
 - long_lived_iam_key
+- third_party_token
+- ssh_key
 impact_categories:
 - credential_harvesting
 - prevented
@@ -28,7 +31,7 @@ cloudtrail_apis:
 mitre_attack:
 - T1552.001
 - T1078.004
-- T1496
+- T1496.004
 sources:
 - title: Julia Discourse Security Advisory
   url: https://discourse.julialang.org/t/security-advisory-no-user-action-required-wide-scale-compromise-of-ci-secrets/143871

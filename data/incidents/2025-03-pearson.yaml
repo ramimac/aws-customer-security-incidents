@@ -1,9 +1,11 @@
 id: 2025-03-pearson
 name: Pearson
 date: 2025-03
+disclosed: '2025-05-06'
 order: 2
 clouds:
 - aws
+- gcp
 ai_assisted: false
 summary:
   root_cause: Exposed GitLab token in `.git/config`
@@ -26,3 +28,7 @@ sources:
   url: https://www.bleepingcomputer.com/news/security/education-giant-pearson-hit-by-cyberattack-exposing-customer-data/
   tier: 3
   publisher: BleepingComputer
+- title: Pearson Cyber Security Incident Statement
+  url: https://plc.pearson.com/en-GB/news-and-insights/news/cyber-security-incident
+  tier: 1
+  publisher: Pearson

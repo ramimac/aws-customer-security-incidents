@@ -2,12 +2,44 @@ id: 2021-03-mobikwik
 name: MobiKwik
 date: 2021-03
 order: 1
+clouds:
+- aws
 summary:
   root_cause: Compromised AWS access key, S3 bucket accessed
   escalation: N/A
   impact: 99M users' data, 3.5M KYC documents (Aadhaar, PAN), 8.2TB exfiltrated
+initial_access:
+- compromised_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- s3
+- iam
+mitre_attack:
+- T1078.004
+- T1530
+actors:
+- jordandaven
 sources:
 - title: BankInfoSecurity
   url: https://www.bankinfosecurity.com/blogs/mobikwik-data-breach-denial-be-nimble-but-so-quick-p-3010
+  tier: 3
+  publisher: BankInfoSecurity
 - title: TechCrunch
   url: https://techcrunch.com/2021/03/30/mobikwik-investigating-data-breach-after-100m-user-records-found-online/
+  tier: 3
+  publisher: TechCrunch
+- title: One MobiKwik Systems Limited SEBI DRHP Filing
+  url: https://www.sebi.gov.in/filings/public-issues/jan-2024/one-mobikwik-systems-limited_80450.html
+  tier: 1
+  publisher: SEBI (One MobiKwik Systems Limited)
+- title: Mint Report on MobiKwik DRHP Forensic Audit Disclosure
+  url: https://www.livemint.com/companies/news/forensic-audit-didn-t-reveal-any-unauthorized-access-to-customer-data-mobikwik-11626105814343.html
+  tier: 3
+  publisher: Mint
+- title: Economic Times Report on RBI-Mandated Forensic Audit
+  url: https://timesofindia.indiatimes.com/business/india-business/rbi-orders-mobikwik-to-probe-alleged-data-leak-report/articleshow/81858618.cms
+  tier: 3
+  publisher: The Economic Times

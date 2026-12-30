@@ -1,11 +1,46 @@
 id: 2022-12-circleci
 name: CircleCI
 date: 2022-12
+disclosed: '2023-01-04'
 order: 2
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Malware on engineer laptop stealing MFA-authenticated SSO session cookie
   escalation: Exfiltrated encrypted customer environment variables, tokens (including AWS IAM keys), and encryption keys
   impact: Customer secrets and AWS IAM access keys exposed
+initial_access:
+- compromised_credentials
+credential_type:
+- third_party_token
+- long_lived_iam_key
+- ssh_key
+impact_categories:
+- credential_harvesting
+- data_exfiltration
+- supply_chain_downstream
+aws_services:
+- iam
+mitre_attack:
+- T1539
+- T1552.001
+- T1552.004
+- T1199
 sources:
 - title: CircleCI Security Alert
   url: https://circleci.com/blog/january-4-2023-security-alert/
+  tier: 1
+  publisher: CircleCI
+- title: CircleCI Jan 4, 2023 Security Incident Report
+  url: https://circleci.com/blog/jan-4-2023-incident-report/
+  tier: 1
+  publisher: CircleCI
+- title: Wiz Analysis of the CircleCI Breach
+  url: https://threats.wiz.io/all-incidents/circleci-incident
+  tier: 2
+  publisher: Wiz
+- title: Palo Alto Networks Guidance on CircleCI Incident
+  url: https://www.paloaltonetworks.com/blog/cloud-security/circleci-platform-query-credentials/
+  tier: 2
+  publisher: Palo Alto Networks

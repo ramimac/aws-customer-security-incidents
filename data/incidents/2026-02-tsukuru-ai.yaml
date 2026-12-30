@@ -1,6 +1,7 @@
 id: 2026-02-tsukuru-ai
 name: つくるAI (Tsukuru AI)
 date: 2026-02
+disclosed: '2026-02-27'
 order: 1
 clouds:
 - aws
@@ -21,6 +22,7 @@ cloudtrail_apis:
 - ses:SendEmail
 mitre_attack:
 - T1078.004
+- T1496.004
 sources:
 - title: Security NEXT
   url: https://www.security-next.com/181807

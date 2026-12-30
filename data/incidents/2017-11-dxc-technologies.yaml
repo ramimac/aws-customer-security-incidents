@@ -1,11 +1,33 @@
 id: 2017-11-dxc-technologies
 name: DXC Technologies
 date: 2017-11
+disclosed: '2017-11-14'
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Private AWS key exposed via GitHub
   escalation: 244 EC2 instance started
   impact: Cryptomining
+initial_access:
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- cryptojacking
+aws_services:
+- ec2
+- iam
+cloudtrail_apis:
+- ec2:RunInstances
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1496.001
+- T1578.002
 sources:
 - title: DXC spills AWS private keys on public GitHub
   url: https://web.archive.org/web/20210228215919/https://www.theregister.com/2017/11/14/dxc_github_aws_keys_leaked/
+  tier: 3
+  publisher: The Register

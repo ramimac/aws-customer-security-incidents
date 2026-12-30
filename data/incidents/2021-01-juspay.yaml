@@ -2,10 +2,34 @@ id: 2021-01-juspay
 name: Juspay
 date: 2021-01
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Compromised old, unrecycled Amazon Web Services (AWS) access key
   escalation: N/A
-  impact: Masked card data, email IDs and phone numbers
+  impact: 35M records with masked card data, card fingerprints, plus plain-text email IDs and phone numbers
+initial_access:
+- compromised_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- iam
+mitre_attack:
+- T1078.004
+- T1530
 sources:
 - title: Data from August Breach of Amazon Partner Juspay Dumped Online
   url: https://web.archive.org/web/20210127001214/https://threatpost.com/data-from-august-breach-of-amazon-partner-juspay-dumped-online/162740/
+  tier: 3
+  publisher: Threatpost
+- title: Juspay Official Security Statement
+  url: https://juspay.io/newsroom/your-security-our-first-concern-customer-transaction-related-data-is-secure
+  tier: 1
+  publisher: Juspay
+- title: Juspay Forensic Audit Follow-Up Statement
+  url: https://juspayproducts.medium.com/update-on-aug20-breach-your-data-continues-to-be-safe-6083dbae22aa
+  tier: 1
+  publisher: Juspay

@@ -1,6 +1,7 @@
 id: 2025-01-gravy-analytics
 name: Gravy Analytics
 date: 2025-01
+disclosed: '2025-01-07'
 order: 2
 clouds:
 - aws

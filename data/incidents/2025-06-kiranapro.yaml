@@ -1,6 +1,7 @@
 id: 2025-06-kiranapro
 name: KiranaPro
 date: 2025-06
+disclosed: '2025-06-03'
 order: 1
 clouds:
 - aws
@@ -11,11 +12,14 @@ summary:
   impact: Service disruption
 initial_access:
 - insider_threat
+credential_type:
+- root
 impact_categories:
 - sabotage_deletion
 - outage
 aws_services:
 - ec2
+- iam
 mitre_attack:
 - T1078.004
 - T1485
@@ -28,3 +32,7 @@ sources:
   url: https://www.outlookbusiness.com/start-up/explainers/kiranapro-crisis-explained-ex-employees-revenge-move-that-paralysed-the-app
   tier: 3
   publisher: Outlook Business
+- title: TechCrunch Follow-Up on Internal vs External Hack
+  url: https://techcrunch.com/2025/06/06/after-its-data-was-wiped-kiranapros-co-founder-cannot-rule-out-an-external-hack/
+  tier: 3
+  publisher: TechCrunch

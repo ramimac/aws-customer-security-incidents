@@ -2,10 +2,28 @@ id: 2020-03-open-exchange-rates
 name: Open Exchange Rates
 date: 2020-03
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Third-party compromise exposing access key
   escalation: N/A
   impact: User database
+initial_access:
+- third_party_pivot
+- compromised_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+- outage
+aws_services:
+- iam
+mitre_attack:
+- T1199
+- T1078.004
 sources:
 - title: Exchange rate service’s customer details hacked via AWS
   url: https://nakedsecurity.sophos.com/2020/03/20/exchange-rate-services-customer-details-hacked-via-aws/
+  tier: 3
+  publisher: Sophos Naked Security

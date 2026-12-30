@@ -2,10 +2,29 @@ id: 2021-04-upstox
 name: Upstox
 date: 2021-04
 order: 1
+clouds:
+- aws
 summary:
   root_cause: Compromised AWS key (ShinyHunters)
   escalation: N/A
   impact: 2.5M users' KYC data (Aadhaar, PAN, passports, bank accounts)
+initial_access:
+- compromised_credentials
+- third_party_pivot
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+- ransomware_extortion
+aws_services:
+- s3
+mitre_attack:
+- T1078.004
+- T1530
+actors:
+- shinyhunters
 sources:
 - title: The Hacker News
   url: https://thehackernews.com/2021/04/indian-brokerage-firm-upstox-suffers.html
+  tier: 3
+  publisher: The Hacker News

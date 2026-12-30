@@ -1,6 +1,7 @@
 id: 2025-12-aesto-health
 name: Aesto Health
 date: 2025-12
+disclosed: '2026-06-24'
 order: 2
 clouds:
 - aws
@@ -13,6 +14,7 @@ initial_access:
 - unknown
 impact_categories:
 - data_exfiltration
+- supply_chain_downstream
 mitre_attack:
 - T1078.004
 sources:

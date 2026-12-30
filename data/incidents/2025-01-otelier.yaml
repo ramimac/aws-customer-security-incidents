@@ -1,6 +1,7 @@
 id: 2025-01-otelier
 name: Otelier
 date: 2025-01
+disclosed: '2025-01-17'
 order: 1
 clouds:
 - aws
@@ -16,6 +17,8 @@ credential_type:
 - third_party_token
 impact_categories:
 - data_exfiltration
+- ransomware_extortion
+- supply_chain_downstream
 aws_services:
 - s3
 mitre_attack:
@@ -27,3 +30,7 @@ sources:
   url: https://www.bleepingcomputer.com/news/security/otelier-data-breach-exposes-info-hotel-reservations-of-millions/
   tier: 3
   publisher: BleepingComputer
+- title: 'Have I Been Pwned Breach Entry: Otelier'
+  url: https://haveibeenpwned.com/PwnedWebsites#Otelier
+  tier: 2
+  publisher: Have I Been Pwned

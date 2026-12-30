@@ -1,11 +1,27 @@
 id: 2021-09-reddoorz-com
 name: reddoorz.com
 date: 2021-09
+disclosed: '2021-11-11'
 order: 1
+clouds:
+- aws
 summary:
-  root_cause: Access Key leaked via APK
+  root_cause: Production AWS access key hardcoded in legacy 2015 Android APK left on Google Play Store
   escalation: N/A
-  impact: Customer database stolen
+  impact: 5,892,843 customer records stolen from AWS database; operator Commeasure fined SGD 74,000 by Singapore PDPC
+initial_access:
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- iam
+mitre_attack:
+- T1552.001
+- T1078.004
 sources:
 - title: PERSONAL DATA PROTECTION COMMISSION Case No. DP-2009-B7057
   url: https://web.archive.org/web/20211130202805/https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Commissions-Decisions/Decision---Commeasure-Pte-Ltd---15092021.pdf?la=en
+  tier: 1
+  publisher: Personal Data Protection Commission (PDPC) Singapore

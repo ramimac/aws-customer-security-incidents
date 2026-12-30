@@ -1,6 +1,7 @@
 id: 2026-11-empirical
 name: Empirical
 date: 2026-11
+disclosed: '2026-11-30'
 order: 5
 clouds:
 - aws
@@ -18,14 +19,19 @@ impact_categories:
 - llmjacking
 aws_services:
 - iam
-- secrets-manager
+- secretsmanager
+- ssm
+- lambda
+- bedrock
 cloudtrail_apis:
 - secretsmanager:GetSecretValue
+- secretsmanager:ListSecrets
+- ssm:GetParameter
 mitre_attack:
 - T1552.001
 - T1078.004
 - T1555.006
-- T1496
+- T1496.004
 sources:
 - title: Empirical November 2026 Security Incident
   url: https://empirical.run/blog/nov-2026-security-incident

@@ -1,11 +1,28 @@
 id: 2018-02-la-times
 name: LA Times
 date: 2018-02
+disclosed: '2018-02-21'
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: S3 global write access
   escalation: N/A
   impact: Cryptojacking
+initial_access:
+- misconfiguration
+impact_categories:
+- cryptojacking
+aws_services:
+- s3
+cloudtrail_apis:
+- s3:PutObject
+mitre_attack:
+- T1496.001
+- T1189
 sources:
 - title: Coinhive cryptojacking added to homicide.latimes.com
   url: https://web.archive.org/web/20210413201832/https://www.tripwire.com/state-of-security/security-data-protection/la-times-website-cryptojacking-attack/
+  tier: 2
+  publisher: Tripwire

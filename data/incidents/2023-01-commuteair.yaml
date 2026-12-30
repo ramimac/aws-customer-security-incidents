@@ -2,12 +2,43 @@ id: 2023-01-commuteair
 name: CommuteAir
 date: 2023-01
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Publicly Exposed Jenkins with hardcoded credentials
-  escalation: N/A
-  impact: 2019 FAA No Fly List
+  escalation: Hardcoded AWS IAM access keys used to access S3 buckets and DynamoDB tables
+  impact: 2019 TSA No-Fly List (1.5M+ records), Selectee List (250K+ records), and employee PII exposed and later leaked online
+initial_access:
+- misconfiguration
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+- credential_harvesting
+aws_services:
+- iam
+- s3
+- dynamodb
+mitre_attack:
+- T1190
+- T1552.001
+- T1530
 sources:
 - title: how to completely own an airline in 3 easy steps
   url: https://maia.crimew.gay/posts/how-to-hack-an-airline/
+  tier: 2
+  publisher: maia arson crimew
 - title: U.S. airline accidentally exposes ‘No Fly List’ on unsecured server
   url: https://www.dailydot.com/debug/no-fly-list-us-tsa-unprotected-server-commuteair/
+  tier: 3
+  publisher: The Daily Dot
+- title: 'breaches.cloud Technical Summary: CommuteAir'
+  url: https://www.breaches.cloud/incidents/commuteair/
+  tier: 2
+  publisher: breaches.cloud
+- title: TSA No-Fly List Leaked on Hacking Forum After CommuteAir Exposure
+  url: https://www.bleepingcomputer.com/news/security/us-no-fly-list-shared-on-a-hacking-forum-government-investigating/
+  tier: 3
+  publisher: BleepingComputer

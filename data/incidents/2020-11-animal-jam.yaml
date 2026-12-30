@@ -1,11 +1,35 @@
 id: 2020-11-animal-jam
 name: Animal Jam
 date: 2020-11
+disclosed: '2020-11-11'
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Slack compromise exposes AWS credentials
   escalation: N/A
-  impact: User database
+  impact: 46M user records (7M parent emails, 32M usernames, hashed passwords, demographics) exfiltrated
+initial_access:
+- third_party_pivot
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- iam
+mitre_attack:
+- T1078.004
+- T1552
+actors:
+- shinyhunters
 sources:
 - title: Kids' gaming website Animal Jam breached
   url: https://web.archive.org/web/20210122070047/https://www.theregister.com/2020/11/12/animal_jam_breached/
+  tier: 3
+  publisher: The Register
+- title: Animal Jam Official Data Breach Alert
+  url: https://www.animaljam.com/en/2020databreach
+  tier: 1
+  publisher: WildWorks (Animal Jam)

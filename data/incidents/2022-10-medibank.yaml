@@ -1,13 +1,51 @@
 id: 2022-10-medibank
 name: Medibank
 date: 2022-10
+disclosed: '2022-10-13'
 order: 2
+clouds:
+- aws
+ai_assisted: false
 summary:
-  root_cause: Compromised credentials
-  escalation: Unknown
-  impact: Data exfiltration from Redshift / "Ransomware"
+  root_cause: Infostealer-compromised third-party contractor credentials used to access GlobalProtect VPN without MFA
+  escalation: Lateral movement via jump servers to Amazon Redshift data warehouse despite untriaged EDR alerts
+  impact: 520 GB exfiltrated from Redshift affecting 9.7M customers; $10M extortion refused, APRA $250M capital charge, OAIC lawsuit
+initial_access:
+- compromised_credentials
+- third_party_pivot
+impact_categories:
+- data_exfiltration
+- ransomware_extortion
+aws_services:
+- redshift
+mitre_attack:
+- T1078
+- T1133
+- T1530
+actors:
+- revil
 sources:
 - title: Medibank now says hackers accessed all its customers’ personal data
   url: https://www.bleepingcomputer.com/news/security/medibank-now-says-hackers-accessed-all-its-customers-personal-data/
+  tier: 3
+  publisher: BleepingComputer
 - title: Amazon Redshift gets new default settings to prevent data breaches
   url: https://www.bleepingcomputer.com/news/security/amazon-redshift-gets-new-default-settings-to-prevent-data-breaches/
+  tier: 3
+  publisher: BleepingComputer
+- title: OAIC Federal Court Proceedings Against Medibank
+  url: https://www.oaic.gov.au/__data/assets/pdf_file/0025/221974/Australian-Information-Commissioner-v-Medibank-Private-Limited-concise-statement.pdf
+  tier: 1
+  publisher: Office of the Australian Information Commissioner
+- title: APRA $250M Capital Adequacy Action on Medibank
+  url: https://www.apra.gov.au/news-and-publications/apra-takes-action-against-medibank-private-relation-cyber-incident
+  tier: 1
+  publisher: Australian Prudential Regulation Authority
+- title: OFAC Sanctions Designation of Aleksandr Ermakov
+  url: https://home.treasury.gov/news/press-releases/jy2041
+  tier: 1
+  publisher: U.S. Department of the Treasury
+- title: Medibank Cybercrime Event Update
+  url: https://www.medibank.com.au/livebetter/newsroom/post/medibank-cybercrime-update1Dec
+  tier: 1
+  publisher: Medibank

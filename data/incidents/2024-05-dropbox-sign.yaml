@@ -1,11 +1,29 @@
 id: 2024-05-dropbox-sign
 name: Dropbox Sign
 date: 2024-05
+disclosed: '2024-05-01'
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Service account compromise
-  escalation: N/A
+  escalation: Accessed automated system configuration tool and used privileged backend service account to access customer database
   impact: Customer authentication data (emails, names, API keys, OAuth tokens)
+initial_access:
+- compromised_credentials
+impact_categories:
+- data_exfiltration
+- credential_harvesting
+mitre_attack:
+- T1078.004
+- T1552
 sources:
 - title: A Recent Security Incident Involving Dropbox Sign
   url: https://sign.dropbox.com/blog/a-recent-security-incident-involving-dropbox-sign
+  tier: 1
+  publisher: Dropbox
+- title: Dropbox SEC Form 8-K
+  url: https://www.sec.gov/Archives/edgar/data/1467623/000146762324000024/dbx-20240429.htm
+  tier: 1
+  publisher: SEC
