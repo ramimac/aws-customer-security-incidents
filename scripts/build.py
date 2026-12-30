@@ -7,6 +7,7 @@ import argparse
 import csv
 import json
 import re
+import shutil
 import sys
 from collections import Counter
 from pathlib import Path
@@ -156,9 +157,8 @@ def update_readme_content(readme_text: str, table_md: str) -> str:
     return f"{pre}{BEGIN_MARKER}\n{table_md}\n{END_MARKER}{post}"
 
 
-def write_exports(root: Path, incidents: list[dict[str, Any]]) -> None:
-    dist_dir = root / "dist"
-    dist_dir.mkdir(parents=True, exist_ok=True)
+def write_exports(out_dir: Path, incidents: list[dict[str, Any]]) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     # JSON export (strip internal ordering tie-breaker)
     exported = []
@@ -171,7 +171,7 @@ def write_exports(root: Path, incidents: list[dict[str, Any]]) -> None:
         "count": len(exported),
         "incidents": exported,
     }
-    (dist_dir / "incidents.json").write_text(
+    (out_dir / "incidents.json").write_text(
         json.dumps(json_payload, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
@@ -197,7 +197,7 @@ def write_exports(root: Path, incidents: list[dict[str, Any]]) -> None:
         "ai_assisted",
         "source_urls",
     ]
-    with (dist_dir / "incidents.csv").open("w", encoding="utf-8", newline="") as f:
+    with (out_dir / "incidents.csv").open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=csv_fields)
         writer.writeheader()
         for inc in exported:
@@ -223,6 +223,22 @@ def write_exports(root: Path, incidents: list[dict[str, Any]]) -> None:
                     "source_urls": ";".join(s["url"] for s in inc["sources"]),
                 }
             )
+
+
+def build_site(root: Path, site_out: Path) -> list[str]:
+    incidents, errors = load_and_validate_incidents(root)
+    if errors:
+        return errors
+
+    site_src = root / "site"
+    if not site_src.exists():
+        return [f"Missing site source directory: {site_src}"]
+
+    if site_out.exists():
+        shutil.rmtree(site_out)
+    shutil.copytree(site_src, site_out)
+    write_exports(site_out / "data", incidents)
+    return []
 
 
 def build(root: Path, *, check: bool = False, emit_dist: bool = True) -> list[str]:
@@ -251,7 +267,7 @@ def build(root: Path, *, check: bool = False, emit_dist: bool = True) -> list[st
 
     readme_path.write_text(expected_readme, encoding="utf-8")
     if emit_dist:
-        write_exports(root, incidents)
+        write_exports(root / "dist", incidents)
     return []
 
 
@@ -326,8 +342,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent, help="Repository root")
     parser.add_argument("--check", action="store_true", help="Validate YAML and fail if README.md is out of sync")
     parser.add_argument("--no-dist", action="store_true", help="Skip generating dist/incidents.{json,csv}")
+    parser.add_argument("--site-out", type=Path, default=None, help="Build static GitHub Pages bundle into this directory")
     parser.add_argument("--stats", action="store_true", help="Print per-field coverage metrics (does not rewrite files unless combined without --check)")
     args = parser.parse_args(argv)
+
+    if args.site_out is not None:
+        errors = build_site(args.root, args.site_out)
+        if errors:
+            for err in errors:
+                print(f"ERROR: {err}", file=sys.stderr)
+            return 1
+        print(f"OK: Built static site bundle in {args.site_out}.")
+        return 0
 
     if args.stats and not args.check:
         incidents, errors = load_and_validate_incidents(args.root)

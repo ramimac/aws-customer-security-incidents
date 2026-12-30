@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AWS Customer Security Incidents</title>
+  <meta name="description" content="Interactive catalog of publicly disclosed AWS customer security incidents with known root causes." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-title">
+        <h1>AWS Customer Security Incidents</h1>
+        <p class="subtitle">
+          Publicly disclosed AWS customer security incidents, compiled in the spirit of blameless postmortems to support threat-informed cloud defense.
+        </p>
+      </div>
+      <div class="header-actions">
+        <a class="btn" href="data/incidents.json" download>JSON</a>
+        <a class="btn" href="data/incidents.csv" download>CSV</a>
+        <a class="btn btn-primary" href="https://github.com/ramimac/aws-customer-security-incidents" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button id="theme-toggle" class="btn btn-icon" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats-grid" aria-label="Catalog metrics">
+      <div class="stat-card">
+        <span class="stat-label">Incidents</span>
+        <span id="stat-total" class="stat-value">—</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Matching Filter</span>
+        <span id="stat-filtered" class="stat-value">—</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Date Range</span>
+        <span id="stat-range" class="stat-value">—</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Source Citations</span>
+        <span id="stat-sources" class="stat-value">—</span>
+      </div>
+    </section>
+
+    <section class="chart-card" aria-label="Incidents by year">
+      <div class="chart-header">
+        <div>
+          <h2>Incidents by Year</h2>
+          <p class="chart-hint">Click any bar to filter by year</p>
+        </div>
+        <button id="clear-year-btn" class="btn btn-sm hidden" type="button">Clear year filter</button>
+      </div>
+      <div id="year-chart" class="chart-container" role="img" aria-label="Bar chart of incidents by year"></div>
+    </section>
+
+    <section class="controls" aria-label="Search and filters">
+      <div class="search-wrap">
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Search victim, root cause, escalation, impact, CVE, AWS service, API..."
+          autocomplete="off"
+          aria-label="Search incidents"
+        />
+      </div>
+      <select id="year-filter" aria-label="Filter by year">
+        <option value="">All years</option>
+      </select>
+      <select id="access-filter" class="hidden" aria-label="Filter by initial access">
+        <option value="">All initial access</option>
+      </select>
+      <select id="impact-filter" class="hidden" aria-label="Filter by impact category">
+        <option value="">All impact categories</option>
+      </select>
+      <select id="service-filter" class="hidden" aria-label="Filter by AWS service">
+        <option value="">All AWS services</option>
+      </select>
+      <select id="sort-select" aria-label="Sort order">
+        <option value="desc">Newest first</option>
+        <option value="asc">Oldest first</option>
+        <option value="name">Name (A–Z)</option>
+      </select>
+      <button id="reset-filters" class="btn btn-sm hidden" type="button">Reset</button>
+    </section>
+
+    <section class="table-card" aria-label="Incident catalog table">
+      <div class="table-wrap">
+        <table id="incidents-table">
+          <thead>
+            <tr>
+              <th class="col-name">Name</th>
+              <th class="col-date">Date</th>
+              <th class="col-root">Root Cause</th>
+              <th class="col-esc">Escalation Vector(s)</th>
+              <th class="col-impact">Impact</th>
+              <th class="col-links">Sources</th>
+            </tr>
+          </thead>
+          <tbody id="incidents-tbody">
+            <tr><td colspan="6" class="empty-state">Loading incidents…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>
+        Related catalogs on GitHub:
+        <a href="https://github.com/ramimac/aws-customer-security-incidents/blob/main/CASESTUDIES.md" target="_blank" rel="noopener noreferrer">Vendor Case Studies</a> ·
+        <a href="https://github.com/ramimac/aws-customer-security-incidents/blob/main/ACTORS.md" target="_blank" rel="noopener noreferrer">Threat Actors</a> ·
+        <a href="https://github.com/ramimac/aws-customer-security-incidents/blob/main/KEYLEAKS.md" target="_blank" rel="noopener noreferrer">Key Leaks</a> ·
+        <a href="https://github.com/ramimac/aws-customer-security-incidents/blob/main/SSRF.md" target="_blank" rel="noopener noreferrer">SSRF</a> ·
+        <a href="https://github.com/ramimac/aws-customer-security-incidents/blob/main/DISCLOSURE.md" target="_blank" rel="noopener noreferrer">Disclosures</a> ·
+        <a href="https://github.com/ramimac/aws-customer-security-incidents/blob/main/REPORTS.md" target="_blank" rel="noopener noreferrer">Reports</a>
+      </p>
+      <p class="footer-note">
+        Excludes plain exposed data stores (e.g., public S3 buckets or open databases). Schema <span id="schema-version">v1.0</span>.
+      </p>
+    </footer>
+  </main>
+
+  <div id="drawer-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="detail-drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-header">
+      <div>
+        <div id="drawer-date" class="drawer-date"></div>
+        <h2 id="drawer-title"></h2>
+      </div>
+      <div class="drawer-header-actions">
+        <button id="copy-link-btn" class="btn btn-sm" type="button">Copy link</button>
+        <button id="drawer-close" class="btn btn-icon" type="button" aria-label="Close details">✕</button>
+      </div>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
