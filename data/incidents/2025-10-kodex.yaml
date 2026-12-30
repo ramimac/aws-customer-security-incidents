@@ -2,10 +2,23 @@ id: 2025-10-kodex
 name: Kodex
 date: 2025-10
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Fraudulent legal domain transfer order
   escalation: N/A
   impact: Outage when domain frozen
+initial_access:
+- social_engineering
+impact_categories:
+- outage
+aws_services:
+- route53
+mitre_attack:
+- T1566
 sources:
 - title: Subpoena tracking platform blames outage on AWS social engineering attack
   url: https://www.theregister.com/2025/10/02/subpoena_tracking_platform_outage_blamed/
+  tier: 3
+  publisher: The Register

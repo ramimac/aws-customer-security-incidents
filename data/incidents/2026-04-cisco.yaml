@@ -2,10 +2,30 @@ id: 2026-04-cisco
 name: Cisco
 date: 2026-04
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Trivy supply chain compromise (CVE-2026-33634)
   escalation: AWS keys stolen, unauthorized cloud account access
   impact: 300+ repos exfiltrated (AI projects, customer data)
+initial_access:
+- ci_cd_supply_chain
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- iam
+mitre_attack:
+- T1195.002
+- T1078.004
+cves:
+- CVE-2026-33634
+actors:
+- teampcp
 sources:
 - title: SANS ISC - TeamPCP Supply Chain Campaign Update 007
   url: https://isc.sans.edu/diary/32880
+  tier: 2
+  publisher: SANS ISC

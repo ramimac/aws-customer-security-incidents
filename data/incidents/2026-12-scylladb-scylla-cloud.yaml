@@ -1,13 +1,39 @@
 id: 2026-12-scylladb-scylla-cloud
 name: ScyllaDB (Scylla Cloud)
 date: 2026-12
+disclosed: '2026-12-19'
 order: 2
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Zero-day SSRF in exposed build-monitoring service exposing Jenkins admin token
   escalation: Bulk credential decryption in Jenkins, production AWS account access, security group modification, cross-account customer probing
   impact: Data exfiltrated from 11 Scylla Cloud customers
+initial_access:
+- vulnerability_exploit
+credential_type:
+- third_party_token
+impact_categories:
+- data_exfiltration
+- supply_chain_downstream
+aws_services:
+- ec2
+- iam
+- sts
+cloudtrail_apis:
+- ec2:AuthorizeSecurityGroupIngress
+- sts:AssumeRole
+mitre_attack:
+- T1190
+- T1562.007
+- T1199
 sources:
 - title: ScyllaDB Security Incident
   url: https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/
+  tier: 1
+  publisher: ScyllaDB
 - title: NebuSec Research
   url: https://nebusec.ai/research/scylladb-security-incident/
+  tier: 2
+  publisher: NebuSec

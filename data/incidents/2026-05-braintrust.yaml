@@ -2,10 +2,19 @@ id: 2026-05-braintrust
 name: Braintrust
 date: 2026-05
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Unknown (under investigation)
   escalation: N/A
   impact: Customer API keys for AI models exposed
+initial_access:
+- unknown
+impact_categories:
+- credential_harvesting
 sources:
 - title: TechCrunch - Braintrust confirms breach
   url: https://techcrunch.com/2026/05/06/ai-evaluation-startup-braintrust-confirms-breach-tells-every-customer-to-rotate-sensitive-keys/
+  tier: 3
+  publisher: TechCrunch

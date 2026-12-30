@@ -2,10 +2,31 @@ id: 2026-04-porter
 name: Porter
 date: 2026-04
 order: 2
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Stale, overprivileged AWS access key
   escalation: IAM role chaining to customer accounts
   impact: 21 customer accounts accessed, 3 GitHub repos cloned, secrets exposed
+initial_access:
+- compromised_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- supply_chain_downstream
+- credential_harvesting
+- data_exfiltration
+aws_services:
+- iam
+- sts
+cloudtrail_apis:
+- sts:AssumeRole
+mitre_attack:
+- T1078.004
+- T1199
 sources:
 - title: Porter Security Incident Disclosure
   url: https://gist.github.com/leetrout/2d172d2b95e8d24af0f3de0d0b03561e
+  tier: 1
+  publisher: Porter

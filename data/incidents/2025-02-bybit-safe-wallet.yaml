@@ -2,12 +2,37 @@ id: 2025-02-bybit-safe-wallet
 name: Bybit / Safe{Wallet}
 date: 2025-02
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Safe{Wallet} developer macOS compromised via social engineering
   escalation: Stolen AWS token used to inject malicious JavaScript in S3 bucket
   impact: $1.5 Billion stolen
+initial_access:
+- social_engineering
+credential_type:
+- sts_session
+impact_categories:
+- financial_crypto_theft
+- supply_chain_downstream
+aws_services:
+- s3
+- sts
+cloudtrail_apis:
+- s3:PutObject
+mitre_attack:
+- T1566
+- T1528
+- T1195.002
+actors:
+- tradertraitor
 sources:
 - title: Sygnia Case Study
   url: https://www.sygnia.co/case-study/bybit-heist-case-study/
+  tier: 2
+  publisher: Sygnia
 - title: lazarus.day
   url: https://lazarus.day/incidents/bybit/
+  tier: 2
+  publisher: lazarus.day

@@ -2,10 +2,27 @@ id: 2025-03-pearson
 name: Pearson
 date: 2025-03
 order: 2
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Exposed GitLab token in `.git/config`
   escalation: AWS credentials in source code
   impact: Data exfiltration
+initial_access:
+- leaked_credentials
+credential_type:
+- third_party_token
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- iam
+mitre_attack:
+- T1552.001
+- T1078.004
 sources:
 - title: Education giant Pearson hit by cyberattack exposing customer data
   url: https://www.bleepingcomputer.com/news/security/education-giant-pearson-hit-by-cyberattack-exposing-customer-data/
+  tier: 3
+  publisher: BleepingComputer

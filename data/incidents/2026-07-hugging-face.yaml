@@ -2,10 +2,30 @@ id: 2026-07-hugging-face
 name: Hugging Face
 date: 2026-07
 order: 2
+clouds:
+- aws
+ai_assisted: true
 summary:
   root_cause: HDF5 file read + Jinja2 template injection (exploited by autonomous AI agent)
   escalation: IMDS credential theft, EKS node root, VPN pivot
   impact: AWS keys and credentials compromised, 5 datasets accessed
+initial_access:
+- vulnerability_exploit
+credential_type:
+- imds_role
+impact_categories:
+- credential_harvesting
+- data_exfiltration
+aws_services:
+- eks
+- ec2
+- iam
+mitre_attack:
+- T1190
+- T1552.005
+- T1611
 sources:
 - title: Technical Timeline of the July 2026 Incident
   url: https://huggingface.co/blog/agent-intrusion-technical-timeline
+  tier: 1
+  publisher: Hugging Face

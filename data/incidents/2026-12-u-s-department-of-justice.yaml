@@ -1,13 +1,35 @@
 id: 2026-12-u-s-department-of-justice
 name: U.S. Department of Justice
 date: 2026-12
+disclosed: '2026-12-16'
 order: 4
+clouds:
+- aws
+ai_assisted: true
 summary:
   root_cause: NemesIIS RCE (CVE-2026-142748) on legacy OCIO emergency notification system in AWS GovCloud (ARTEX)
   escalation: Leveraged AWS GovCloud administrator role to access backend databases and vulnerability reports
   impact: Legacy emergency alerting system compromised and taken offline; database files copied (unconfirmed by DOJ)
+initial_access:
+- vulnerability_exploit
+impact_categories:
+- data_exfiltration
+- outage
+aws_services:
+- govcloud
+- ec2
+- iam
+mitre_attack:
+- T1190
+- T1078.004
+cves:
+- CVE-2026-142748
 sources:
 - title: The Register
   url: https://assets.theregister.com/2026/12/17/20269/
+  tier: 3
+  publisher: The Register
 - title: Gambit Security
   url: https://gambit.security/news/forbes-ai-powered-attack-wave
+  tier: 2
+  publisher: Gambit Security

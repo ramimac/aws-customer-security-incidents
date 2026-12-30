@@ -2,10 +2,25 @@ id: 2025-10-kiln
 name: Kiln
 date: 2025-10
 order: 2
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Compromised GitHub Access Token
   escalation: Credentials stolen from GitHub Actions, modify running API logic
   impact: Cryptocurrency theft
+initial_access:
+- compromised_credentials
+- ci_cd_supply_chain
+credential_type:
+- third_party_token
+impact_categories:
+- financial_crypto_theft
+mitre_attack:
+- T1528
+- T1552.001
 sources:
 - title: Re-enablement of Kiln services and security incident information
   url: https://www.kiln.fi/post/re-enablement-of-kiln-services-and-security-incident-information#
+  tier: 1
+  publisher: Kiln

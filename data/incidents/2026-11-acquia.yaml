@@ -2,12 +2,33 @@ id: 2026-11-acquia
 name: Acquia
 date: 2026-11
 order: 2
+clouds:
+- aws
+ai_assisted: true
 summary:
   root_cause: Compromised credentials (ARTEX-style AI-assisted intrusion)
   escalation: Internal service keys and cloud access keys harvested across multiple accounts, new identities created
   impact: Customer environment variables, secrets, access keys, signing keys, and DAM contact data exposed
+initial_access:
+- compromised_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- credential_harvesting
+- data_exfiltration
+aws_services:
+- iam
+- secrets-manager
+mitre_attack:
+- T1078.004
+- T1136.003
+- T1555.006
 sources:
 - title: Acquia Preliminary Incident Report
   url: https://www.acquia.com/blog/preliminary-incident-report-security-incident-november-2026
+  tier: 1
+  publisher: Acquia
 - title: Status Incident
   url: https://status.acquia.com/incidents/289tg0v47fx0
+  tier: 1
+  publisher: Acquia

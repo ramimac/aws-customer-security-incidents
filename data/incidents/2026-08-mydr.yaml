@@ -2,12 +2,28 @@ id: 2026-08-mydr
 name: MyDr
 date: 2026-08
 order: 2
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: XXE vulnerability in PKCS#12 certificate handling (RCE)
   escalation: GitHub API key stolen, source code accessed, AWS infrastructure compromised
   impact: 2.5TB data, 19M patient records (PESEL, prescriptions, medical notes) from 12K+ facilities
+initial_access:
+- vulnerability_exploit
+credential_type:
+- third_party_token
+impact_categories:
+- data_exfiltration
+mitre_attack:
+- T1190
+- T1552.001
 sources:
 - title: The Record
   url: https://therecord.media/poland-probes-mydr-healthcare-software-breach
+  tier: 3
+  publisher: The Record
 - title: GovInfoSecurity
   url: https://www.govinfosecurity.com/hack-on-med-software-firm-hits-half-polands-population-a-32580
+  tier: 3
+  publisher: GovInfoSecurity

@@ -2,10 +2,30 @@ id: 2026-03-european-commission
 name: European Commission
 date: 2026-03
 order: 3
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Trivy supply chain compromise (CVE-2026-33634)
   escalation: AWS API key stolen from CI/CD
   impact: 340GB data from 71 EU entities, 52K email files
+initial_access:
+- ci_cd_supply_chain
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- iam
+mitre_attack:
+- T1195.002
+- T1078.004
+cves:
+- CVE-2026-33634
+actors:
+- teampcp
 sources:
 - title: CERT-EU - European Commission hack exposes data of 30 EU entities
   url: https://www.bleepingcomputer.com/news/security/cert-eu-european-commission-hack-exposes-data-of-30-eu-entities/
+  tier: 3
+  publisher: BleepingComputer

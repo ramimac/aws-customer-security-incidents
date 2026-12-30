@@ -2,10 +2,21 @@ id: 2025-03-angelone
 name: AngelOne
 date: 2025-03
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Unknown
   escalation: N/A
   impact: Data exfiltration
+initial_access:
+- unknown
+impact_categories:
+- data_exfiltration
+mitre_attack:
+- T1530
 sources:
 - title: Indian Stock Broker Angel One Discloses Data Breach
   url: https://www.securityweek.com/indian-stock-broker-angel-one-discloses-data-breach/
+  tier: 3
+  publisher: SecurityWeek

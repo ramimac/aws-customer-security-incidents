@@ -2,12 +2,31 @@ id: 2026-05-arup-group
 name: Arup Group
 date: 2026-05
 order: 2
+clouds:
+- aws
+- azure
+ai_assisted: false
 summary:
   root_cause: GitHub personal access token in JavaScript file
   escalation: AWS S3, Azure Blob, GitLab accessed
   impact: 2TB cloud data, 700GB repos, HS2 rail project files
+initial_access:
+- leaked_credentials
+credential_type:
+- third_party_token
+impact_categories:
+- data_exfiltration
+aws_services:
+- s3
+mitre_attack:
+- T1552.001
+- T1530
 sources:
 - title: BushidoToken
   url: https://blog.bushidotoken.net/2026/06/uk-cybercrime-journal-arup-group.html
+  tier: 2
+  publisher: BushidoToken
 - title: BrinzTech
   url: https://www.brinztech.com/breach-alerts/brinztech-alert-alleged-3-5-tb-cloud-infrastructure-leak-of-arup-group/
+  tier: 2
+  publisher: BrinzTech

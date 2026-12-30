@@ -1,11 +1,31 @@
 id: 2026-11-easydns
 name: easyDNS
 date: 2026-11
+disclosed: '2026-11-27'
 order: 4
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Internal monitoring system with remote command execution compromised
   escalation: Lateral movement to internal AWS account and customer databases; ~600 customer BYOK Route 53 AWS keys and ~150 sub-account keys exposed with active misuse
   impact: Unauthorized AWS account logins, customer AWS key misuse, customer PII/billing metadata, and 28,941 unsalted SHA256 easyMail hashes exposed
+initial_access:
+- vulnerability_exploit
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- credential_harvesting
+- data_exfiltration
+- supply_chain_downstream
+aws_services:
+- iam
+- route53
+mitre_attack:
+- T1078.004
+- T1552.001
 sources:
 - title: easyDNS Data Breach Notice
   url: https://easydns.com/blog/2026/11/27/easydns-data-breach/
+  tier: 1
+  publisher: easyDNS

@@ -2,10 +2,31 @@ id: 2026-08-jetbrains-cadence
 name: JetBrains Cadence
 date: 2026-08
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Unpatched TeamCity vulnerability (CVE-2026-63077)
   escalation: IAM credentials compromised, S3 buckets accessed
   impact: Personal data, 2024 backup with credentials, customer cloud credentials and source code
+initial_access:
+- vulnerability_exploit
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+- credential_harvesting
+aws_services:
+- iam
+- s3
+mitre_attack:
+- T1190
+- T1078.004
+- T1530
+cves:
+- CVE-2026-63077
 sources:
 - title: Security Incident Affecting JetBrains Cadence
   url: https://blog.jetbrains.com/pycharm/2026/08/cadence-security-incident-august-2026/
+  tier: 1
+  publisher: JetBrains

@@ -2,10 +2,26 @@ id: 2026-03-buddyboss
 name: BuddyBoss
 date: 2026-03
 order: 2
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: CI/CD pipeline compromise via malicious GitHub Actions workflow
   escalation: SSH credentials stolen, root access on AWS server, SSH key persistence
   impact: 246+ WordPress sites compromised via supply chain attack
+initial_access:
+- ci_cd_supply_chain
+credential_type:
+- ssh_key
+impact_categories:
+- supply_chain_downstream
+aws_services:
+- ec2
+mitre_attack:
+- T1195.002
+- T1098.004
 sources:
 - title: 'Ctrl-Alt-Intel - The BuddyBoss Attack: Full Incident Analysis'
   url: https://ctrlaltintel.com/research/BuddyBoss-2/
+  tier: 2
+  publisher: Ctrl-Alt-Intel

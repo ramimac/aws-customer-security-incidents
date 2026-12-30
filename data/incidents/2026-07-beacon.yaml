@@ -2,10 +2,28 @@ id: 2026-07-beacon
 name: Beacon
 date: 2026-07
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: AWS access key exposed in public JavaScript build artifacts
   escalation: Database backups accessed
   impact: Full database copy with customer data exfiltrated
+initial_access:
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- iam
+- s3
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1530
 sources:
 - title: Security Incident
   url: https://www.beaconcrm.org/incident
+  tier: 1
+  publisher: Beacon

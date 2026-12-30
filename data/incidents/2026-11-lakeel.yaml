@@ -1,11 +1,29 @@
 id: 2026-11-lakeel
 name: LaKeel (株式会社ラキール)
 date: 2026-11
+disclosed: '2026-11-13'
 order: 3
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Access-control misconfiguration on source-code management server exposing AWS access keys
   escalation: Unauthorized access to company AWS environment
   impact: Personal information of ~140 individuals exposed
+initial_access:
+- misconfiguration
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- iam
+mitre_attack:
+- T1552.001
+- T1078.004
 sources:
 - title: LaKeel Security Notice (JA)
   url: https://www.lakeel.com/ja/news-event/news/detail_20261113.html
+  tier: 1
+  publisher: LaKeel

@@ -2,12 +2,29 @@ id: 2025-06-kiranapro
 name: KiranaPro
 date: 2025-06
 order: 1
+clouds:
+- aws
+ai_assisted: false
 summary:
   root_cause: Former employee, post layoff
   escalation: N/A
   impact: Service disruption
+initial_access:
+- insider_threat
+impact_categories:
+- sabotage_deletion
+- outage
+aws_services:
+- ec2
+mitre_attack:
+- T1078.004
+- T1485
 sources:
 - title: Indian grocery startup KiranaPro was hacked and its servers deleted, CEO confirms
   url: https://techcrunch.com/2025/06/03/indian-grocery-startup-kiranapro-was-hacked-and-its-servers-deleted-ceo-confirms/
+  tier: 3
+  publisher: TechCrunch
 - title: 'KiranaPro Crisis Explained: Ex-Employee’s Revenge Move that Paralysed the App'
   url: https://www.outlookbusiness.com/start-up/explainers/kiranapro-crisis-explained-ex-employees-revenge-move-that-paralysed-the-app
+  tier: 3
+  publisher: Outlook Business
