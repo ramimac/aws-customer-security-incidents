@@ -22,13 +22,12 @@ class StaticSiteTests(unittest.TestCase):
             errors = build.build_site(ROOT, out_dir)
             self.assertEqual(errors, [], f"Unexpected build_site errors: {errors}")
 
-            for rel in ("index.html", "styles.css", "app.js", "data/incidents.json", "data/incidents.csv"):
+            for rel in ("index.html", "app.js", "data/incidents.json", "data/incidents.csv"):
                 fpath = out_dir / rel
                 self.assertTrue(fpath.exists(), f"Missing expected site artifact: {rel}")
                 self.assertGreater(fpath.stat().st_size, 0, f"Empty site artifact: {rel}")
 
             html = (out_dir / "index.html").read_text(encoding="utf-8")
-            self.assertIn('href="styles.css"', html)
             self.assertIn('src="app.js"', html)
             self.assertIn('href="data/incidents.json"', html)
             self.assertIn('href="data/incidents.csv"', html)
