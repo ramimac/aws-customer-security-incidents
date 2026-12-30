@@ -8,6 +8,7 @@ import csv
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -254,18 +255,99 @@ def build(root: Path, *, check: bool = False, emit_dist: bool = True) -> list[st
     return []
 
 
+def compute_stats(root: Path, incidents: list[dict[str, Any]]) -> dict[str, Any]:
+    schema = json.loads((root / "data" / "schema" / "incident.schema.json").read_text(encoding="utf-8"))
+    n = len(incidents)
+    fields: dict[str, int] = {}
+    for key in schema["properties"]:
+        if key == "order":
+            continue
+        fields[key] = sum(1 for inc in incidents if key in inc and inc[key] not in (None, [], ""))
+
+    summary_substance: dict[str, dict[str, int]] = {}
+    for sub in ("root_cause", "escalation", "impact"):
+        vals = [inc["summary"][sub].strip() for inc in incidents]
+        na = sum(1 for v in vals if v.lower() == "n/a")
+        unk = sum(1 for v in vals if v.lower().startswith("unknown"))
+        summary_substance[sub] = {"substantive": n - na - unk, "na": na, "unknown": unk}
+
+    sources = {
+        "total_links": sum(len(inc["sources"]) for inc in incidents),
+        "multi_source": sum(1 for inc in incidents if len(inc["sources"]) > 1),
+        "with_tier": sum(1 for inc in incidents if any("tier" in s for s in inc["sources"])),
+        "with_publisher": sum(1 for inc in incidents if any("publisher" in s for s in inc["sources"])),
+        "with_archive_url": sum(1 for inc in incidents if any(s.get("archive_url") for s in inc["sources"])),
+    }
+
+    by_year = dict(sorted(Counter(inc["date"][:4] for inc in incidents).items()))
+    return {
+        "total": n,
+        "fields": fields,
+        "summary_substance": summary_substance,
+        "sources": sources,
+        "by_year": by_year,
+    }
+
+
+def format_stats(stats: dict[str, Any]) -> str:
+    n = stats["total"]
+    pct = (lambda c: (c / n * 100.0) if n else 0.0)
+    lines = [f"Incident Coverage Metrics ({n} total)", "", "Schema Fields:"]
+    for key, count in stats["fields"].items():
+        lines.append(f"  {key:<20s} {count:3d}/{n} ({pct(count):5.1f}%)")
+
+    lines.extend(["", "Core Summary Substance:"])
+    for sub, counts in stats["summary_substance"].items():
+        lines.append(
+            f"  summary.{sub:<12s} substantive={counts['substantive']:3d} ({pct(counts['substantive']):5.1f}%), "
+            f"N/A={counts['na']:2d}, Unknown={counts['unknown']:2d}"
+        )
+
+    src = stats["sources"]
+    avg = (src["total_links"] / n) if n else 0.0
+    lines.extend(
+        [
+            "",
+            "Sources:",
+            f"  total_links          {src['total_links']} (avg {avg:.2f}/incident, {src['multi_source']} with 2+)",
+            f"  sources[].tier       {src['with_tier']:3d}/{n} ({pct(src['with_tier']):5.1f}%)",
+            f"  sources[].publisher  {src['with_publisher']:3d}/{n} ({pct(src['with_publisher']):5.1f}%)",
+            f"  sources[].archive_url {src['with_archive_url']:2d}/{n} ({pct(src['with_archive_url']):5.1f}%)",
+            "",
+            "By Year:",
+            "  " + ", ".join(f"{yr}: {cnt}" for yr, cnt in stats["by_year"].items()),
+        ]
+    )
+    return "\n".join(lines)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build README.md table and dist/ exports from data/incidents/*.yaml.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent, help="Repository root")
     parser.add_argument("--check", action="store_true", help="Validate YAML and fail if README.md is out of sync")
     parser.add_argument("--no-dist", action="store_true", help="Skip generating dist/incidents.{json,csv}")
+    parser.add_argument("--stats", action="store_true", help="Print per-field coverage metrics (does not rewrite files unless combined without --check)")
     args = parser.parse_args(argv)
+
+    if args.stats and not args.check:
+        incidents, errors = load_and_validate_incidents(args.root)
+        if errors:
+            for err in errors:
+                print(f"ERROR: {err}", file=sys.stderr)
+            return 1
+        print(format_stats(compute_stats(args.root, incidents)))
+        return 0
 
     errors = build(args.root, check=args.check, emit_dist=not args.no_dist)
     if errors:
         for err in errors:
             print(f"ERROR: {err}", file=sys.stderr)
         return 1
+
+    if args.stats:
+        incidents, _ = load_and_validate_incidents(args.root)
+        print(format_stats(compute_stats(args.root, incidents)))
+        print()
 
     mode = "check passed" if args.check else "build complete"
     print(f"OK: Incident YAML validation and {mode}.")

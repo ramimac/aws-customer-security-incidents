@@ -155,6 +155,18 @@ class BuildIncidentsTests(unittest.TestCase):
             self.assertIn("mitre_attack", joined)
             self.assertIn("url", joined)
 
+    def test_stats_report(self) -> None:
+        incidents, errors = build.load_and_validate_incidents(ROOT)
+        self.assertEqual(errors, [])
+        stats = build.compute_stats(ROOT, incidents)
+        self.assertEqual(stats["total"], len(incidents))
+        self.assertEqual(stats["fields"]["id"], len(incidents))
+        self.assertIn("2026", stats["by_year"])
+        rendered = build.format_stats(stats)
+        self.assertIn("Schema Fields:", rendered)
+        self.assertIn("initial_access", rendered)
+        self.assertIn("cloudtrail_apis", rendered)
+
 
 if __name__ == "__main__":
     unittest.main()
