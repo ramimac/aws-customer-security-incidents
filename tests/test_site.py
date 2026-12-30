@@ -22,7 +22,13 @@ class StaticSiteTests(unittest.TestCase):
             errors = build.build_site(ROOT, out_dir)
             self.assertEqual(errors, [], f"Unexpected build_site errors: {errors}")
 
-            for rel in ("index.html", "app.js", "data/incidents.json", "data/incidents.csv"):
+            for rel in (
+                "index.html",
+                "app.js",
+                "data/incidents.json",
+                "data/incidents.csv",
+                "data/attack-navigator.json",
+            ):
                 fpath = out_dir / rel
                 self.assertTrue(fpath.exists(), f"Missing expected site artifact: {rel}")
                 self.assertGreater(fpath.stat().st_size, 0, f"Empty site artifact: {rel}")
@@ -31,11 +37,18 @@ class StaticSiteTests(unittest.TestCase):
             self.assertIn('src="app.js"', html)
             self.assertIn('href="data/incidents.json"', html)
             self.assertIn('href="data/incidents.csv"', html)
+            self.assertIn('href="data/attack-navigator.json"', html)
 
             payload = json.loads((out_dir / "data" / "incidents.json").read_text(encoding="utf-8"))
             self.assertEqual(payload["schema_version"], "1.0")
             self.assertGreaterEqual(payload["count"], 118)
             self.assertEqual(len(payload["incidents"]), payload["count"])
+            self.assertIn("traildiscover_urls", payload)
+            self.assertGreater(len(payload["traildiscover_urls"]), 0)
+
+            nav = json.loads((out_dir / "data" / "attack-navigator.json").read_text(encoding="utf-8"))
+            self.assertEqual(nav["domain"], "enterprise-attack")
+            self.assertGreater(len(nav["techniques"]), 0)
 
             with (out_dir / "data" / "incidents.csv").open(encoding="utf-8") as f:
                 rows = list(csv.DictReader(f))

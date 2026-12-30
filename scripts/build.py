@@ -9,9 +9,10 @@ import json
 import re
 import shutil
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 try:
     import yaml
@@ -92,6 +93,14 @@ def render_incidents_table(incidents: list[dict[str, Any]]) -> str:
     return "\n".join(lines)
 
 
+def load_traildiscover_index(root: Path) -> dict[str, dict[str, Any]]:
+    td_path = root / "data" / "schema" / "traildiscover_events.json"
+    if not td_path.exists():
+        return {}
+    payload = json.loads(td_path.read_text(encoding="utf-8"))
+    return payload.get("events", {})
+
+
 def load_and_validate_incidents(root: Path) -> tuple[list[dict[str, Any]], list[str]]:
     schema_path = root / "data" / "schema" / "incident.schema.json"
     incidents_dir = root / "data" / "incidents"
@@ -104,6 +113,7 @@ def load_and_validate_incidents(root: Path) -> tuple[list[dict[str, Any]], list[
 
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     validator = Draft202012Validator(schema)
+    td_events = load_traildiscover_index(root)
 
     yaml_files = sorted(incidents_dir.glob("*.yaml"))
     if not yaml_files:
@@ -142,6 +152,13 @@ def load_and_validate_incidents(root: Path) -> tuple[list[dict[str, Any]], list[
                 if src["title"] != src["title"].strip():
                     errors.append(f"{path.name}:sources[{idx}].title: Leading/trailing whitespace")
 
+        if td_events:
+            for api in data.get("cloudtrail_apis") or []:
+                if isinstance(api, str) and api not in td_events:
+                    errors.append(
+                        f"{path.name}:cloudtrail_apis: '{api}' not found in data/schema/traildiscover_events.json"
+                    )
+
         if not file_errors:
             incidents.append(data)
 
@@ -157,22 +174,90 @@ def update_readme_content(readme_text: str, table_md: str) -> str:
     return f"{pre}{BEGIN_MARKER}\n{table_md}\n{END_MARKER}{post}"
 
 
-def write_exports(out_dir: Path, incidents: list[dict[str, Any]]) -> None:
+def build_attack_navigator_layer(incidents: list[dict[str, Any]]) -> dict[str, Any]:
+    tech_incidents: dict[str, list[str]] = defaultdict(list)
+    for inc in incidents:
+        label = f"{inc['name']} ({inc['date']})"
+        for tech_id in inc.get("mitre_attack") or []:
+            tech_incidents[tech_id].append(label)
+
+    max_score = max((len(v) for v in tech_incidents.values()), default=1)
+    techniques = [
+        {
+            "techniqueID": tech_id,
+            "score": len(names),
+            "comment": ", ".join(names),
+            "enabled": True,
+            "showSubtechniques": "." in tech_id,
+        }
+        for tech_id, names in sorted(tech_incidents.items())
+    ]
+
+    return {
+        "name": "AWS Customer Security Incidents",
+        "versions": {
+            "attack": "16",
+            "navigator": "5.1.0",
+            "layer": "4.5",
+        },
+        "domain": "enterprise-attack",
+        "description": "MITRE ATT&CK techniques observed across publicly disclosed AWS customer security incidents.",
+        "filters": {
+            "platforms": ["IaaS", "SaaS", "Identity Provider", "Containers", "Linux", "Windows", "macOS"],
+        },
+        "sorting": 3,
+        "layout": {
+            "layout": "side",
+            "aggregateFunction": "average",
+            "showID": True,
+            "showName": True,
+            "showAggregateScores": True,
+            "countUnscored": False,
+        },
+        "hideDisabled": False,
+        "techniques": techniques,
+        "gradient": {
+            "colors": ["#ffe766", "#ff9900", "#d73a49"],
+            "minValue": 0,
+            "maxValue": max_score,
+        },
+        "legendItems": [
+            {"label": "Observed in 1 incident", "color": "#ffe766"},
+            {"label": f"Most observed ({max_score} incidents)", "color": "#d73a49"},
+        ],
+    }
+
+
+def write_exports(out_dir: Path, incidents: list[dict[str, Any]], td_events: dict[str, dict[str, Any]] | None = None) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
+    td_events = td_events or {}
 
     # JSON export (strip internal ordering tie-breaker)
     exported = []
+    td_urls: dict[str, str] = {}
     for inc in incidents:
         item = {k: v for k, v in inc.items() if k != "order"}
         exported.append(item)
+        for api in inc.get("cloudtrail_apis") or []:
+            if api in td_events:
+                td_id = td_events[api]["traildiscover_id"]
+                td_urls[api] = f"https://traildiscover.cloud/#{quote(td_id, safe='-')}"
 
     json_payload = {
         "schema_version": "1.0",
         "count": len(exported),
+        "traildiscover_urls": dict(sorted(td_urls.items())),
         "incidents": exported,
     }
     (out_dir / "incidents.json").write_text(
         json.dumps(json_payload, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+
+    # MITRE ATT&CK Navigator layer export
+    layer = build_attack_navigator_layer(exported)
+    (out_dir / "attack-navigator.json").write_text(
+        json.dumps(layer, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
 
@@ -237,7 +322,7 @@ def build_site(root: Path, site_out: Path) -> list[str]:
     if site_out.exists():
         shutil.rmtree(site_out)
     shutil.copytree(site_src, site_out)
-    write_exports(site_out / "data", incidents)
+    write_exports(site_out / "data", incidents, load_traildiscover_index(root))
     return []
 
 
@@ -267,7 +352,7 @@ def build(root: Path, *, check: bool = False, emit_dist: bool = True) -> list[st
 
     readme_path.write_text(expected_readme, encoding="utf-8")
     if emit_dist:
-        write_exports(root / "dist", incidents)
+        write_exports(root / "dist", incidents, load_traildiscover_index(root))
     return []
 
 

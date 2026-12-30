@@ -12,7 +12,8 @@
       Publicly disclosed AWS customer security incidents compiled for threat-informed cloud defense.
       <a href="https://github.com/ramimac/aws-customer-security-incidents" target="_blank" rel="noopener noreferrer">GitHub</a> |
       <a href="data/incidents.json" download>Download JSON</a> |
-      <a href="data/incidents.csv" download>Download CSV</a>
+      <a href="data/incidents.csv" download>Download CSV</a> |
+      <a href="data/attack-navigator.json" download>Download ATT&amp;CK Layer</a>
     </p>
   </header>
 
@@ -38,6 +39,13 @@
       </select>
       <select id="service-filter" hidden aria-label="Filter by AWS service">
         <option value="">All AWS services</option>
+      </select>
+      <select id="api-filter" hidden aria-label="Filter by CloudTrail API">
+        <option value="">All CloudTrail APIs</option>
+      </select>
+      <select id="ai-filter" hidden aria-label="Filter by AI assistance">
+        <option value="">AI-assisted: All</option>
+        <option value="true">AI-assisted only</option>
       </select>
       <select id="sort-select" aria-label="Sort order">
         <option value="desc">Newest first</option>

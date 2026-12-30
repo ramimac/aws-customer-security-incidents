@@ -56,6 +56,10 @@ class BuildIncidentsTests(unittest.TestCase):
             ROOT / "data" / "schema" / "incident.schema.json",
             root / "data" / "schema" / "incident.schema.json",
         )
+        shutil.copy2(
+            ROOT / "data" / "schema" / "traildiscover_events.json",
+            root / "data" / "schema" / "traildiscover_events.json",
+        )
         for fname, content in yaml_files.items():
             (root / "data" / "incidents" / fname).write_text(content, encoding="utf-8")
         if readme is None:
@@ -166,6 +170,43 @@ class BuildIncidentsTests(unittest.TestCase):
         self.assertIn("Schema Fields:", rendered)
         self.assertIn("initial_access", rendered)
         self.assertIn("cloudtrail_apis", rendered)
+
+    def test_rejects_unknown_traildiscover_api(self) -> None:
+        bad_api_yaml = (
+            "id: 2026-01-typo-api\n"
+            "name: Typo Co\n"
+            "date: '2026-01'\n"
+            "summary:\n"
+            "  root_cause: Key leak\n"
+            "  escalation: N/A\n"
+            "  impact: Exposure\n"
+            "cloudtrail_apis: [iam:DefinitelyNotARealApi]\n"
+            "sources:\n"
+            "  - title: Notice\n"
+            "    url: https://example.com/notice\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self._make_mini_repo(tmp, {"2026-01-typo-api.yaml": bad_api_yaml})
+            errs = build.build(root, check=True)
+            self.assertTrue(any("not found in data/schema/traildiscover_events.json" in e for e in errs), errs)
+
+    def test_attack_navigator_and_traildiscover_exports(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            shutil.copytree(ROOT / "data", tmp_root / "data")
+            shutil.copy2(ROOT / "README.md", tmp_root / "README.md")
+            self.assertEqual(build.build(tmp_root, check=False, emit_dist=True), [])
+
+            nav = json.loads((tmp_root / "dist" / "attack-navigator.json").read_text(encoding="utf-8"))
+            self.assertEqual(nav["domain"], "enterprise-attack")
+            self.assertEqual(nav["versions"]["layer"], "4.5")
+            self.assertGreater(len(nav["techniques"]), 10)
+            self.assertTrue(all(t["score"] >= 1 and t["comment"] for t in nav["techniques"]))
+
+            inc_json = json.loads((tmp_root / "dist" / "incidents.json").read_text(encoding="utf-8"))
+            td_urls = inc_json["traildiscover_urls"]
+            self.assertIn("secretsmanager:GetSecretValue", td_urls)
+            self.assertTrue(td_urls["secretsmanager:GetSecretValue"].startswith("https://traildiscover.cloud/#"))
 
 
 if __name__ == "__main__":

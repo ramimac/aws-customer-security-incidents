@@ -6,11 +6,14 @@
 
   const state = {
     incidents: [],
+    traildiscoverUrls: {},
     search: "",
     year: "",
     access: "",
     impact: "",
     service: "",
+    api: "",
+    ai: "",
     sort: "desc",
   };
 
@@ -26,6 +29,8 @@
     accessFilter: document.getElementById("access-filter"),
     impactFilter: document.getElementById("impact-filter"),
     serviceFilter: document.getElementById("service-filter"),
+    apiFilter: document.getElementById("api-filter"),
+    aiFilter: document.getElementById("ai-filter"),
     sortSelect: document.getElementById("sort-select"),
     resetBtn: document.getElementById("reset-filters"),
     tbody: document.getElementById("incidents-tbody"),
@@ -97,6 +102,8 @@
     populateSelect(els.accessFilter, Array.from(new Set(state.incidents.flatMap((i) => i.initial_access || []))).sort());
     populateSelect(els.impactFilter, Array.from(new Set(state.incidents.flatMap((i) => i.impact_categories || []))).sort());
     populateSelect(els.serviceFilter, Array.from(new Set(state.incidents.flatMap((i) => i.aws_services || []))).sort());
+    populateSelect(els.apiFilter, Array.from(new Set(state.incidents.flatMap((i) => i.cloudtrail_apis || []))).sort());
+    els.aiFilter.hidden = !state.incidents.some((i) => i.ai_assisted === true);
   }
 
   function getFilteredIncidents() {
@@ -106,6 +113,8 @@
       if (state.access && !(inc.initial_access || []).includes(state.access)) return false;
       if (state.impact && !(inc.impact_categories || []).includes(state.impact)) return false;
       if (state.service && !(inc.aws_services || []).includes(state.service)) return false;
+      if (state.api && !(inc.cloudtrail_apis || []).includes(state.api)) return false;
+      if (state.ai === "true" && inc.ai_assisted !== true) return false;
       if (!q) return true;
       const haystack = [
         inc.name,
@@ -186,7 +195,10 @@
     if (inc.aws_services?.length) rows.push(`<dt>AWS Services</dt><dd>${escapeHtml(inc.aws_services.join(", "))}</dd>`);
     if (inc.cloudtrail_apis?.length) {
       const apiLinks = inc.cloudtrail_apis
-        .map((api) => `<a href="https://traildiscover.cloud/#${encodeURIComponent(api.replace(":", "-"))}" target="_blank" rel="noopener noreferrer">${escapeHtml(api)}</a>`)
+        .map((api) => {
+          const url = state.traildiscoverUrls[api] || `https://traildiscover.cloud/#${encodeURIComponent(api.replace(":", "-"))}`;
+          return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(api)}</a>`;
+        })
         .join(", ");
       rows.push(`<dt>CloudTrail APIs</dt><dd>${apiLinks}</dd>`);
     }
@@ -266,7 +278,7 @@
     const filtered = getFilteredIncidents();
     els.statTotal.textContent = String(state.incidents.length);
     els.statFiltered.textContent = String(filtered.length);
-    els.resetBtn.hidden = !(state.search || state.year || state.access || state.impact || state.service);
+    els.resetBtn.hidden = !(state.search || state.year || state.access || state.impact || state.service || state.api || state.ai);
     renderYearCounts();
     renderTable(filtered);
   }
@@ -277,10 +289,12 @@
     els.accessFilter.addEventListener("change", (e) => { state.access = e.target.value; render(); });
     els.impactFilter.addEventListener("change", (e) => { state.impact = e.target.value; render(); });
     els.serviceFilter.addEventListener("change", (e) => { state.service = e.target.value; render(); });
+    els.apiFilter.addEventListener("change", (e) => { state.api = e.target.value; render(); });
+    els.aiFilter.addEventListener("change", (e) => { state.ai = e.target.value; render(); });
     els.sortSelect.addEventListener("change", (e) => { state.sort = e.target.value; render(); });
     els.resetBtn.addEventListener("click", () => {
-      state.search = state.year = state.access = state.impact = state.service = "";
-      els.searchInput.value = els.yearFilter.value = els.accessFilter.value = els.impactFilter.value = els.serviceFilter.value = "";
+      state.search = state.year = state.access = state.impact = state.service = state.api = state.ai = "";
+      els.searchInput.value = els.yearFilter.value = els.accessFilter.value = els.impactFilter.value = els.serviceFilter.value = els.apiFilter.value = els.aiFilter.value = "";
       render();
     });
     els.dialogClose.addEventListener("click", closeDetail);
@@ -303,6 +317,7 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const payload = await res.json();
       state.incidents = payload.incidents || [];
+      state.traildiscoverUrls = payload.traildiscover_urls || {};
       els.schemaVersion.textContent = `v${payload.schema_version || "1.0"}`;
       const years = state.incidents.map((i) => i.date.slice(0, 4)).sort();
       els.statRange.textContent = years.length ? `${years[0]}-${years[years.length - 1]}` : "—";

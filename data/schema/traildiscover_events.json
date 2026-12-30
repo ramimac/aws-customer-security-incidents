@@ -1,0 +1,3986 @@
+{
+  "source": "https://traildiscover.cloud/events.json",
+  "count": 473,
+  "events": {
+    "acm-pca:GetCertificate": {
+      "aws_service": "ACMPCA",
+      "traildiscover_id": "ACMPCA-GetCertificate",
+      "mitre_attack": [
+        "T1040"
+      ],
+      "used_in_wild": false
+    },
+    "acm-pca:IssueCertificate": {
+      "aws_service": "ACMPCA",
+      "traildiscover_id": "ACMPCA-IssueCertificate",
+      "mitre_attack": [
+        "T1040"
+      ],
+      "used_in_wild": false
+    },
+    "agreement-marketplace:AcceptAgreementRequest": {
+      "aws_service": "Marketplace",
+      "traildiscover_id": "Marketplace-AcceptAgreementRequest",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": true
+    },
+    "agreement-marketplace:CreateAgreementRequest": {
+      "aws_service": "Marketplace",
+      "traildiscover_id": "Marketplace-CreateAgreementRequest",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": true
+    },
+    "agreement-marketplace:SearchAgreements": {
+      "aws_service": "Marketplace",
+      "traildiscover_id": "Marketplace-SearchAgreements",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "aoss:ListAccessPolicies": {
+      "aws_service": "OpenSearchServerless",
+      "traildiscover_id": "OpenSearchServerless-ListAccessPolicies",
+      "mitre_attack": [
+        "T1069"
+      ],
+      "used_in_wild": true
+    },
+    "aoss:ListCollections": {
+      "aws_service": "OpenSearchServerless",
+      "traildiscover_id": "OpenSearchServerless-ListCollections",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "apigateway:CreateApi": {
+      "aws_service": "APIGateway",
+      "traildiscover_id": "APIGateway-CreateApi",
+      "mitre_attack": [
+        "T1136",
+        "T1136.003"
+      ],
+      "used_in_wild": true
+    },
+    "apigateway:CreateIntegration": {
+      "aws_service": "APIGateway",
+      "traildiscover_id": "APIGateway-CreateIntegration",
+      "mitre_attack": [
+        "T1136",
+        "T1136.003"
+      ],
+      "used_in_wild": true
+    },
+    "apigateway:CreateRoute": {
+      "aws_service": "APIGateway",
+      "traildiscover_id": "APIGateway-CreateRoute",
+      "mitre_attack": [
+        "T1136",
+        "T1136.003"
+      ],
+      "used_in_wild": true
+    },
+    "apigateway:CreateStage": {
+      "aws_service": "APIGateway",
+      "traildiscover_id": "APIGateway-CreateStage",
+      "mitre_attack": [
+        "T1136",
+        "T1136.003"
+      ],
+      "used_in_wild": true
+    },
+    "apigateway:GetRestApis": {
+      "aws_service": "APIGateway",
+      "traildiscover_id": "APIGateway-GetRestApis",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "appsync:CreateApiKey": {
+      "aws_service": "AppSync",
+      "traildiscover_id": "AppSync-CreateApiKey",
+      "mitre_attack": [
+        "T1556",
+        "T1578"
+      ],
+      "used_in_wild": false
+    },
+    "appsync:GetIntrospectionSchema": {
+      "aws_service": "AppSync",
+      "traildiscover_id": "AppSync-GetIntrospectionSchema",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": false
+    },
+    "appsync:UpdateGraphqlApi": {
+      "aws_service": "AppSync",
+      "traildiscover_id": "AppSync-UpdateGraphqlApi",
+      "mitre_attack": [
+        "T1556",
+        "T1578"
+      ],
+      "used_in_wild": false
+    },
+    "appsync:UpdateResolver": {
+      "aws_service": "AppSync",
+      "traildiscover_id": "AppSync-UpdateResolver",
+      "mitre_attack": [
+        "T1556",
+        "T1578"
+      ],
+      "used_in_wild": false
+    },
+    "athena:GetQueryResults": {
+      "aws_service": "Athena",
+      "traildiscover_id": "Athena-GetQueryResults",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "autoscaling:CreateAutoScalingGroup": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-CreateAutoScalingGroup",
+      "mitre_attack": [
+        "T1496"
+      ],
+      "used_in_wild": true
+    },
+    "bedrock-agentcore:CreateAgentRuntime": {
+      "aws_service": "BedrockAgentCore",
+      "traildiscover_id": "BedrockAgentCore-CreateAgentRuntime",
+      "mitre_attack": [
+        "T1102"
+      ],
+      "used_in_wild": false
+    },
+    "bedrock-agentcore:GetMemory": {
+      "aws_service": "BedrockAgentCore",
+      "traildiscover_id": "BedrockAgentCore-GetMemory",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": false
+    },
+    "bedrock-agentcore:InvokeAgentRuntime": {
+      "aws_service": "BedrockAgentCore",
+      "traildiscover_id": "BedrockAgentCore-InvokeAgentRuntime",
+      "mitre_attack": [
+        "T1648"
+      ],
+      "used_in_wild": false
+    },
+    "bedrock-agentcore:InvokeCodeInterpreter": {
+      "aws_service": "BedrockAgentCore",
+      "traildiscover_id": "BedrockAgentCore-InvokeCodeInterpreter",
+      "mitre_attack": [
+        "T1648"
+      ],
+      "used_in_wild": false
+    },
+    "bedrock-agentcore:RetrieveMemoryRecords": {
+      "aws_service": "BedrockAgentCore",
+      "traildiscover_id": "BedrockAgentCore-RetrieveMemoryRecords",
+      "mitre_attack": [
+        "T1530"
+      ],
+      "used_in_wild": false
+    },
+    "bedrock-agentcore:UpdateAgentRuntime": {
+      "aws_service": "BedrockAgentCore",
+      "traildiscover_id": "BedrockAgentCore-UpdateAgentRuntime",
+      "mitre_attack": [
+        "T1567"
+      ],
+      "used_in_wild": false
+    },
+    "bedrock:Converse": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-Converse",
+      "mitre_attack": [
+        "T1496",
+        "T1496.004",
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "bedrock:CreateAgent": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-CreateAgent",
+      "mitre_attack": [
+        "T1648"
+      ],
+      "used_in_wild": false
+    },
+    "bedrock:CreateAgentActionGroup": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-CreateAgentActionGroup",
+      "mitre_attack": [
+        "T1648"
+      ],
+      "used_in_wild": false
+    },
+    "bedrock:CreateFoundationModelAgreement": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-CreateFoundationModelAgreement",
+      "mitre_attack": [
+        "T1496"
+      ],
+      "used_in_wild": true
+    },
+    "bedrock:DeleteGuardrail": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-DeleteGuardrail",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001"
+      ],
+      "used_in_wild": false
+    },
+    "bedrock:DeleteModelInvocationLoggingConfiguration": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-DeleteModelInvocationLoggingConfiguration",
+      "mitre_attack": [
+        "T1562",
+        "T1562.008"
+      ],
+      "used_in_wild": false
+    },
+    "bedrock:GetFoundationModelAvailability": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-GetFoundationModelAvailability",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "bedrock:GetKnowledgeBase": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-GetKnowledgeBase",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "bedrock:GetModelInvocationLoggingConfiguration": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-GetModelInvocationLoggingConfiguration",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "bedrock:GetUseCaseForModelAccess": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-GetUseCaseForModelAccess",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "bedrock:InvokeAgent": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-InvokeAgent",
+      "mitre_attack": [
+        "T1648"
+      ],
+      "used_in_wild": false
+    },
+    "bedrock:InvokeModel": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-InvokeModel",
+      "mitre_attack": [
+        "T1496",
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "bedrock:InvokeModelWithResponseStream": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-InvokeModelWithResponseStream",
+      "mitre_attack": [
+        "T1496"
+      ],
+      "used_in_wild": true
+    },
+    "bedrock:ListAgents": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-ListAgents",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "bedrock:ListCustomModels": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-ListCustomModels",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "bedrock:ListFoundationModelAgreementOffers": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-ListFoundationModelAgreementOffers",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "bedrock:ListFoundationModels": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-ListFoundationModels",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "bedrock:ListInferenceProfiles": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-ListInferenceProfiles",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "bedrock:ListKnowledgeBases": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-ListKnowledgeBases",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "bedrock:ListModelInvocationJobs": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-ListModelInvocationJobs",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "bedrock:ListProvisionedModelThroughputs": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-ListProvisionedModelThroughputs",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "bedrock:PrepareAgent": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-PrepareAgent",
+      "mitre_attack": [
+        "T1648"
+      ],
+      "used_in_wild": false
+    },
+    "bedrock:PutFoundationModelEntitlement": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-PutFoundationModelEntitlement",
+      "mitre_attack": [
+        "T1496"
+      ],
+      "used_in_wild": true
+    },
+    "bedrock:PutModelInvocationLoggingConfiguration": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-PutModelInvocationLoggingConfiguration",
+      "mitre_attack": [
+        "T1562",
+        "T1562.008"
+      ],
+      "used_in_wild": false
+    },
+    "bedrock:PutUseCaseForModelAccess": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-PutUseCaseForModelAccess",
+      "mitre_attack": [
+        "T1496"
+      ],
+      "used_in_wild": true
+    },
+    "bedrock:Retrieve": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-Retrieve",
+      "mitre_attack": [
+        "T1530"
+      ],
+      "used_in_wild": false
+    },
+    "bedrock:RetrieveAndGenerate": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-RetrieveAndGenerate",
+      "mitre_attack": [
+        "T1530"
+      ],
+      "used_in_wild": false
+    },
+    "bedrock:UpdateAgent": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-UpdateAgent",
+      "mitre_attack": [
+        "T1648"
+      ],
+      "used_in_wild": false
+    },
+    "bedrock:UpdateFlow": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-UpdateFlow",
+      "mitre_attack": [
+        "T1648"
+      ],
+      "used_in_wild": false
+    },
+    "bedrock:UpdateGuardrail": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-UpdateGuardrail",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001"
+      ],
+      "used_in_wild": false
+    },
+    "bedrock:UpdatePrompt": {
+      "aws_service": "Bedrock",
+      "traildiscover_id": "Bedrock-UpdatePrompt",
+      "mitre_attack": [
+        "T1648"
+      ],
+      "used_in_wild": false
+    },
+    "billing:GetCredits": {
+      "aws_service": "Billing",
+      "traildiscover_id": "Billing-GetCredits",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": false
+    },
+    "ce:GetCostAndUsage": {
+      "aws_service": "CostExplorer",
+      "traildiscover_id": "CostExplorer-GetCostAndUsage",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "ce:GetCostForecast": {
+      "aws_service": "CostExplorer",
+      "traildiscover_id": "CostExplorer-GetCostForecast",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "cloudformation:CreateStack": {
+      "aws_service": "CloudFormation",
+      "traildiscover_id": "CloudFormation-CreateStack",
+      "mitre_attack": [
+        "T1496"
+      ],
+      "used_in_wild": true
+    },
+    "cloudfront:CreateFunction": {
+      "aws_service": "CloudFront",
+      "traildiscover_id": "CloudFront-CreateFunction",
+      "mitre_attack": [
+        "T1119"
+      ],
+      "used_in_wild": false
+    },
+    "cloudfront:PublishFunction": {
+      "aws_service": "CloudFront",
+      "traildiscover_id": "CloudFront-PublishFunction",
+      "mitre_attack": [
+        "T1119"
+      ],
+      "used_in_wild": false
+    },
+    "cloudfront:UpdateDistribution": {
+      "aws_service": "CloudFront",
+      "traildiscover_id": "CloudFront-UpdateDistribution",
+      "mitre_attack": [
+        "T1119"
+      ],
+      "used_in_wild": false
+    },
+    "cloudshell:CreateSession": {
+      "aws_service": "CloudShell",
+      "traildiscover_id": "CloudShell-CreateSession",
+      "mitre_attack": [
+        "T1059",
+        "T1059.009"
+      ],
+      "used_in_wild": true
+    },
+    "cloudtrail:CreateTrail": {
+      "aws_service": "CloudTrail",
+      "traildiscover_id": "CloudTrail-CreateTrail",
+      "mitre_attack": [
+        "T1562",
+        "T1562.008"
+      ],
+      "used_in_wild": false
+    },
+    "cloudtrail:DeleteTrail": {
+      "aws_service": "CloudTrail",
+      "traildiscover_id": "CloudTrail-DeleteTrail",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001",
+        "T1562.008"
+      ],
+      "used_in_wild": true
+    },
+    "cloudtrail:DescribeTrails": {
+      "aws_service": "CloudTrail",
+      "traildiscover_id": "CloudTrail-DescribeTrails",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "cloudtrail:GetEventSelectors": {
+      "aws_service": "CloudTrail",
+      "traildiscover_id": "CloudTrail-GetEventSelectors",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "cloudtrail:LookupEvents": {
+      "aws_service": "CloudTrail",
+      "traildiscover_id": "CloudTrail-LookupEvents",
+      "mitre_attack": [
+        "T1654"
+      ],
+      "used_in_wild": true
+    },
+    "cloudtrail:PutEventSelectors": {
+      "aws_service": "CloudTrail",
+      "traildiscover_id": "CloudTrail-PutEventSelectors",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001"
+      ],
+      "used_in_wild": true
+    },
+    "cloudtrail:StopLogging": {
+      "aws_service": "CloudTrail",
+      "traildiscover_id": "CloudTrail-StopLogging",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001",
+        "T1562.008"
+      ],
+      "used_in_wild": true
+    },
+    "cloudtrail:UpdateTrail": {
+      "aws_service": "CloudTrail",
+      "traildiscover_id": "CloudTrail-UpdateTrail",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001"
+      ],
+      "used_in_wild": true
+    },
+    "cognito-identity:GetCredentialsForIdentity": {
+      "aws_service": "CognitoIdentity",
+      "traildiscover_id": "CognitoIdentity-GetCredentialsForIdentity",
+      "mitre_attack": [
+        "T1078",
+        "T1078.001",
+        "T1078.002",
+        "T1078.003",
+        "T1078.004"
+      ],
+      "used_in_wild": false
+    },
+    "cognito-identity:GetId": {
+      "aws_service": "CognitoIdentity",
+      "traildiscover_id": "CognitoIdentity-GetId",
+      "mitre_attack": [
+        "T1078",
+        "T1078.001",
+        "T1078.002",
+        "T1078.004"
+      ],
+      "used_in_wild": false
+    },
+    "cognito-idp:GetTokensFromRefreshToken": {
+      "aws_service": "CognitoIdentityProvider",
+      "traildiscover_id": "CognitoIdentityProvider-GetTokensFromRefreshToken",
+      "mitre_attack": [
+        "T1078",
+        "T1078.004",
+        "T1528"
+      ],
+      "used_in_wild": true
+    },
+    "cognito-idp:GetUser": {
+      "aws_service": "CognitoIdentityProvider",
+      "traildiscover_id": "CognitoIdentityProvider-GetUser",
+      "mitre_attack": [
+        "T1087",
+        "T1087.004"
+      ],
+      "used_in_wild": true
+    },
+    "cognito-idp:InitiateAuth": {
+      "aws_service": "CognitoIdentityProvider",
+      "traildiscover_id": "CognitoIdentityProvider-InitiateAuth",
+      "mitre_attack": [
+        "T1078",
+        "T1078.004"
+      ],
+      "used_in_wild": true
+    },
+    "cognito-idp:ListUserPools": {
+      "aws_service": "CognitoIdentityProvider",
+      "traildiscover_id": "CognitoIdentityProvider-ListUserPools",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "cognito-idp:RespondToAuthChallenge": {
+      "aws_service": "CognitoIdentityProvider",
+      "traildiscover_id": "CognitoIdentityProvider-RespondToAuthChallenge",
+      "mitre_attack": [
+        "T1078",
+        "T1078.004"
+      ],
+      "used_in_wild": true
+    },
+    "cognito-idp:SignUp": {
+      "aws_service": "CognitoIdentityProvider",
+      "traildiscover_id": "CognitoIdentityProvider-SignUp",
+      "mitre_attack": [
+        "T1078",
+        "T1078.004",
+        "T1136",
+        "T1136.003"
+      ],
+      "used_in_wild": true
+    },
+    "config:DeleteConfigRule": {
+      "aws_service": "Config",
+      "traildiscover_id": "Config-DeleteConfigRule",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001"
+      ],
+      "used_in_wild": false
+    },
+    "config:DeleteConfigurationRecorder": {
+      "aws_service": "Config",
+      "traildiscover_id": "Config-DeleteConfigurationRecorder",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001"
+      ],
+      "used_in_wild": false
+    },
+    "config:DeleteDeliveryChannel": {
+      "aws_service": "Config",
+      "traildiscover_id": "Config-DeleteDeliveryChannel",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001"
+      ],
+      "used_in_wild": false
+    },
+    "config:StopConfigurationRecorder": {
+      "aws_service": "Config",
+      "traildiscover_id": "Config-StopConfigurationRecorder",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001"
+      ],
+      "used_in_wild": false
+    },
+    "discovery-marketplace:GetListingView": {
+      "aws_service": "Marketplace",
+      "traildiscover_id": "Marketplace-GetListingView",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ds:AuthorizeApplication": {
+      "aws_service": "DirectoryService",
+      "traildiscover_id": "DirectoryService-AuthorizeApplication",
+      "mitre_attack": [
+        "T1496",
+        "T1496.004"
+      ],
+      "used_in_wild": true
+    },
+    "ds:CreateAlias": {
+      "aws_service": "DirectoryService",
+      "traildiscover_id": "DirectoryService-CreateAlias",
+      "mitre_attack": [
+        "T1496",
+        "T1496.004"
+      ],
+      "used_in_wild": true
+    },
+    "ec2-instance-connect:SendSSHPublicKey": {
+      "aws_service": "EC2InstanceConnect",
+      "traildiscover_id": "EC2InstanceConnect-SendSSHPublicKey",
+      "mitre_attack": [
+        "T1021",
+        "T1021.004"
+      ],
+      "used_in_wild": true
+    },
+    "ec2-instance-connect:SendSerialConsoleSSHPublicKey": {
+      "aws_service": "EC2InstanceConnect",
+      "traildiscover_id": "EC2InstanceConnect-SendSerialConsoleSSHPublicKey",
+      "mitre_attack": [
+        "T1021",
+        "T1021.004"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:AttachVolume": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-AttachVolume",
+      "mitre_attack": [
+        "T1021",
+        "T1021.007"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:AuthorizeSecurityGroupEgress": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-AuthorizeSecurityGroupEgress",
+      "mitre_attack": [
+        "T1048"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:AuthorizeSecurityGroupIngress": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-AuthorizeSecurityGroupIngress",
+      "mitre_attack": [
+        "T1021",
+        "T1021.004",
+        "T1021.007",
+        "T1098"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:CopyVolumes": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-CopyVolumes",
+      "mitre_attack": [
+        "T1537"
+      ],
+      "used_in_wild": false
+    },
+    "ec2:CreateDefaultVpc": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-CreateDefaultVpc",
+      "mitre_attack": [
+        "T1098",
+        "T1496"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:CreateImage": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-CreateImage",
+      "mitre_attack": [
+        "T1537"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:CreateInstanceExportTask": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-CreateInstanceExportTask",
+      "mitre_attack": [
+        "T1005",
+        "T1537"
+      ],
+      "used_in_wild": false
+    },
+    "ec2:CreateKeyPair": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-CreateKeyPair",
+      "mitre_attack": [
+        "T1098",
+        "T1098.001"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:CreateLaunchTemplate": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-CreateLaunchTemplate",
+      "mitre_attack": [
+        "T1496"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:CreateNetworkAclEntry": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-CreateNetworkAclEntry",
+      "mitre_attack": [
+        "T1098",
+        "T1133"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:CreateRoute": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-CreateRoute",
+      "mitre_attack": [
+        "T1074"
+      ],
+      "used_in_wild": false
+    },
+    "ec2:CreateSecurityGroup": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-CreateSecurityGroup",
+      "mitre_attack": [
+        "T1021",
+        "T1021.001",
+        "T1021.004",
+        "T1098"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:CreateSnapshot": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-CreateSnapshot",
+      "mitre_attack": [
+        "T1021",
+        "T1537"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:CreateTrafficMirrorFilter": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-CreateTrafficMirrorFilter",
+      "mitre_attack": [
+        "T1074",
+        "T1074.002"
+      ],
+      "used_in_wild": false
+    },
+    "ec2:CreateTrafficMirrorFilterRule": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-CreateTrafficMirrorFilterRule",
+      "mitre_attack": [
+        "T1074"
+      ],
+      "used_in_wild": false
+    },
+    "ec2:CreateTrafficMirrorSession": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-CreateTrafficMirrorSession",
+      "mitre_attack": [
+        "T1074"
+      ],
+      "used_in_wild": false
+    },
+    "ec2:CreateTrafficMirrorTarget": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-CreateTrafficMirrorTarget",
+      "mitre_attack": [
+        "T1074"
+      ],
+      "used_in_wild": false
+    },
+    "ec2:CreateVolume": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-CreateVolume",
+      "mitre_attack": [
+        "T1021",
+        "T1021.007"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DeleteFlowLogs": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DeleteFlowLogs",
+      "mitre_attack": [
+        "T1562",
+        "T1562.008"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DeleteNetworkAcl": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DeleteNetworkAcl",
+      "mitre_attack": [
+        "T1562",
+        "T1562.007"
+      ],
+      "used_in_wild": false
+    },
+    "ec2:DeleteNetworkAclEntry": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DeleteNetworkAclEntry",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001",
+        "T1562.004"
+      ],
+      "used_in_wild": false
+    },
+    "ec2:DeleteSnapshot": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DeleteSnapshot",
+      "mitre_attack": [
+        "T1485"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DeleteVolume": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DeleteVolume",
+      "mitre_attack": [
+        "T1485"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DeregisterImage": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DeregisterImage",
+      "mitre_attack": [
+        "T1485"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeAccountAttributes": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeAccountAttributes",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeAvailabilityZones": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeAvailabilityZones",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeBundleTasks": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeBundleTasks",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeCarrierGateways": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeCarrierGateways",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeClientVpnRoutes": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeClientVpnRoutes",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeDhcpOptions": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeDhcpOptions",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeFlowLogs": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeFlowLogs",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeHosts": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeHosts",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeImages": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeImages",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeInstanceAttribute": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeInstanceAttribute",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeInstanceStatus": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeInstanceStatus",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeInstanceTypes": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeInstanceTypes",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeInstances": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeInstances",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeInternetGateways": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeInternetGateways",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeKeyPairs": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeKeyPairs",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeLaunchTemplates": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeLaunchTemplates",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeNetworkInterfaces": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeNetworkInterfaces",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeRegions": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeRegions",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeRouteTables": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeRouteTables",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeSecurityGroups": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeSecurityGroups",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeSnapshotAttribute": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeSnapshotAttribute",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeSnapshotTierStatus": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeSnapshotTierStatus",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeSnapshots": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeSnapshots",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeSubnets": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeSubnets",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeTags": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeTags",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeTransitGatewayMulticastDomains": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeTransitGatewayMulticastDomains",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeVolumeStatus": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeVolumeStatus",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeVolumes": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeVolumes",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeVolumesModifications": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeVolumesModifications",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeVpcEndpointConnectionNotifications": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeVpcEndpointConnectionNotifications",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:DescribeVpcs": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-DescribeVpcs",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:EnableSerialConsoleAccess": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-EnableSerialConsoleAccess",
+      "mitre_attack": [
+        "T1021",
+        "T1021.008"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:GetConsoleScreenshot": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-GetConsoleScreenshot",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:GetEbsDefaultKmsKeyId": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-GetEbsDefaultKmsKeyId",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:GetEbsEncryptionByDefault": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-GetEbsEncryptionByDefault",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:GetFlowLogsIntegrationTemplate": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-GetFlowLogsIntegrationTemplate",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:GetLaunchTemplateData": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-GetLaunchTemplateData",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:GetPasswordData": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-GetPasswordData",
+      "mitre_attack": [
+        "T1555"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:GetTransitGatewayRouteTableAssociations": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-GetTransitGatewayRouteTableAssociations",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:ImportKeyPair": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-ImportKeyPair",
+      "mitre_attack": [
+        "T1098",
+        "T1098.001"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:ModifyImageAttribute": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-ModifyImageAttribute",
+      "mitre_attack": [
+        "T1537"
+      ],
+      "used_in_wild": false
+    },
+    "ec2:ModifyInstanceAttribute": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-ModifyInstanceAttribute",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:ModifySnapshotAttribute": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-ModifySnapshotAttribute",
+      "mitre_attack": [
+        "T1537"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:ReplaceIamInstanceProfileAssociation": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-ReplaceIamInstanceProfileAssociation",
+      "mitre_attack": [
+        "T1098",
+        "T1098.003"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:RunInstances": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-RunInstances",
+      "mitre_attack": [
+        "T1021",
+        "T1098",
+        "T1496"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:SharedSnapshotCopyInitiated": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-SharedSnapshotCopyInitiated",
+      "mitre_attack": [
+        "T1537"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:SharedSnapshotVolumeCreated": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-SharedSnapshotVolumeCreated",
+      "mitre_attack": [
+        "T1537"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:StartInstances": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-StartInstances",
+      "mitre_attack": [
+        "T1098",
+        "T1496"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:StopInstances": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-StopInstances",
+      "mitre_attack": [
+        "T1499",
+        "T1578",
+        "T1578.003"
+      ],
+      "used_in_wild": true
+    },
+    "ec2:TerminateInstances": {
+      "aws_service": "EC2",
+      "traildiscover_id": "EC2-TerminateInstances",
+      "mitre_attack": [
+        "T1070",
+        "T1070.004",
+        "T1485"
+      ],
+      "used_in_wild": true
+    },
+    "ecr:BatchGetImage": {
+      "aws_service": "ECR",
+      "traildiscover_id": "ECR-BatchGetImage",
+      "mitre_attack": [
+        "T1530"
+      ],
+      "used_in_wild": true
+    },
+    "ecr:DescribeImages": {
+      "aws_service": "ECR",
+      "traildiscover_id": "ECR-DescribeImages",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "ecr:DescribeRepositories": {
+      "aws_service": "ECR",
+      "traildiscover_id": "ECR-DescribeRepositories",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "ecr:GetAuthorizationToken": {
+      "aws_service": "ECR",
+      "traildiscover_id": "ECR-GetAuthorizationToken",
+      "mitre_attack": [
+        "T1528"
+      ],
+      "used_in_wild": true
+    },
+    "ecs:CreateCluster": {
+      "aws_service": "ECS",
+      "traildiscover_id": "ECS-CreateCluster",
+      "mitre_attack": [
+        "T1496"
+      ],
+      "used_in_wild": true
+    },
+    "ecs:CreateService": {
+      "aws_service": "ECS",
+      "traildiscover_id": "ECS-CreateService",
+      "mitre_attack": [
+        "T1496"
+      ],
+      "used_in_wild": true
+    },
+    "ecs:DescribeTaskDefinition": {
+      "aws_service": "ECS",
+      "traildiscover_id": "ECS-DescribeTaskDefinition",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ecs:DescribeTasks": {
+      "aws_service": "ECS",
+      "traildiscover_id": "ECS-DescribeTasks",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ecs:ExecuteCommand": {
+      "aws_service": "ECS",
+      "traildiscover_id": "ECS-ExecuteCommand",
+      "mitre_attack": [
+        "T1021",
+        "T1609"
+      ],
+      "used_in_wild": true
+    },
+    "ecs:ListClusters": {
+      "aws_service": "ECS",
+      "traildiscover_id": "ECS-ListClusters",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ecs:ListTaskDefinitions": {
+      "aws_service": "ECS",
+      "traildiscover_id": "ECS-ListTaskDefinitions",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ecs:ListTasks": {
+      "aws_service": "ECS",
+      "traildiscover_id": "ECS-ListTasks",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ecs:RegisterTaskDefinition": {
+      "aws_service": "ECS",
+      "traildiscover_id": "ECS-RegisterTaskDefinition",
+      "mitre_attack": [
+        "T1496"
+      ],
+      "used_in_wild": true
+    },
+    "eks:AssociateAccessPolicy": {
+      "aws_service": "EKS",
+      "traildiscover_id": "EKS-AssociateAccessPolicy",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": false
+    },
+    "eks:CreateAccessEntry": {
+      "aws_service": "EKS",
+      "traildiscover_id": "EKS-CreateAccessEntry",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": false
+    },
+    "eks:DescribeAccessEntry": {
+      "aws_service": "EKS",
+      "traildiscover_id": "EKS-DescribeAccessEntry",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": false
+    },
+    "eks:DescribeCluster": {
+      "aws_service": "EKS",
+      "traildiscover_id": "EKS-DescribeCluster",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "eks:ListAssociatedAccessPolicies": {
+      "aws_service": "EKS",
+      "traildiscover_id": "EKS-ListAssociatedAccessPolicies",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": false
+    },
+    "eks:ListClusters": {
+      "aws_service": "EKS",
+      "traildiscover_id": "EKS-ListClusters",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "elasticfilesystem:DeleteFileSystem": {
+      "aws_service": "elasticfilesystem",
+      "traildiscover_id": "elasticfilesystem-DeleteFileSystem",
+      "mitre_attack": [
+        "T1485"
+      ],
+      "used_in_wild": false
+    },
+    "elasticfilesystem:DeleteMountTarget": {
+      "aws_service": "elasticfilesystem",
+      "traildiscover_id": "elasticfilesystem-DeleteMountTarget",
+      "mitre_attack": [
+        "T1485"
+      ],
+      "used_in_wild": false
+    },
+    "elasticloadbalancing:CreateRule": {
+      "aws_service": "ELBv2",
+      "traildiscover_id": "ELBv2-CreateRule",
+      "mitre_attack": [
+        "T1578"
+      ],
+      "used_in_wild": false
+    },
+    "elasticloadbalancing:DescribeListeners": {
+      "aws_service": "ELBv2",
+      "traildiscover_id": "ELBv2-DescribeListeners",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": false
+    },
+    "elasticloadbalancing:DescribeLoadBalancers": {
+      "aws_service": "ELBv2",
+      "traildiscover_id": "ELBv2-DescribeLoadBalancers",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": false
+    },
+    "events:DeleteRule": {
+      "aws_service": "events",
+      "traildiscover_id": "events-DeleteRule",
+      "mitre_attack": [
+        "T1489",
+        "T1578"
+      ],
+      "used_in_wild": false
+    },
+    "events:DisableRule": {
+      "aws_service": "events",
+      "traildiscover_id": "events-DisableRule",
+      "mitre_attack": [
+        "T1489",
+        "T1578"
+      ],
+      "used_in_wild": false
+    },
+    "events:ListRules": {
+      "aws_service": "events",
+      "traildiscover_id": "events-ListRules",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": false
+    },
+    "events:ListTargetsByRule": {
+      "aws_service": "events",
+      "traildiscover_id": "events-ListTargetsByRule",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": false
+    },
+    "events:PutRule": {
+      "aws_service": "events",
+      "traildiscover_id": "events-PutRule",
+      "mitre_attack": [
+        "T1489",
+        "T1546",
+        "T1578"
+      ],
+      "used_in_wild": true
+    },
+    "events:PutTargets": {
+      "aws_service": "events",
+      "traildiscover_id": "events-PutTargets",
+      "mitre_attack": [
+        "T1546"
+      ],
+      "used_in_wild": true
+    },
+    "events:RemoveTargets": {
+      "aws_service": "events",
+      "traildiscover_id": "events-RemoveTargets",
+      "mitre_attack": [
+        "T1489",
+        "T1578"
+      ],
+      "used_in_wild": false
+    },
+    "glacier:ListVaults": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-ListVaults",
+      "mitre_attack": [
+        "T1619"
+      ],
+      "used_in_wild": true
+    },
+    "glue:CreateDevEndpoint": {
+      "aws_service": "Glue",
+      "traildiscover_id": "Glue-CreateDevEndpoint",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": false
+    },
+    "glue:CreateJob": {
+      "aws_service": "Glue",
+      "traildiscover_id": "Glue-CreateJob",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": false
+    },
+    "glue:GetDatabases": {
+      "aws_service": "Glue",
+      "traildiscover_id": "Glue-GetDatabases",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "glue:UpdateDevEndpoint": {
+      "aws_service": "Glue",
+      "traildiscover_id": "Glue-UpdateDevEndpoint",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": false
+    },
+    "glue:UpdateJob": {
+      "aws_service": "Glue",
+      "traildiscover_id": "Glue-UpdateJob",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": false
+    },
+    "guardduty:CreateFilter": {
+      "aws_service": "GuardDuty",
+      "traildiscover_id": "GuardDuty-CreateFilter",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001"
+      ],
+      "used_in_wild": false
+    },
+    "guardduty:CreateIPSet": {
+      "aws_service": "GuardDuty",
+      "traildiscover_id": "GuardDuty-CreateIPSet",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001"
+      ],
+      "used_in_wild": false
+    },
+    "guardduty:DeleteDetector": {
+      "aws_service": "GuardDuty",
+      "traildiscover_id": "GuardDuty-DeleteDetector",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001"
+      ],
+      "used_in_wild": true
+    },
+    "guardduty:DeleteInvitations": {
+      "aws_service": "GuardDuty",
+      "traildiscover_id": "GuardDuty-DeleteInvitations",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001",
+        "T1562.006"
+      ],
+      "used_in_wild": true
+    },
+    "guardduty:DeleteMembers": {
+      "aws_service": "GuardDuty",
+      "traildiscover_id": "GuardDuty-DeleteMembers",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001"
+      ],
+      "used_in_wild": false
+    },
+    "guardduty:DeletePublishingDestination": {
+      "aws_service": "GuardDuty",
+      "traildiscover_id": "GuardDuty-DeletePublishingDestination",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001"
+      ],
+      "used_in_wild": false
+    },
+    "guardduty:DisassociateFromMasterAccount": {
+      "aws_service": "GuardDuty",
+      "traildiscover_id": "GuardDuty-DisassociateFromMasterAccount",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001"
+      ],
+      "used_in_wild": true
+    },
+    "guardduty:DisassociateMembers": {
+      "aws_service": "GuardDuty",
+      "traildiscover_id": "GuardDuty-DisassociateMembers",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001"
+      ],
+      "used_in_wild": false
+    },
+    "guardduty:GetDetector": {
+      "aws_service": "GuardDuty",
+      "traildiscover_id": "GuardDuty-GetDetector",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "guardduty:GetFindings": {
+      "aws_service": "GuardDuty",
+      "traildiscover_id": "GuardDuty-GetFindings",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "guardduty:ListDetectors": {
+      "aws_service": "GuardDuty",
+      "traildiscover_id": "GuardDuty-ListDetectors",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "guardduty:ListFindings": {
+      "aws_service": "GuardDuty",
+      "traildiscover_id": "GuardDuty-ListFindings",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "guardduty:ListIPSets": {
+      "aws_service": "GuardDuty",
+      "traildiscover_id": "GuardDuty-ListIPSets",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": false
+    },
+    "guardduty:StopMonitoringMembers": {
+      "aws_service": "GuardDuty",
+      "traildiscover_id": "GuardDuty-StopMonitoringMembers",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001",
+        "T1562.008"
+      ],
+      "used_in_wild": false
+    },
+    "guardduty:UpdateDetector": {
+      "aws_service": "GuardDuty",
+      "traildiscover_id": "GuardDuty-UpdateDetector",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001"
+      ],
+      "used_in_wild": false
+    },
+    "guardduty:UpdateIPSet": {
+      "aws_service": "GuardDuty",
+      "traildiscover_id": "GuardDuty-UpdateIPSet",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001"
+      ],
+      "used_in_wild": false
+    },
+    "health:DescribeEventAggregates": {
+      "aws_service": "Health",
+      "traildiscover_id": "Health-DescribeEventAggregates",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "health:DescribeEvents": {
+      "aws_service": "Health",
+      "traildiscover_id": "Health-DescribeEvents",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "iam:AddRoleToInstanceProfile": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-AddRoleToInstanceProfile",
+      "mitre_attack": [
+        "T1098",
+        "T1098.001"
+      ],
+      "used_in_wild": false
+    },
+    "iam:AddUserToGroup": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-AddUserToGroup",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": false
+    },
+    "iam:AttachGroupPolicy": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-AttachGroupPolicy",
+      "mitre_attack": [
+        "T1098",
+        "T1098.003"
+      ],
+      "used_in_wild": true
+    },
+    "iam:AttachRolePolicy": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-AttachRolePolicy",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": true
+    },
+    "iam:AttachUserPolicy": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-AttachUserPolicy",
+      "mitre_attack": [
+        "T1098",
+        "T1098.003"
+      ],
+      "used_in_wild": true
+    },
+    "iam:ChangePassword": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-ChangePassword",
+      "mitre_attack": [
+        "T1078",
+        "T1078.004",
+        "T1136"
+      ],
+      "used_in_wild": false
+    },
+    "iam:CreateAccessKey": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-CreateAccessKey",
+      "mitre_attack": [
+        "T1078",
+        "T1078.004",
+        "T1136",
+        "T1136.003"
+      ],
+      "used_in_wild": true
+    },
+    "iam:CreateGroup": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-CreateGroup",
+      "mitre_attack": [
+        "T1098",
+        "T1098.003"
+      ],
+      "used_in_wild": false
+    },
+    "iam:CreateLoginProfile": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-CreateLoginProfile",
+      "mitre_attack": [
+        "T1078",
+        "T1078.001",
+        "T1078.004",
+        "T1098",
+        "T1098.001"
+      ],
+      "used_in_wild": true
+    },
+    "iam:CreateOpenIDConnectProvider": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-CreateOpenIDConnectProvider",
+      "mitre_attack": [
+        "T1136",
+        "T1136.003"
+      ],
+      "used_in_wild": true
+    },
+    "iam:CreatePolicy": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-CreatePolicy",
+      "mitre_attack": [
+        "T1098",
+        "T1098.003"
+      ],
+      "used_in_wild": true
+    },
+    "iam:CreatePolicyVersion": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-CreatePolicyVersion",
+      "mitre_attack": [
+        "T1098",
+        "T1098.003"
+      ],
+      "used_in_wild": false
+    },
+    "iam:CreateRole": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-CreateRole",
+      "mitre_attack": [
+        "T1136",
+        "T1136.003"
+      ],
+      "used_in_wild": true
+    },
+    "iam:CreateSAMLProvider": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-CreateSAMLProvider",
+      "mitre_attack": [
+        "T1136",
+        "T1136.003"
+      ],
+      "used_in_wild": true
+    },
+    "iam:CreateServiceLinkedRole": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-CreateServiceLinkedRole",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": true
+    },
+    "iam:CreateServiceSpecificCredential": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-CreateServiceSpecificCredential",
+      "mitre_attack": [
+        "T1098",
+        "T1098.001"
+      ],
+      "used_in_wild": false
+    },
+    "iam:CreateUser": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-CreateUser",
+      "mitre_attack": [
+        "T1136",
+        "T1136.001",
+        "T1136.003"
+      ],
+      "used_in_wild": true
+    },
+    "iam:DeactivateMFADevice": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-DeactivateMFADevice",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001"
+      ],
+      "used_in_wild": false
+    },
+    "iam:DeleteAccessKey": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-DeleteAccessKey",
+      "mitre_attack": [
+        "T1070",
+        "T1578"
+      ],
+      "used_in_wild": true
+    },
+    "iam:DeleteLoginProfile": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-DeleteLoginProfile",
+      "mitre_attack": [
+        "T1070",
+        "T1578"
+      ],
+      "used_in_wild": true
+    },
+    "iam:DeleteRolePermissionsBoundary": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-DeleteRolePermissionsBoundary",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": false
+    },
+    "iam:DeleteRolePolicy": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-DeleteRolePolicy",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": false
+    },
+    "iam:DeleteUser": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-DeleteUser",
+      "mitre_attack": [
+        "T1070",
+        "T1578"
+      ],
+      "used_in_wild": true
+    },
+    "iam:DeleteUserPermissionsBoundary": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-DeleteUserPermissionsBoundary",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": false
+    },
+    "iam:DeleteUserPolicy": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-DeleteUserPolicy",
+      "mitre_attack": [
+        "T1098",
+        "T1578"
+      ],
+      "used_in_wild": true
+    },
+    "iam:DetachRolePolicy": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-DetachRolePolicy",
+      "mitre_attack": [
+        "T1098",
+        "T1578"
+      ],
+      "used_in_wild": true
+    },
+    "iam:DetachUserPolicy": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-DetachUserPolicy",
+      "mitre_attack": [
+        "T1098",
+        "T1578"
+      ],
+      "used_in_wild": true
+    },
+    "iam:GetAccountAuthorizationDetails": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-GetAccountAuthorizationDetails",
+      "mitre_attack": [
+        "T1087",
+        "T1087.004"
+      ],
+      "used_in_wild": false
+    },
+    "iam:GetLoginProfile": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-GetLoginProfile",
+      "mitre_attack": [
+        "T1087",
+        "T1087.004"
+      ],
+      "used_in_wild": true
+    },
+    "iam:GetUser": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-GetUser",
+      "mitre_attack": [
+        "T1087",
+        "T1087.004"
+      ],
+      "used_in_wild": true
+    },
+    "iam:ListAccessKeys": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-ListAccessKeys",
+      "mitre_attack": [
+        "T1087",
+        "T1087.004"
+      ],
+      "used_in_wild": true
+    },
+    "iam:ListAccountAliases": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-ListAccountAliases",
+      "mitre_attack": [
+        "T1087",
+        "T1087.004"
+      ],
+      "used_in_wild": true
+    },
+    "iam:ListAttachedRolePolicies": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-ListAttachedRolePolicies",
+      "mitre_attack": [
+        "T1087",
+        "T1087.004"
+      ],
+      "used_in_wild": true
+    },
+    "iam:ListAttachedUserPolicies": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-ListAttachedUserPolicies",
+      "mitre_attack": [
+        "T1087",
+        "T1087.004"
+      ],
+      "used_in_wild": true
+    },
+    "iam:ListGroups": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-ListGroups",
+      "mitre_attack": [
+        "T1087",
+        "T1087.004"
+      ],
+      "used_in_wild": true
+    },
+    "iam:ListGroupsForUser": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-ListGroupsForUser",
+      "mitre_attack": [
+        "T1087",
+        "T1087.004"
+      ],
+      "used_in_wild": true
+    },
+    "iam:ListInstanceProfiles": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-ListInstanceProfiles",
+      "mitre_attack": [
+        "T1087",
+        "T1087.004"
+      ],
+      "used_in_wild": true
+    },
+    "iam:ListOpenIDConnectProviders": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-ListOpenIDConnectProviders",
+      "mitre_attack": [
+        "T1087"
+      ],
+      "used_in_wild": true
+    },
+    "iam:ListPolicies": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-ListPolicies",
+      "mitre_attack": [
+        "T1087",
+        "T1087.004"
+      ],
+      "used_in_wild": true
+    },
+    "iam:ListRolePolicies": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-ListRolePolicies",
+      "mitre_attack": [
+        "T1087"
+      ],
+      "used_in_wild": true
+    },
+    "iam:ListRoles": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-ListRoles",
+      "mitre_attack": [
+        "T1087"
+      ],
+      "used_in_wild": true
+    },
+    "iam:ListSAMLProviders": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-ListSAMLProviders",
+      "mitre_attack": [
+        "T1087"
+      ],
+      "used_in_wild": true
+    },
+    "iam:ListSSHPublicKeys": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-ListSSHPublicKeys",
+      "mitre_attack": [
+        "T1087"
+      ],
+      "used_in_wild": true
+    },
+    "iam:ListServiceSpecificCredentials": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-ListServiceSpecificCredentials",
+      "mitre_attack": [
+        "T1087"
+      ],
+      "used_in_wild": true
+    },
+    "iam:ListSigningCertificates": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-ListSigningCertificates",
+      "mitre_attack": [
+        "T1087"
+      ],
+      "used_in_wild": true
+    },
+    "iam:ListUserPolicies": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-ListUserPolicies",
+      "mitre_attack": [
+        "T1087"
+      ],
+      "used_in_wild": true
+    },
+    "iam:ListUsers": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-ListUsers",
+      "mitre_attack": [
+        "T1087",
+        "T1087.004"
+      ],
+      "used_in_wild": true
+    },
+    "iam:PutGroupPolicy": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-PutGroupPolicy",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": false
+    },
+    "iam:PutRolePermissionsBoundary": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-PutRolePermissionsBoundary",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": false
+    },
+    "iam:PutRolePolicy": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-PutRolePolicy",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": true
+    },
+    "iam:PutUserPermissionsBoundary": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-PutUserPermissionsBoundary",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": false
+    },
+    "iam:PutUserPolicy": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-PutUserPolicy",
+      "mitre_attack": [
+        "T1098",
+        "T1098.003"
+      ],
+      "used_in_wild": true
+    },
+    "iam:SetDefaultPolicyVersion": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-SetDefaultPolicyVersion",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": false
+    },
+    "iam:SimulatePrincipalPolicy": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-SimulatePrincipalPolicy",
+      "mitre_attack": [
+        "T1087"
+      ],
+      "used_in_wild": true
+    },
+    "iam:UpdateAccessKey": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-UpdateAccessKey",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": false
+    },
+    "iam:UpdateAssumeRolePolicy": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-UpdateAssumeRolePolicy",
+      "mitre_attack": [
+        "T1098",
+        "T1098.003"
+      ],
+      "used_in_wild": true
+    },
+    "iam:UpdateLoginProfile": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-UpdateLoginProfile",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": true
+    },
+    "iam:UpdateSAMLProvider": {
+      "aws_service": "IAM",
+      "traildiscover_id": "IAM-UpdateSAMLProvider",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": false
+    },
+    "kms:CreateKey": {
+      "aws_service": "KMS",
+      "traildiscover_id": "KMS-CreateKey",
+      "mitre_attack": [
+        "T1486"
+      ],
+      "used_in_wild": false
+    },
+    "kms:Decrypt": {
+      "aws_service": "KMS",
+      "traildiscover_id": "KMS-Decrypt",
+      "mitre_attack": [
+        "T1530"
+      ],
+      "used_in_wild": false
+    },
+    "kms:DescribeKey": {
+      "aws_service": "KMS",
+      "traildiscover_id": "KMS-DescribeKey",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "kms:Encrypt": {
+      "aws_service": "KMS",
+      "traildiscover_id": "KMS-Encrypt",
+      "mitre_attack": [
+        "T1486"
+      ],
+      "used_in_wild": true
+    },
+    "kms:GenerateDataKey": {
+      "aws_service": "KMS",
+      "traildiscover_id": "KMS-GenerateDataKey",
+      "mitre_attack": [
+        "T1486"
+      ],
+      "used_in_wild": false
+    },
+    "kms:GenerateDataKeyWithoutPlaintext": {
+      "aws_service": "KMS",
+      "traildiscover_id": "KMS-GenerateDataKeyWithoutPlaintext",
+      "mitre_attack": [
+        "T1486"
+      ],
+      "used_in_wild": true
+    },
+    "kms:GetKeyPolicy": {
+      "aws_service": "KMS",
+      "traildiscover_id": "KMS-GetKeyPolicy",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "kms:ListAliases": {
+      "aws_service": "KMS",
+      "traildiscover_id": "KMS-ListAliases",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "kms:ListKeys": {
+      "aws_service": "KMS",
+      "traildiscover_id": "KMS-ListKeys",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "kms:PutKeyPolicy": {
+      "aws_service": "KMS",
+      "traildiscover_id": "KMS-PutKeyPolicy",
+      "mitre_attack": [
+        "T1486"
+      ],
+      "used_in_wild": false
+    },
+    "kms:ScheduleKeyDeletion": {
+      "aws_service": "KMS",
+      "traildiscover_id": "KMS-ScheduleKeyDeletion",
+      "mitre_attack": [
+        "T1485"
+      ],
+      "used_in_wild": false
+    },
+    "lambda:AddLayerVersionPermission20181031": {
+      "aws_service": "Lambda",
+      "traildiscover_id": "Lambda-AddLayerVersionPermission20181031",
+      "mitre_attack": [
+        "T1648"
+      ],
+      "used_in_wild": false
+    },
+    "lambda:AddPermission20150331v2": {
+      "aws_service": "Lambda",
+      "traildiscover_id": "Lambda-AddPermission20150331v2",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": true
+    },
+    "lambda:CreateEventSourceMapping20150331": {
+      "aws_service": "Lambda",
+      "traildiscover_id": "Lambda-CreateEventSourceMapping20150331",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": false
+    },
+    "lambda:CreateFunction20150331": {
+      "aws_service": "Lambda",
+      "traildiscover_id": "Lambda-CreateFunction20150331",
+      "mitre_attack": [
+        "T1098",
+        "T1496"
+      ],
+      "used_in_wild": true
+    },
+    "lambda:CreateFunctionUrlConfig": {
+      "aws_service": "Lambda",
+      "traildiscover_id": "Lambda-CreateFunctionUrlConfig",
+      "mitre_attack": [
+        "T1098",
+        "T1133"
+      ],
+      "used_in_wild": true
+    },
+    "lambda:GetFunction20150331v2": {
+      "aws_service": "Lambda",
+      "traildiscover_id": "Lambda-GetFunction20150331v2",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "lambda:GetFunctionConfiguration20150331v2": {
+      "aws_service": "Lambda",
+      "traildiscover_id": "Lambda-GetFunctionConfiguration20150331v2",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "lambda:Invoke": {
+      "aws_service": "Lambda",
+      "traildiscover_id": "Lambda-Invoke",
+      "mitre_attack": [
+        "T1496"
+      ],
+      "used_in_wild": true
+    },
+    "lambda:ListFunctions20150331": {
+      "aws_service": "Lambda",
+      "traildiscover_id": "Lambda-ListFunctions20150331",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "lambda:PublishLayerVersion20181031": {
+      "aws_service": "Lambda",
+      "traildiscover_id": "Lambda-PublishLayerVersion20181031",
+      "mitre_attack": [
+        "T1648"
+      ],
+      "used_in_wild": false
+    },
+    "lambda:UpdateEventSourceMapping20150331": {
+      "aws_service": "Lambda",
+      "traildiscover_id": "Lambda-UpdateEventSourceMapping20150331",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": false
+    },
+    "lambda:UpdateFunctionCode20150331v2": {
+      "aws_service": "Lambda",
+      "traildiscover_id": "Lambda-UpdateFunctionCode20150331v2",
+      "mitre_attack": [
+        "T1098",
+        "T1119",
+        "T1496"
+      ],
+      "used_in_wild": true
+    },
+    "lambda:UpdateFunctionConfiguration20150331v2": {
+      "aws_service": "Lambda",
+      "traildiscover_id": "Lambda-UpdateFunctionConfiguration20150331v2",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": true
+    },
+    "lightsail:CreateInstances": {
+      "aws_service": "Lightsail",
+      "traildiscover_id": "Lightsail-CreateInstances",
+      "mitre_attack": [
+        "T1496",
+        "T1578",
+        "T1578.002"
+      ],
+      "used_in_wild": true
+    },
+    "lightsail:GetInstances": {
+      "aws_service": "LightSail",
+      "traildiscover_id": "LightSail-GetInstances",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": false
+    },
+    "lightsail:GetRegions": {
+      "aws_service": "LightSail",
+      "traildiscover_id": "LightSail-GetRegions",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": false
+    },
+    "logs:CreateLogStream": {
+      "aws_service": "CloudWatchLogs",
+      "traildiscover_id": "CloudWatchLogs-CreateLogStream",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001"
+      ],
+      "used_in_wild": true
+    },
+    "logs:DeleteLogGroup": {
+      "aws_service": "CloudWatchLogs",
+      "traildiscover_id": "CloudWatchLogs-DeleteLogGroup",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001"
+      ],
+      "used_in_wild": false
+    },
+    "logs:DeleteLogStream": {
+      "aws_service": "CloudWatchLogs",
+      "traildiscover_id": "CloudWatchLogs-DeleteLogStream",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001"
+      ],
+      "used_in_wild": false
+    },
+    "logs:DescribeLogGroups": {
+      "aws_service": "CloudWatchLogs",
+      "traildiscover_id": "CloudWatchLogs-DescribeLogGroups",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "logs:DescribeLogStreams": {
+      "aws_service": "CloudWatchLogs",
+      "traildiscover_id": "CloudWatchLogs-DescribeLogStreams",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "logs:DescribeSubscriptionFilters": {
+      "aws_service": "CloudWatchLogs",
+      "traildiscover_id": "CloudWatchLogs-DescribeSubscriptionFilters",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "logs:FilterLogEvents": {
+      "aws_service": "CloudWatchLogs",
+      "traildiscover_id": "CloudWatchLogs-FilterLogEvents",
+      "mitre_attack": [
+        "T1530",
+        "T1552"
+      ],
+      "used_in_wild": true
+    },
+    "logs:GetLogRecord": {
+      "aws_service": "CloudWatchLogs",
+      "traildiscover_id": "CloudWatchLogs-GetLogRecord",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "logs:PutLogEvents": {
+      "aws_service": "CloudWatchLogs",
+      "traildiscover_id": "CloudWatchLogs-PutLogEvents",
+      "mitre_attack": [
+        "T1562",
+        "T1562.008"
+      ],
+      "used_in_wild": true
+    },
+    "monitoring:DeleteAlarms": {
+      "aws_service": "CloudWatch",
+      "traildiscover_id": "CloudWatch-DeleteAlarms",
+      "mitre_attack": [
+        "T1562",
+        "T1562.001",
+        "T1562.006"
+      ],
+      "used_in_wild": false
+    },
+    "monitoring:DescribeAlarms": {
+      "aws_service": "CloudWatch",
+      "traildiscover_id": "CloudWatch-DescribeAlarms",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "monitoring:DescribeAlarmsForMetric": {
+      "aws_service": "CloudWatch",
+      "traildiscover_id": "CloudWatch-DescribeAlarmsForMetric",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "organizations:AcceptHandshake": {
+      "aws_service": "Organizations",
+      "traildiscover_id": "Organizations-AcceptHandshake",
+      "mitre_attack": [
+        "T1666"
+      ],
+      "used_in_wild": true
+    },
+    "organizations:CreateAccount": {
+      "aws_service": "Organizations",
+      "traildiscover_id": "Organizations-CreateAccount",
+      "mitre_attack": [
+        "T1136",
+        "T1136.003"
+      ],
+      "used_in_wild": true
+    },
+    "organizations:DescribeOrganization": {
+      "aws_service": "Organizations",
+      "traildiscover_id": "Organizations-DescribeOrganization",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "organizations:InviteAccountToOrganization": {
+      "aws_service": "Organizations",
+      "traildiscover_id": "Organizations-InviteAccountToOrganization",
+      "mitre_attack": [
+        "T1666"
+      ],
+      "used_in_wild": true
+    },
+    "organizations:LeaveOrganization": {
+      "aws_service": "Organizations",
+      "traildiscover_id": "Organizations-LeaveOrganization",
+      "mitre_attack": [
+        "T1070"
+      ],
+      "used_in_wild": false
+    },
+    "organizations:ListAccounts": {
+      "aws_service": "Organizations",
+      "traildiscover_id": "Organizations-ListAccounts",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "organizations:ListOrganizationalUnitsForParent": {
+      "aws_service": "Organizations",
+      "traildiscover_id": "Organizations-ListOrganizationalUnitsForParent",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "ram:AssociateResourceShare": {
+      "aws_service": "RAM",
+      "traildiscover_id": "RAM-AssociateResourceShare",
+      "mitre_attack": [
+        "T1537"
+      ],
+      "used_in_wild": false
+    },
+    "rds:AuthorizeDBSecurityGroupIngress": {
+      "aws_service": "RDS",
+      "traildiscover_id": "RDS-AuthorizeDBSecurityGroupIngress",
+      "mitre_attack": [
+        "T1578"
+      ],
+      "used_in_wild": false
+    },
+    "rds:CreateDBSecurityGroup": {
+      "aws_service": "RDS",
+      "traildiscover_id": "RDS-CreateDBSecurityGroup",
+      "mitre_attack": [
+        "T1537"
+      ],
+      "used_in_wild": false
+    },
+    "rds:CreateDBSnapshot": {
+      "aws_service": "RDS",
+      "traildiscover_id": "RDS-CreateDBSnapshot",
+      "mitre_attack": [
+        "T1537"
+      ],
+      "used_in_wild": true
+    },
+    "rds:DeleteDBCluster": {
+      "aws_service": "RDS",
+      "traildiscover_id": "RDS-DeleteDBCluster",
+      "mitre_attack": [
+        "T1485"
+      ],
+      "used_in_wild": true
+    },
+    "rds:DeleteDBInstance": {
+      "aws_service": "RDS",
+      "traildiscover_id": "RDS-DeleteDBInstance",
+      "mitre_attack": [
+        "T1485"
+      ],
+      "used_in_wild": true
+    },
+    "rds:DeleteGlobalCluster": {
+      "aws_service": "RDS",
+      "traildiscover_id": "RDS-DeleteGlobalCluster",
+      "mitre_attack": [
+        "T1485"
+      ],
+      "used_in_wild": false
+    },
+    "rds:DescribeBlueGreenDeployments": {
+      "aws_service": "RDS",
+      "traildiscover_id": "RDS-DescribeBlueGreenDeployments",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "rds:DescribeDBClusters": {
+      "aws_service": "RDS",
+      "traildiscover_id": "RDS-DescribeDBClusters",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "rds:DescribeDBEngineVersions": {
+      "aws_service": "RDS",
+      "traildiscover_id": "RDS-DescribeDBEngineVersions",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "rds:DescribeDBInstances": {
+      "aws_service": "RDS",
+      "traildiscover_id": "RDS-DescribeDBInstances",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "rds:DescribeDBProxies": {
+      "aws_service": "RDS",
+      "traildiscover_id": "RDS-DescribeDBProxies",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "rds:DescribeDBSnapshots": {
+      "aws_service": "RDS",
+      "traildiscover_id": "RDS-DescribeDBSnapshots",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "rds:DescribeDBSubnetGroups": {
+      "aws_service": "RDS",
+      "traildiscover_id": "RDS-DescribeDBSubnetGroups",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "rds:DescribeExportTasks": {
+      "aws_service": "RDS",
+      "traildiscover_id": "RDS-DescribeExportTasks",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "rds:DescribeGlobalClusters": {
+      "aws_service": "RDS",
+      "traildiscover_id": "RDS-DescribeGlobalClusters",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "rds:DescribeOrderableDBInstanceOptions": {
+      "aws_service": "RDS",
+      "traildiscover_id": "RDS-DescribeOrderableDBInstanceOptions",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "rds:DescribePendingMaintenanceActions": {
+      "aws_service": "RDS",
+      "traildiscover_id": "RDS-DescribePendingMaintenanceActions",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "rds:DescribeValidDBInstanceModifications": {
+      "aws_service": "RDS",
+      "traildiscover_id": "RDS-DescribeValidDBInstanceModifications",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "rds:ModifyActivityStream": {
+      "aws_service": "RDS",
+      "traildiscover_id": "RDS-ModifyActivityStream",
+      "mitre_attack": [
+        "T1578"
+      ],
+      "used_in_wild": true
+    },
+    "rds:ModifyDBCluster": {
+      "aws_service": "RDS",
+      "traildiscover_id": "RDS-ModifyDBCluster",
+      "mitre_attack": [
+        "T1578"
+      ],
+      "used_in_wild": true
+    },
+    "rds:ModifyDBInstance": {
+      "aws_service": "RDS",
+      "traildiscover_id": "RDS-ModifyDBInstance",
+      "mitre_attack": [
+        "T1550",
+        "T1556"
+      ],
+      "used_in_wild": true
+    },
+    "rds:ModifyDBSnapshotAttribute": {
+      "aws_service": "RDS",
+      "traildiscover_id": "RDS-ModifyDBSnapshotAttribute",
+      "mitre_attack": [
+        "T1537"
+      ],
+      "used_in_wild": true
+    },
+    "rds:StartExportTask": {
+      "aws_service": "RDS",
+      "traildiscover_id": "RDS-StartExportTask",
+      "mitre_attack": [
+        "T1537"
+      ],
+      "used_in_wild": false
+    },
+    "redshift-data:ExecuteStatement": {
+      "aws_service": "RedshiftData",
+      "traildiscover_id": "RedshiftData-ExecuteStatement",
+      "mitre_attack": [
+        "T1530"
+      ],
+      "used_in_wild": true
+    },
+    "redshift:GetClusterCredentials": {
+      "aws_service": "Redshift",
+      "traildiscover_id": "Redshift-GetClusterCredentials",
+      "mitre_attack": [
+        "T1078",
+        "T1078.004"
+      ],
+      "used_in_wild": true
+    },
+    "redshift:ModifyCluster": {
+      "aws_service": "Redshift",
+      "traildiscover_id": "Redshift-ModifyCluster",
+      "mitre_attack": [
+        "T1578"
+      ],
+      "used_in_wild": true
+    },
+    "resource-explorer-2:Search": {
+      "aws_service": "ResourceExplorer",
+      "traildiscover_id": "ResourceExplorer-Search",
+      "mitre_attack": [
+        "T1087"
+      ],
+      "used_in_wild": true
+    },
+    "route53:ChangeResourceRecordSets": {
+      "aws_service": "Route53",
+      "traildiscover_id": "Route53-ChangeResourceRecordSets",
+      "mitre_attack": [
+        "T1496"
+      ],
+      "used_in_wild": true
+    },
+    "route53:CreateHostedZone": {
+      "aws_service": "Route53",
+      "traildiscover_id": "Route53-CreateHostedZone",
+      "mitre_attack": [
+        "T1496"
+      ],
+      "used_in_wild": true
+    },
+    "route53:GetHostedZoneCount": {
+      "aws_service": "Route53",
+      "traildiscover_id": "Route53-GetHostedZoneCount",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": false
+    },
+    "route53:ListHostedZones": {
+      "aws_service": "Route53",
+      "traildiscover_id": "Route53-ListHostedZones",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "route53domains:ListDomains": {
+      "aws_service": "route53domains",
+      "traildiscover_id": "route53domains-ListDomains",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": false
+    },
+    "route53domains:RegisterDomain": {
+      "aws_service": "route53domains",
+      "traildiscover_id": "route53domains-RegisterDomain",
+      "mitre_attack": [
+        "T1583",
+        "T1583.001"
+      ],
+      "used_in_wild": true
+    },
+    "s3:CopyObject": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-CopyObject",
+      "mitre_attack": [
+        "T1486",
+        "T1537"
+      ],
+      "used_in_wild": true
+    },
+    "s3:DeleteBucket": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-DeleteBucket",
+      "mitre_attack": [
+        "T1485"
+      ],
+      "used_in_wild": true
+    },
+    "s3:DeleteBucketPolicy": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-DeleteBucketPolicy",
+      "mitre_attack": [
+        "T1578"
+      ],
+      "used_in_wild": false
+    },
+    "s3:DeleteObject": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-DeleteObject",
+      "mitre_attack": [
+        "T1485"
+      ],
+      "used_in_wild": true
+    },
+    "s3:GetBucketAccelerateConfiguration": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-GetBucketAccelerateConfiguration",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "s3:GetBucketAcl": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-GetBucketAcl",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "s3:GetBucketLifecycle": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-GetBucketLifecycle",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "s3:GetBucketLocation": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-GetBucketLocation",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "s3:GetBucketLogging": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-GetBucketLogging",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "s3:GetBucketOwnershipControls": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-GetBucketOwnershipControls",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "s3:GetBucketPolicy": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-GetBucketPolicy",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "s3:GetBucketPublicAccessBlock": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-GetBucketPublicAccessBlock",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "s3:GetBucketReplication": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-GetBucketReplication",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "s3:GetBucketRequestPayment": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-GetBucketRequestPayment",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "s3:GetBucketTagging": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-GetBucketTagging",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "s3:GetBucketVersioning": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-GetBucketVersioning",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "s3:GetObject": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-GetObject",
+      "mitre_attack": [
+        "T1048"
+      ],
+      "used_in_wild": true
+    },
+    "s3:GetObjectLockConfiguration": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-GetObjectLockConfiguration",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "s3:HeadObject": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-HeadObject",
+      "mitre_attack": [
+        "T1619"
+      ],
+      "used_in_wild": true
+    },
+    "s3:JobCreated": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-JobCreated",
+      "mitre_attack": [
+        "T1537"
+      ],
+      "used_in_wild": false
+    },
+    "s3:ListBuckets": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-ListBuckets",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "s3:ListObjectVersions": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-ListObjectVersions",
+      "mitre_attack": [
+        "T1619"
+      ],
+      "used_in_wild": true
+    },
+    "s3:ListObjects": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-ListObjects",
+      "mitre_attack": [
+        "T1619"
+      ],
+      "used_in_wild": true
+    },
+    "s3:PutBucketAcl": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-PutBucketAcl",
+      "mitre_attack": [
+        "T1048"
+      ],
+      "used_in_wild": false
+    },
+    "s3:PutBucketEncryption": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-PutBucketEncryption",
+      "mitre_attack": [
+        "T1486"
+      ],
+      "used_in_wild": false
+    },
+    "s3:PutBucketLifecycle": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-PutBucketLifecycle",
+      "mitre_attack": [
+        "T1485"
+      ],
+      "used_in_wild": true
+    },
+    "s3:PutBucketPolicy": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-PutBucketPolicy",
+      "mitre_attack": [
+        "T1048"
+      ],
+      "used_in_wild": false
+    },
+    "s3:PutBucketReplication": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-PutBucketReplication",
+      "mitre_attack": [
+        "T1537"
+      ],
+      "used_in_wild": false
+    },
+    "s3:PutBucketVersioning": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-PutBucketVersioning",
+      "mitre_attack": [
+        "T1490",
+        "T1537"
+      ],
+      "used_in_wild": true
+    },
+    "s3:PutObject": {
+      "aws_service": "S3",
+      "traildiscover_id": "S3-PutObject",
+      "mitre_attack": [
+        "T1565",
+        "T1565.001"
+      ],
+      "used_in_wild": true
+    },
+    "s3vectors:DeleteVectorBucket": {
+      "aws_service": "S3Vectors",
+      "traildiscover_id": "S3Vectors-DeleteVectorBucket",
+      "mitre_attack": [
+        "T1485"
+      ],
+      "used_in_wild": false
+    },
+    "s3vectors:DeleteVectors": {
+      "aws_service": "S3Vectors",
+      "traildiscover_id": "S3Vectors-DeleteVectors",
+      "mitre_attack": [
+        "T1485"
+      ],
+      "used_in_wild": false
+    },
+    "s3vectors:GetVectors": {
+      "aws_service": "S3Vectors",
+      "traildiscover_id": "S3Vectors-GetVectors",
+      "mitre_attack": [
+        "T1530"
+      ],
+      "used_in_wild": false
+    },
+    "s3vectors:ListIndexes": {
+      "aws_service": "S3Vectors",
+      "traildiscover_id": "S3Vectors-ListIndexes",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": false
+    },
+    "s3vectors:ListVectors": {
+      "aws_service": "S3Vectors",
+      "traildiscover_id": "S3Vectors-ListVectors",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": false
+    },
+    "s3vectors:PutVectorBucketPolicy": {
+      "aws_service": "S3Vectors",
+      "traildiscover_id": "S3Vectors-PutVectorBucketPolicy",
+      "mitre_attack": [
+        "T1048"
+      ],
+      "used_in_wild": false
+    },
+    "s3vectors:PutVectors": {
+      "aws_service": "S3Vectors",
+      "traildiscover_id": "S3Vectors-PutVectors",
+      "mitre_attack": [
+        "T1565",
+        "T1565.001"
+      ],
+      "used_in_wild": false
+    },
+    "s3vectors:QueryVectors": {
+      "aws_service": "S3Vectors",
+      "traildiscover_id": "S3Vectors-QueryVectors",
+      "mitre_attack": [
+        "T1530"
+      ],
+      "used_in_wild": false
+    },
+    "sagemaker:CreateNotebookInstanceLifecycleConfig": {
+      "aws_service": "SageMaker",
+      "traildiscover_id": "SageMaker-CreateNotebookInstanceLifecycleConfig",
+      "mitre_attack": [
+        "T1648"
+      ],
+      "used_in_wild": false
+    },
+    "sagemaker:ListEndpoints": {
+      "aws_service": "SageMaker",
+      "traildiscover_id": "SageMaker-ListEndpoints",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "sagemaker:ListModels": {
+      "aws_service": "SageMaker",
+      "traildiscover_id": "SageMaker-ListModels",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "sagemaker:ListTrainingJobs": {
+      "aws_service": "SageMaker",
+      "traildiscover_id": "SageMaker-ListTrainingJobs",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "sagemaker:StartNotebookInstance": {
+      "aws_service": "SageMaker",
+      "traildiscover_id": "SageMaker-StartNotebookInstance",
+      "mitre_attack": [
+        "T1648"
+      ],
+      "used_in_wild": false
+    },
+    "sagemaker:StopNotebookInstance": {
+      "aws_service": "SageMaker",
+      "traildiscover_id": "SageMaker-StopNotebookInstance",
+      "mitre_attack": [
+        "T1648"
+      ],
+      "used_in_wild": false
+    },
+    "sagemaker:UpdateNotebookInstance": {
+      "aws_service": "SageMaker",
+      "traildiscover_id": "SageMaker-UpdateNotebookInstance",
+      "mitre_attack": [
+        "T1648"
+      ],
+      "used_in_wild": false
+    },
+    "secretsmanager:DescribeSecret": {
+      "aws_service": "SecretsManager",
+      "traildiscover_id": "SecretsManager-DescribeSecret",
+      "mitre_attack": [
+        "T1555",
+        "T1555.006"
+      ],
+      "used_in_wild": true
+    },
+    "secretsmanager:GetSecretValue": {
+      "aws_service": "SecretsManager",
+      "traildiscover_id": "SecretsManager-GetSecretValue",
+      "mitre_attack": [
+        "T1555",
+        "T1555.006"
+      ],
+      "used_in_wild": true
+    },
+    "secretsmanager:ListSecrets": {
+      "aws_service": "SecretsManager",
+      "traildiscover_id": "SecretsManager-ListSecrets",
+      "mitre_attack": [
+        "T1555"
+      ],
+      "used_in_wild": true
+    },
+    "secretsmanager:PutSecretValue": {
+      "aws_service": "SecretsManager",
+      "traildiscover_id": "SecretsManager-PutSecretValue",
+      "mitre_attack": [
+        "T1565",
+        "T1565.001"
+      ],
+      "used_in_wild": true
+    },
+    "securityhub:DeleteMembers": {
+      "aws_service": "SecurityHub",
+      "traildiscover_id": "SecurityHub-DeleteMembers",
+      "mitre_attack": [
+        "T1562"
+      ],
+      "used_in_wild": false
+    },
+    "servicecatalog-appregistry:ListApplications": {
+      "aws_service": "ServiceCatalog",
+      "traildiscover_id": "ServiceCatalog-ListApplications",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "servicequotas:GetServiceQuota": {
+      "aws_service": "ServiceQuotas",
+      "traildiscover_id": "ServiceQuotas-GetServiceQuota",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "servicequotas:ListServiceQuotas": {
+      "aws_service": "ServiceQuotas",
+      "traildiscover_id": "ServiceQuotas-ListServiceQuotas",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "servicequotas:RequestServiceQuotaIncrease": {
+      "aws_service": "ServiceQuotas",
+      "traildiscover_id": "ServiceQuotas-RequestServiceQuotaIncrease",
+      "mitre_attack": [
+        "T1496"
+      ],
+      "used_in_wild": true
+    },
+    "ses:CreateEmailIdentity": {
+      "aws_service": "SES",
+      "traildiscover_id": "SES-CreateEmailIdentity",
+      "mitre_attack": [
+        "T1496"
+      ],
+      "used_in_wild": true
+    },
+    "ses:DeleteIdentity": {
+      "aws_service": "SES",
+      "traildiscover_id": "SES-DeleteIdentity",
+      "mitre_attack": [
+        "T1070",
+        "T1578"
+      ],
+      "used_in_wild": true
+    },
+    "ses:GetAccount": {
+      "aws_service": "SES",
+      "traildiscover_id": "SES-GetAccount",
+      "mitre_attack": [
+        "T1087",
+        "T1087.004"
+      ],
+      "used_in_wild": true
+    },
+    "ses:GetAccountSendingEnabled": {
+      "aws_service": "SES",
+      "traildiscover_id": "SES-GetAccountSendingEnabled",
+      "mitre_attack": [
+        "T1087"
+      ],
+      "used_in_wild": true
+    },
+    "ses:GetIdentityVerificationAttributes": {
+      "aws_service": "SES",
+      "traildiscover_id": "SES-GetIdentityVerificationAttributes",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "used_in_wild": true
+    },
+    "ses:GetSendQuota": {
+      "aws_service": "SES",
+      "traildiscover_id": "SES-GetSendQuota",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ses:ListEmailIdentities": {
+      "aws_service": "SES",
+      "traildiscover_id": "SES-ListEmailIdentities",
+      "mitre_attack": [
+        "T1087"
+      ],
+      "used_in_wild": true
+    },
+    "ses:ListIdentities": {
+      "aws_service": "SES",
+      "traildiscover_id": "SES-ListIdentities",
+      "mitre_attack": [
+        "T1087"
+      ],
+      "used_in_wild": true
+    },
+    "ses:PutAccountDetails": {
+      "aws_service": "SES",
+      "traildiscover_id": "SES-PutAccountDetails",
+      "mitre_attack": [
+        "T1578",
+        "T1578.005"
+      ],
+      "used_in_wild": true
+    },
+    "ses:SendEmail": {
+      "aws_service": "SES",
+      "traildiscover_id": "SES-SendEmail",
+      "mitre_attack": [
+        "T1496",
+        "T1496.004",
+        "T1567"
+      ],
+      "used_in_wild": true
+    },
+    "ses:SendRawEmail": {
+      "aws_service": "SES",
+      "traildiscover_id": "SES-SendRawEmail",
+      "mitre_attack": [
+        "T1496",
+        "T1496.004"
+      ],
+      "used_in_wild": true
+    },
+    "ses:UpdateAccountSendingEnabled": {
+      "aws_service": "SES",
+      "traildiscover_id": "SES-UpdateAccountSendingEnabled",
+      "mitre_attack": [
+        "T1496"
+      ],
+      "used_in_wild": true
+    },
+    "ses:VerifyDomainDkim": {
+      "aws_service": "SES",
+      "traildiscover_id": "SES-VerifyDomainDkim",
+      "mitre_attack": [
+        "T1496",
+        "T1496.004"
+      ],
+      "used_in_wild": true
+    },
+    "ses:VerifyDomainIdentity": {
+      "aws_service": "SES",
+      "traildiscover_id": "SES-VerifyDomainIdentity",
+      "mitre_attack": [
+        "T1496",
+        "T1496.004"
+      ],
+      "used_in_wild": true
+    },
+    "ses:VerifyEmailIdentity": {
+      "aws_service": "SES",
+      "traildiscover_id": "SES-VerifyEmailIdentity",
+      "mitre_attack": [
+        "T1496"
+      ],
+      "used_in_wild": true
+    },
+    "signin:AuthorizeOAuth2Access": {
+      "aws_service": "SignIn",
+      "traildiscover_id": "SignIn-AuthorizeOAuth2Access",
+      "mitre_attack": [
+        "T1078",
+        "T1078.004",
+        "T1528"
+      ],
+      "used_in_wild": false
+    },
+    "signin:ConsoleLogin": {
+      "aws_service": "SignIn",
+      "traildiscover_id": "SignIn-ConsoleLogin",
+      "mitre_attack": [
+        "T1078",
+        "T1078.004"
+      ],
+      "used_in_wild": true
+    },
+    "signin:CreateOAuth2Token": {
+      "aws_service": "SignIn",
+      "traildiscover_id": "SignIn-CreateOAuth2Token",
+      "mitre_attack": [
+        "T1078",
+        "T1078.004",
+        "T1528"
+      ],
+      "used_in_wild": false
+    },
+    "signin:GetSigninToken": {
+      "aws_service": "SignIn",
+      "traildiscover_id": "SignIn-GetSigninToken",
+      "mitre_attack": [
+        "T1078",
+        "T1078.004"
+      ],
+      "used_in_wild": true
+    },
+    "signin:PasswordRecoveryRequested": {
+      "aws_service": "SignIn",
+      "traildiscover_id": "SignIn-PasswordRecoveryRequested",
+      "mitre_attack": [
+        "T1078"
+      ],
+      "used_in_wild": true
+    },
+    "signin:SwitchRole": {
+      "aws_service": "SignIn",
+      "traildiscover_id": "SignIn-SwitchRole",
+      "mitre_attack": [
+        "T1021"
+      ],
+      "used_in_wild": true
+    },
+    "sns:GetSMSAttributes": {
+      "aws_service": "SNS",
+      "traildiscover_id": "SNS-GetSMSAttributes",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "sns:GetSMSSandboxAccountStatus": {
+      "aws_service": "SNS",
+      "traildiscover_id": "SNS-GetSMSSandboxAccountStatus",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "sns:GetTopicAttributes": {
+      "aws_service": "SNS",
+      "traildiscover_id": "SNS-GetTopicAttributes",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": false
+    },
+    "sns:ListOriginationNumbers": {
+      "aws_service": "SNS",
+      "traildiscover_id": "SNS-ListOriginationNumbers",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": false
+    },
+    "sns:ListSubscriptions": {
+      "aws_service": "SNS",
+      "traildiscover_id": "SNS-ListSubscriptions",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": false
+    },
+    "sns:ListTopics": {
+      "aws_service": "SNS",
+      "traildiscover_id": "SNS-ListTopics",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "sns:Publish": {
+      "aws_service": "SNS",
+      "traildiscover_id": "SNS-Publish",
+      "mitre_attack": [
+        "T1496"
+      ],
+      "used_in_wild": true
+    },
+    "sqs:GetQueueAttributes": {
+      "aws_service": "SQS",
+      "traildiscover_id": "SQS-GetQueueAttributes",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": false
+    },
+    "sqs:PurgeQueue": {
+      "aws_service": "SQS",
+      "traildiscover_id": "SQS-PurgeQueue",
+      "mitre_attack": [
+        "T1485"
+      ],
+      "used_in_wild": true
+    },
+    "ssm:DescribeInstanceInformation": {
+      "aws_service": "SSM",
+      "traildiscover_id": "SSM-DescribeInstanceInformation",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "ssm:DescribeParameters": {
+      "aws_service": "SSM",
+      "traildiscover_id": "SSM-DescribeParameters",
+      "mitre_attack": [
+        "T1526",
+        "T1552"
+      ],
+      "used_in_wild": true
+    },
+    "ssm:GetParameter": {
+      "aws_service": "SSM",
+      "traildiscover_id": "SSM-GetParameter",
+      "mitre_attack": [
+        "T1555",
+        "T1555.006"
+      ],
+      "used_in_wild": true
+    },
+    "ssm:GetParameters": {
+      "aws_service": "SSM",
+      "traildiscover_id": "SSM-GetParameters",
+      "mitre_attack": [
+        "T1526",
+        "T1552"
+      ],
+      "used_in_wild": true
+    },
+    "ssm:ResumeSession": {
+      "aws_service": "SSM",
+      "traildiscover_id": "SSM-ResumeSession",
+      "mitre_attack": [
+        "T1021",
+        "T1651"
+      ],
+      "used_in_wild": false
+    },
+    "ssm:SendCommand": {
+      "aws_service": "SSM",
+      "traildiscover_id": "SSM-SendCommand",
+      "mitre_attack": [
+        "T1021",
+        "T1651"
+      ],
+      "used_in_wild": true
+    },
+    "ssm:StartSession": {
+      "aws_service": "SSM",
+      "traildiscover_id": "SSM-StartSession",
+      "mitre_attack": [
+        "T1021",
+        "T1651"
+      ],
+      "used_in_wild": true
+    },
+    "sso-directory:AddMemberToGroup": {
+      "aws_service": "SSO",
+      "traildiscover_id": "SSO-AddMemberToGroup",
+      "mitre_attack": [
+        "T1098",
+        "T1098.003"
+      ],
+      "used_in_wild": true
+    },
+    "sso-directory:CreateGroup": {
+      "aws_service": "SSO",
+      "traildiscover_id": "SSO-CreateGroup",
+      "mitre_attack": [
+        "T1098",
+        "T1098.003"
+      ],
+      "used_in_wild": true
+    },
+    "sso-directory:CreateUser": {
+      "aws_service": "SSO",
+      "traildiscover_id": "SSO-CreateUser",
+      "mitre_attack": [
+        "T1098",
+        "T1098.001"
+      ],
+      "used_in_wild": true
+    },
+    "sso-oauth:CreateTokenWithIAM": {
+      "aws_service": "SSO",
+      "traildiscover_id": "SSO-CreateTokenWithIAM",
+      "mitre_attack": [
+        "T1528"
+      ],
+      "used_in_wild": false
+    },
+    "sso:CreateAccountAssignment": {
+      "aws_service": "SSO",
+      "traildiscover_id": "SSO-CreateAccountAssignment",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": true
+    },
+    "sso:GetRoleCredentials": {
+      "aws_service": "SSO",
+      "traildiscover_id": "SSO-GetRoleCredentials",
+      "mitre_attack": [
+        "T1078",
+        "T1078.004"
+      ],
+      "used_in_wild": false
+    },
+    "sso:ListAccountRoles": {
+      "aws_service": "SSO",
+      "traildiscover_id": "SSO-ListAccountRoles",
+      "mitre_attack": [
+        "T1087",
+        "T1087.004"
+      ],
+      "used_in_wild": false
+    },
+    "sso:ListAccounts": {
+      "aws_service": "SSO",
+      "traildiscover_id": "SSO-ListAccounts",
+      "mitre_attack": [
+        "T1087",
+        "T1087.004"
+      ],
+      "used_in_wild": false
+    },
+    "sso:ListInstances": {
+      "aws_service": "SSO",
+      "traildiscover_id": "SSO-ListInstances",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "used_in_wild": true
+    },
+    "sso:StartSSO": {
+      "aws_service": "SSO",
+      "traildiscover_id": "SSO-StartSSO",
+      "mitre_attack": [
+        "T1136"
+      ],
+      "used_in_wild": true
+    },
+    "sso:UpdateSsoConfiguration": {
+      "aws_service": "SSO",
+      "traildiscover_id": "SSO-UpdateSsoConfiguration",
+      "mitre_attack": [
+        "T1098"
+      ],
+      "used_in_wild": true
+    },
+    "sts:AssumeRole": {
+      "aws_service": "STS",
+      "traildiscover_id": "STS-AssumeRole",
+      "mitre_attack": [
+        "T1078",
+        "T1078.004",
+        "T1199"
+      ],
+      "used_in_wild": true
+    },
+    "sts:AssumeRoleWithSAML": {
+      "aws_service": "STS",
+      "traildiscover_id": "STS-AssumeRoleWithSAML",
+      "mitre_attack": [
+        "T1199"
+      ],
+      "used_in_wild": false
+    },
+    "sts:AssumeRoleWithWebIdentity": {
+      "aws_service": "STS",
+      "traildiscover_id": "STS-AssumeRoleWithWebIdentity",
+      "mitre_attack": [
+        "T1199",
+        "T1550"
+      ],
+      "used_in_wild": true
+    },
+    "sts:AssumeRoot": {
+      "aws_service": "STS",
+      "traildiscover_id": "STS-AssumeRoot",
+      "mitre_attack": [
+        "T1548",
+        "T1548.005"
+      ],
+      "used_in_wild": true
+    },
+    "sts:GetCallerIdentity": {
+      "aws_service": "STS",
+      "traildiscover_id": "STS-GetCallerIdentity",
+      "mitre_attack": [
+        "T1087",
+        "T1087.004"
+      ],
+      "used_in_wild": true
+    },
+    "sts:GetFederationToken": {
+      "aws_service": "STS",
+      "traildiscover_id": "STS-GetFederationToken",
+      "mitre_attack": [
+        "T1078"
+      ],
+      "used_in_wild": true
+    },
+    "sts:GetSessionToken": {
+      "aws_service": "STS",
+      "traildiscover_id": "STS-GetSessionToken",
+      "mitre_attack": [
+        "T1199"
+      ],
+      "used_in_wild": true
+    },
+    "support:CreateCase": {
+      "aws_service": "Support",
+      "traildiscover_id": "Support-CreateCase",
+      "mitre_attack": [
+        "T1578",
+        "T1578.005"
+      ],
+      "used_in_wild": true
+    },
+    "transfer:CreateServer": {
+      "aws_service": "TransferFamily",
+      "traildiscover_id": "TransferFamily-CreateServer",
+      "mitre_attack": [
+        "T1537"
+      ],
+      "used_in_wild": true
+    },
+    "transfer:CreateUser": {
+      "aws_service": "TransferFamily",
+      "traildiscover_id": "TransferFamily-CreateUser",
+      "mitre_attack": [
+        "T1537"
+      ],
+      "used_in_wild": true
+    },
+    "wafv2:DeleteRuleGroup": {
+      "aws_service": "WAFV2",
+      "traildiscover_id": "WAFV2-DeleteRuleGroup",
+      "mitre_attack": [
+        "T1562",
+        "T1562.007"
+      ],
+      "used_in_wild": false
+    },
+    "wafv2:DeleteWebACL": {
+      "aws_service": "WAFV2",
+      "traildiscover_id": "WAFV2-DeleteWebACL",
+      "mitre_attack": [
+        "T1562",
+        "T1562.007"
+      ],
+      "used_in_wild": false
+    },
+    "wafv2:UpdateIPSet": {
+      "aws_service": "WAFV2",
+      "traildiscover_id": "WAFV2-UpdateIPSet",
+      "mitre_attack": [
+        "T1562",
+        "T1562.007"
+      ],
+      "used_in_wild": false
+    },
+    "workmail:CreateOrganization": {
+      "aws_service": "WorkMail",
+      "traildiscover_id": "WorkMail-CreateOrganization",
+      "mitre_attack": [
+        "T1496",
+        "T1496.004"
+      ],
+      "used_in_wild": true
+    },
+    "workmail:CreateUser": {
+      "aws_service": "WorkMail",
+      "traildiscover_id": "WorkMail-CreateUser",
+      "mitre_attack": [
+        "T1136",
+        "T1136.003"
+      ],
+      "used_in_wild": true
+    },
+    "workmail:RegisterToWorkMail": {
+      "aws_service": "WorkMail",
+      "traildiscover_id": "WorkMail-RegisterToWorkMail",
+      "mitre_attack": [
+        "T1136",
+        "T1136.003"
+      ],
+      "used_in_wild": true
+    }
+  }
+}
