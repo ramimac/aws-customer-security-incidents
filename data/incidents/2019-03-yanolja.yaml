@@ -1,0 +1,33 @@
+id: 2019-03-yanolja
+name: Yanolja (야놀자)
+date: 2019-03
+disclosed: '2021-09-29'
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Compromised AWS administrator access key without IP access restrictions
+  escalation: External attacker accessed AWS-hosted personal data systems without IP restrictions
+  impact: 52,132 user records leaked; fined KRW 56.9M surcharge and KRW 30M penalty by South Korea PIPC
+initial_access:
+- compromised_credentials
+- misconfiguration
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- iam
+mitre_attack:
+- T1078.004
+- T1530
+sources:
+- title: PIPC Plenary Decision (KO)
+  url: https://www.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&nttSeq=7147
+  tier: 1
+  publisher: Personal Information Protection Commission
+- title: Korea Policy Briefing Press Release (KO)
+  url: https://www.korea.kr/news/pressReleaseView.do?newsId=156475095
+  tier: 1
+  publisher: Korea Policy Briefing

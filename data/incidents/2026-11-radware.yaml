@@ -1,0 +1,31 @@
+id: 2026-11-radware
+name: Radware
+date: 2026-11
+order: 7
+clouds:
+- aws
+- azure
+ai_assisted: false
+summary:
+  root_cause: Internal Cloud WAF management API inadvertently exposed publicly without authentication (~10-hour window on Nov 19, 2026)
+  escalation: Unauthorized actors extracted customer log-export configurations and probed customer AWS S3 log buckets from unfamiliar IPs
+  impact: Customer contact details and cloud log-export credentials—explicitly including customer AWS S3 access keys (plus Azure Blob keys/SAS tokens and SFTP credentials)—exposed
+initial_access:
+- misconfiguration
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- credential_harvesting
+- supply_chain_downstream
+aws_services:
+- s3
+- iam
+mitre_attack:
+- T1190
+- T1552.001
+- T1530
+sources:
+- title: 'BleepingComputer: Radware discloses breach exposing customer cloud access keys'
+  url: https://www.bleepingcomputer.com/news/security/radware-discloses-breach-exposing-customer-cloud-access-keys/
+  tier: 3
+  publisher: BleepingComputer

@@ -1,0 +1,34 @@
+id: 2024-02-toyota-mobility-services
+name: Toyota Mobility Services (Booking Car)
+date: 2024-02
+disclosed: '2024-02-16'
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Development contractor reused an older AWS environment without revoking a pre-existing long-lived AWS access key
+  escalation: Attacker used the stale AWS access key (exposure window Oct 2020 – Feb 2024) to access and delete data on an Amazon S3 storage server
+  impact: Potential exposure and deletion of 17 PII fields (names, emails, phone numbers, photos, vehicle registrations) for ~25,000 corporate and municipal users
+initial_access:
+- compromised_credentials
+- third_party_pivot
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+- sabotage_deletion
+aws_services:
+- iam
+- s3
+cloudtrail_apis:
+- s3:DeleteObject
+mitre_attack:
+- T1078.004
+- T1530
+- T1485
+sources:
+- title: Security NEXT (JA)
+  url: https://www.security-next.com/154336
+  tier: 3
+  publisher: Security NEXT

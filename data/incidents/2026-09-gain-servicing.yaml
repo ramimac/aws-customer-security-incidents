@@ -1,0 +1,25 @@
+id: 2026-09-gain-servicing
+name: Gain Servicing (Cherokee Legal Holdings)
+date: 2026-09
+disclosed: '2026-12-23'
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Unauthorized third-party intrusion into Gain Servicing's AWS cloud environment (detected Sept 21, 2026; initial vector undisclosed)
+  escalation: Attacker accessed business files stored inside AWS
+  impact: Exposed PII and PHI (SSNs, driver's licenses, financial accounts, medical diagnoses/prescriptions) for healthcare and physical-therapy clients' patients (15,131+ Texas residents alone)
+initial_access:
+- unknown
+impact_categories:
+- data_exfiltration
+- supply_chain_downstream
+mitre_attack:
+- T1078.004
+- T1530
+sources:
+- title: Gain Servicing Notice of Data Incident
+  url: https://gainservicing.com/notice-of-data-incident/
+  tier: 1
+  publisher: Gain Servicing

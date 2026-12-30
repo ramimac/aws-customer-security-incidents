@@ -1,0 +1,29 @@
+id: 2022-01-impresa
+name: Impresa (SIC / Expresso)
+date: 2022-01
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Lapsus$ compromised Impresa's AWS account (initial vector undisclosed)
+  escalation: Hijacked AWS-hosted web and streaming platforms, defaced websites with ransom notes, took over Expresso Twitter account, and sent subscriber phishing emails
+  impact: Major digital outage knocking Portugal's largest TV broadcaster (SIC) and Expresso platforms offline
+initial_access:
+- compromised_credentials
+impact_categories:
+- ransomware_extortion
+- outage
+aws_services:
+- iam
+mitre_attack:
+- T1078.004
+- T1491.002
+- T1489
+actors:
+- lapsus
+sources:
+- title: "The Record: Lapsus$ hits Portugal's largest TV channel"
+  url: https://therecord.media/lapsus-ransomware-gang-hits-sic-portugals-largest-tv-channel
+  tier: 3
+  publisher: The Record

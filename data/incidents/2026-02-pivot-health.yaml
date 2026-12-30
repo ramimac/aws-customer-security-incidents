@@ -1,0 +1,24 @@
+id: 2026-02-pivot-health
+name: Pivot Health (HealthCare.com)
+date: 2026-02
+disclosed: '2026-05-13'
+order: 3
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Unauthorized third-party intrusion into Pivot Health's AWS cloud environment (Feb 26 – Mar 13, 2026; initial vector undisclosed)
+  escalation: Attacker accessed AWS environment parameters and viewed or copied stored consumer files
+  impact: Exposed PHI, DOBs, health insurance/member billing IDs, and financial account details for ~8,391 individuals across state filings (5,864 reported to HHS OCR)
+initial_access:
+- unknown
+impact_categories:
+- data_exfiltration
+mitre_attack:
+- T1078.004
+- T1530
+sources:
+- title: 'HIPAA Journal: May 2026 Data Breach Round-Up'
+  url: https://www.hipaajournal.com/may-2026-data-breach-round-up-data-breaches-affect-9-hipaa-regulated-entities/
+  tier: 3
+  publisher: HIPAA Journal

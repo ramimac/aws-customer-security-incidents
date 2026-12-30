@@ -7,18 +7,27 @@ clouds:
 - aws
 ai_assisted: false
 summary:
-  root_cause: Unknown
-  escalation: AWS infrastructure accessed
-  impact: 9.5M patient records (PHI, SSNs, medical records, financial data)
+  root_cause: Compromised accounts granting unauthorized access to AWS infrastructure (Dec 2–18, 2025; initial vector undisclosed)
+  escalation: Attacker altered existing AWS Lambda functions, uploaded unauthorized files, and accessed AWS secrets
+  impact: 9.5M patient records (PHI, SSNs, medical records, financial data) across multiple healthcare provider clients
 initial_access:
-- unknown
+- compromised_credentials
 impact_categories:
 - data_exfiltration
 - supply_chain_downstream
+aws_services:
+- lambda
+- secretsmanager
 mitre_attack:
 - T1078.004
+- T1555.006
+- T1530
 sources:
 - title: Breach Disclosure
   url: https://www.aestohealth.com/notice-of-data-security-incident-12-18-25/
   tier: 1
   publisher: Aesto Health
+- title: Massachusetts AG Regulatory Notice Letter (PDF)
+  url: https://www.mass.gov/doc/aesto-ma-regulatory-notice-letter/download
+  tier: 1
+  publisher: Massachusetts Attorney General

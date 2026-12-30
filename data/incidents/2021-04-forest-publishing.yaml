@@ -1,0 +1,30 @@
+id: 2021-04-forest-publishing
+name: Forest Publishing (フォレスト出版 — Foresta)
+date: 2021-04
+order: 4
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Third-party app developer security flaw leaked AWS access credentials
+  escalation: Attacker compromised AWS-hosted web server and deleted server data (Apr 22, 2021)
+  impact: Server data wiped and 7,138 user email addresses potentially exposed
+initial_access:
+- leaked_credentials
+- third_party_pivot
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- sabotage_deletion
+- data_exfiltration
+aws_services:
+- iam
+- ec2
+mitre_attack:
+- T1078.004
+- T1485
+sources:
+- title: Security NEXT (JA)
+  url: https://www.security-next.com/128380
+  tier: 3
+  publisher: Security NEXT

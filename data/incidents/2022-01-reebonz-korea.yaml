@@ -1,0 +1,31 @@
+id: 2022-01-reebonz-korea
+name: Reebonz Korea (㈜리본즈)
+date: 2022-01
+disclosed: '2022-01-06'
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Exposed AWS Access Key ID and Secret Access Key stored insecurely on an AWS image server, combined with missing IP restrictions on AWS development servers
+  escalation: External attacker used exposed AWS credentials to access customer personal data from the internet
+  impact: 1,183,325 user records exfiltrated; fined KRW 172.01M surcharge and KRW 4.2M penalty by South Korea PIPC (June 2023)
+initial_access:
+- leaked_credentials
+- misconfiguration
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- iam
+- ec2
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1530
+sources:
+- title: PIPC Plenary Decision on Reebonz Korea (KO)
+  url: https://www.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&nttId=8777
+  tier: 1
+  publisher: Personal Information Protection Commission

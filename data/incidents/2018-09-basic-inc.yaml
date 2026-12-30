@@ -1,0 +1,31 @@
+id: 2018-09-basic-inc
+name: Basic Inc. (株式会社ベーシック)
+date: 2018-09
+disclosed: '2018-12'
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Stolen employee AWS access key for marketing support service (ferret One)
+  escalation: Attacker launched unauthorized Amazon EC2 instances for Ethereum cryptomining (Sept–Dec 2018)
+  impact: ~$1,100 in unauthorized EC2 cryptomining charges; forensic audit confirmed no customer data exfiltrated
+initial_access:
+- compromised_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- cryptojacking
+aws_services:
+- iam
+- ec2
+cloudtrail_apis:
+- ec2:RunInstances
+mitre_attack:
+- T1078.004
+- T1496.001
+sources:
+- title: Security NEXT (JA)
+  url: https://www.security-next.com/102047
+  tier: 3
+  publisher: Security NEXT

@@ -1,0 +1,33 @@
+id: 2020-05-zipggumigi
+name: Zipggumigi (집꾸미기)
+date: 2020-05
+disclosed: '2020-05-14'
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Compromised AWS administrator access key without IP access restrictions
+  escalation: External attacker accessed AWS-hosted personal data systems without IP restrictions
+  impact: 2,325,540 records accessed and 183,323 user records leaked; fined KRW 28.3M surcharge and KRW 22M penalty by South Korea PIPC
+initial_access:
+- compromised_credentials
+- misconfiguration
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- iam
+mitre_attack:
+- T1078.004
+- T1530
+sources:
+- title: PIPC Plenary Decision (KO)
+  url: https://www.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&nttSeq=7147
+  tier: 1
+  publisher: Personal Information Protection Commission
+- title: Korea Policy Briefing Press Release (KO)
+  url: https://www.korea.kr/news/pressReleaseView.do?newsId=156475095
+  tier: 1
+  publisher: Korea Policy Briefing

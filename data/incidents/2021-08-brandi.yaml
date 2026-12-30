@@ -1,0 +1,29 @@
+id: 2021-08-brandi
+name: Brandi (㈜브랜디)
+date: 2021-08
+disclosed: '2021-10'
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Compromised AWS administrator access key and lack of IP access restrictions on AWS personal-data system
+  escalation: External attacker accessed AWS-hosted customer databases from unauthorized IP addresses
+  impact: ~6.39M customer records exfiltrated (IDs, encrypted passwords, emails, including unpurged withdrawn members); fined KRW 389M surcharge and KRW 7.8M penalty by South Korea PIPC
+initial_access:
+- compromised_credentials
+- misconfiguration
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- iam
+mitre_attack:
+- T1078.004
+- T1530
+sources:
+- title: 'Korea Policy Briefing: PIPC Decision on Brandi (KO)'
+  url: https://www.korea.kr/news/pressReleaseView.do?newsId=156515438
+  tier: 1
+  publisher: Korea Policy Briefing

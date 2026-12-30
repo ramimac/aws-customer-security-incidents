@@ -1,0 +1,27 @@
+id: 2020-04-cyberagent-ameba-ads
+name: CyberAgent (Ameba Ads / サイバーエージェント)
+date: 2020-04
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Unauthorized use of AWS access and secret keys for Ameba ad delivery systems (Ameba Infeed/DSP)
+  escalation: Attacker abused compromised AWS credentials across two windows (Apr 4–5, 2020) to make internal server data externally accessible
+  impact: Unauthorized access to ad management backend exposing 1,027 users' names, email addresses, and password hashes
+initial_access:
+- compromised_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- iam
+mitre_attack:
+- T1078.004
+- T1530
+sources:
+- title: Security NEXT (JA)
+  url: https://www.security-next.com/114972
+  tier: 3
+  publisher: Security NEXT

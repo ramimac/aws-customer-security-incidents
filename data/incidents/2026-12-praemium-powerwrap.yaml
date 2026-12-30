@@ -1,0 +1,24 @@
+id: 2026-12-praemium-powerwrap
+name: Praemium Limited (Powerwrap)
+date: 2026-12
+disclosed: '2026-12-24'
+order: 5
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Compromised access credentials enabled unauthorized access to a secondary AWS-hosted data environment for the Powerwrap wealth platform
+  escalation: Attacker accessed the secondary AWS data environment before credentials were revoked
+  impact: Client names, contact details, DOBs, and account information potentially exposed (no access to primary investment platform or client funds); notified to OAIC
+initial_access:
+- compromised_credentials
+impact_categories:
+- data_exfiltration
+mitre_attack:
+- T1078.004
+- T1530
+sources:
+- title: Praemium Limited ASX Announcement (PDF)
+  url: https://announcements.asx.com.au/asxpdf/20261224/pdf/07874wzcxy61sx.pdf
+  tier: 1
+  publisher: Praemium Limited

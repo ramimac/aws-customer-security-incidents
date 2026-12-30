@@ -1,0 +1,39 @@
+id: 2026-11-barracuda-networks
+name: Barracuda Networks
+date: 2026-11
+disclosed: '2026-11-11'
+order: 6
+clouds:
+- aws
+- azure
+ai_assisted: true
+summary:
+  root_cause: Unretired long-lived cloud access key issued to a third-party AI vendor leaked in an Oct 2026 vendor GitHub compromise
+  escalation: ARTEX autonomous AI framework operated over 44 hours (Nov 1–2, 2026) to enumerate permissions, harvest stored AWS access keys and Azure service principal secrets across ~10 cloud accounts, and pivot into analytics, source code, Kubernetes clusters, and CI/CD pipelines (admin identity creation blocked by preventive controls)
+  impact: Multi-account AWS/Azure cloud, Kubernetes, source-code, and CI/CD intrusion affecting ~10 accounts and Managed XDR integration credentials
+initial_access:
+- leaked_credentials
+- third_party_pivot
+credential_type:
+- long_lived_iam_key
+- third_party_token
+impact_categories:
+- credential_harvesting
+- data_exfiltration
+aws_services:
+- iam
+- secretsmanager
+mitre_attack:
+- T1078.004
+- T1555.006
+- T1199
+- T1619
+sources:
+- title: 'Barracuda Blog: Forty-four hours - Anatomy of a machine-speed intrusion'
+  url: https://blog.barracuda.com/2026/11/11/forty-four-hours-anatomy-of-a-machine-speed-intrusion
+  tier: 1
+  publisher: Barracuda Networks
+- title: 'BleepingComputer: Barracuda links cloud breach to ARTEX AI-powered cyberattack'
+  url: https://www.bleepingcomputer.com/news/security/barracuda-links-cloud-breach-to-artex-ai-powered-cyberattack/
+  tier: 3
+  publisher: BleepingComputer

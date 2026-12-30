@@ -1,0 +1,34 @@
+id: 2022-11-goto-logmein
+name: GoTo (LogMeIn)
+date: 2022-11
+disclosed: '2023-01'
+order: 3
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Compromised development environment and shared third-party AWS S3 cloud storage linked to affiliate LastPass incident
+  escalation: Attacker exfiltrated encrypted customer backups and an encryption key for a subset of backups from AWS S3
+  impact: Customer backups (usernames, salted/hashed passwords, MFA settings, product configs) stolen across Central, Pro, join.me, Hamachi, and RemotelyAnywhere
+initial_access:
+- compromised_credentials
+- third_party_pivot
+impact_categories:
+- data_exfiltration
+- credential_harvesting
+aws_services:
+- s3
+cloudtrail_apis:
+- s3:GetObject
+mitre_attack:
+- T1078.004
+- T1530
+sources:
+- title: GoTo Security Incident Response Update
+  url: https://www.goto.com/blog/our-response-to-a-recent-security-incident
+  tier: 1
+  publisher: GoTo
+- title: "BleepingComputer: GoTo says hackers stole customers' backups and encryption key"
+  url: https://www.bleepingcomputer.com/news/security/goto-says-hackers-stole-customers-backups-and-encryption-key/
+  tier: 3
+  publisher: BleepingComputer
