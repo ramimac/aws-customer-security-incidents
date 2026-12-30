@@ -9,7 +9,7 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^[0-9]{4}(?:-[0-9]{2}|-unknown)?-[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "pattern": "^[0-9]{4}(?:-[0-9]{2})?-[a-z0-9]+(?:-[a-z0-9]+)*$",
       "description": "Stable unique identifier matching the YAML filename (<id>.yaml)."
     },
     "name": {
@@ -19,8 +19,8 @@
     },
     "date": {
       "type": "string",
-      "pattern": "^([0-9]{4}-(0[1-9]|1[0-2])|[0-9]{4}|[0-9]{4}-unknown)$",
-      "description": "Incident date in YYYY-MM, YYYY, or YYYY-unknown format."
+      "pattern": "^([0-9]{4}-(0[1-9]|1[0-2])|[0-9]{4})$",
+      "description": "Incident date in YYYY-MM or YYYY format."
     },
     "disclosed": {
       "type": "string",

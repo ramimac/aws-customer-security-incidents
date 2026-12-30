@@ -1,6 +1,7 @@
-id: 2017-unknown-dataspline
+id: 2017-dataspline
 name: Dataspline
-date: 2017-unknown
+date: '2017'
+disclosed: '2024-07-18'
 order: 1
 summary:
   root_cause: Monero miner in container base image dependency

@@ -44,8 +44,6 @@ UNESCAPED_PIPE_RE = re.compile(r"(?<!\\)\|")
 
 
 def format_date(iso_date: str) -> str:
-    if iso_date.endswith("-unknown"):
-        return f"{iso_date[:4]}, Unknown"
     if len(iso_date) == 4:
         return iso_date
     year, month = iso_date.split("-", 1)
@@ -54,9 +52,7 @@ def format_date(iso_date: str) -> str:
 
 def date_sort_key(entry: dict[str, Any]) -> tuple[int, int, int, str]:
     iso_date = entry["date"]
-    if iso_date.endswith("-unknown"):
-        year, month = int(iso_date[:4]), 13
-    elif len(iso_date) == 4:
+    if len(iso_date) == 4:
         year, month = int(iso_date), 0
     else:
         y, m = iso_date.split("-", 1)

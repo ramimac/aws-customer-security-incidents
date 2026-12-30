@@ -85,8 +85,6 @@ def parse_date(value: str) -> tuple[int, int | None, str | None] | None:
     if m:
         year = int(m.group(1))
         month_name = m.group(2)
-        if month_name.lower() == "unknown":
-            return (year, None, None)
         month = MONTH_MAP.get(month_name.lower())
         return (year, month, month_name)
     m = re.match(r"^(\d{4})$", s)
