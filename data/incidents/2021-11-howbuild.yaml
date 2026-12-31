@@ -1,0 +1,35 @@
+id: 2021-11-howbuild
+name: Howbuild (㈜하우빌드)
+date: 2021-11
+disclosed: '2022-03-23'
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Compromised AWS administrator access key lacking MFA and IP access restrictions
+  escalation: External attacker used the stolen AWS administrator access key to delete the entire personal-data database in AWS and exfiltrate scanned documents
+  impact: Full AWS database deletion and exfiltration of 3,771 users' PII (plaintext resident registration numbers, bank accounts, scanned IDs) partially leaked on the dark web; fined KRW 5.9M surcharge and KRW 9M penalty by South Korea PIPC
+initial_access:
+- compromised_credentials
+- misconfiguration
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+- sabotage_deletion
+aws_services:
+- iam
+mitre_attack:
+- T1078.004
+- T1530
+- T1485
+sources:
+- title: PIPC Decision 제2022-005-017호 (KO, PDF)
+  url: https://www.law.go.kr/LSW/flDownload.do?flSeq=117367669
+  tier: 1
+  publisher: Personal Information Protection Commission
+- title: Korea Policy Briefing Press Release (KO)
+  url: https://www.korea.kr/news/pressReleaseView.do?newsId=156501174
+  tier: 1
+  publisher: Korea Policy Briefing

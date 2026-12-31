@@ -1,0 +1,38 @@
+id: 2013-10-mongohq
+name: MongoHQ (incl. Buffer)
+date: 2013-10
+disclosed: '2013-10-29'
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Reused employee password compromised internet-exposed internal support tool without VPN or 2FA
+  escalation: Attacker impersonated administrators to access customer databases and stored customer AWS S3 backup access keys
+  impact: Customer database metadata, bcrypt password hashes, and stored customer AWS S3 backup credentials exposed (AWS opened Premium Support cases to invalidate/rotate keys); downstream Buffer compromise led to social media spam
+initial_access:
+- compromised_credentials
+- misconfiguration
+credential_type:
+- long_lived_iam_key
+- console_password
+impact_categories:
+- credential_harvesting
+- data_exfiltration
+- supply_chain_downstream
+aws_services:
+- s3
+- iam
+mitre_attack:
+- T1078.004
+- T1552.001
+- T1530
+sources:
+- title: Hosting Service MongoHQ Suffers Major Security Breach That Explains Buffer's Hack Over The Weekend
+  url: https://techcrunch.com/2013/10/29/hosting-service-mongohq-suffers-major-security-breach-that-explains-buffers-hack-over-the-weekend/
+  tier: 3
+  publisher: TechCrunch
+- title: Buffer has been hacked – here is what's going on
+  url: https://buffer.com/resources/buffer-has-been-hacked-here-is-whats-going-on/
+  tier: 1
+  publisher: Buffer

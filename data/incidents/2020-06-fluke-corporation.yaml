@@ -1,0 +1,35 @@
+id: 2020-06-fluke-corporation
+name: Fluke Corporation
+date: 2020-06
+disclosed: '2022-03-23'
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Employee committed an AWS administrator access key to a personal GitHub repository, later exposed via a third-party GitHub analytics vendor (WayDev) breach
+  escalation: Attacker used the leaked AWS access key from overseas IPs to access Fluke's AWS environment, spin up unauthorized systems, and create a rogue AWS administrator account
+  impact: 2,230 South Korean Fluke Connect user records compromised; fined KRW 9M penalty by South Korea PIPC
+initial_access:
+- leaked_credentials
+- third_party_pivot
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- iam
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1136.003
+- T1530
+sources:
+- title: PIPC Decision 제2022-005-016호 (KO, PDF)
+  url: https://www.law.go.kr/LSW/flDownload.do?flSeq=117367761
+  tier: 1
+  publisher: Personal Information Protection Commission
+- title: Korea Policy Briefing Press Release (KO)
+  url: https://www.korea.kr/news/pressReleaseView.do?newsId=156501174
+  tier: 1
+  publisher: Korea Policy Briefing

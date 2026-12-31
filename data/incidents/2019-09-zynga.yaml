@@ -1,0 +1,39 @@
+id: 2019-09-zynga
+name: Zynga
+date: 2019-09
+disclosed: '2019-09-12'
+order: 3
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Compromised AWS access key lacking MFA and IP access restrictions
+  escalation: External attacker (GnosticPlayers) used the stolen AWS access key to access Zynga's AWS personal-data databases and private GitHub server
+  impact: ~173M player accounts exposed globally across Words With Friends and Draw Something (including 13,057 South Korean users); fined KRW 5.3M surcharge and KRW 13M penalty by South Korea PIPC
+initial_access:
+- compromised_credentials
+- misconfiguration
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- iam
+mitre_attack:
+- T1078.004
+- T1530
+actors:
+- gnosticplayers
+sources:
+- title: Player Security Announcement
+  url: https://investor.zynga.com/news-releases/news-release-details/player-security-announcement
+  tier: 1
+  publisher: Zynga
+- title: PIPC Decision 제2022-005-015호 (KO, PDF)
+  url: https://www.law.go.kr/LSW/flDownload.do?flSeq=117367725
+  tier: 1
+  publisher: Personal Information Protection Commission
+- title: Korea Policy Briefing Press Release (KO)
+  url: https://www.korea.kr/news/pressReleaseView.do?newsId=156501174
+  tier: 1
+  publisher: Korea Policy Briefing

@@ -1,0 +1,35 @@
+id: 2017-10-aviva
+name: Aviva
+date: 2017-10
+disclosed: '2017-10-09'
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Globally exposed, unauthenticated Kubernetes administration console on AWS
+  escalation: Attackers accessed exposed Kubernetes containers and harvested embedded AWS access credentials
+  impact: Unauthorized Bitcoin cryptojacking running on Aviva's AWS cloud compute infrastructure (disclosed by RedLock CSI)
+initial_access:
+- misconfiguration
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- cryptojacking
+- credential_harvesting
+aws_services:
+- ec2
+- iam
+mitre_attack:
+- T1190
+- T1552.007
+- T1496.001
+sources:
+- title: Hackers hijacked Amazon cloud accounts of major firms to mine bitcoin
+  url: https://www.businessinsider.com/hackers-hijacked-amazon-cloud-accounts-to-mine-bitcoin-2017-10
+  tier: 3
+  publisher: Business Insider
+- title: Unprotected Kubernetes consoles expose firms to cryptojacking
+  url: https://www.computerweekly.com/news/252434691/Unprotected-Kubernetes-consoles-expose-firms-to-cryptojacking
+  tier: 3
+  publisher: Computer Weekly

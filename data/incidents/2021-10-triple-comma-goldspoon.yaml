@@ -1,0 +1,39 @@
+id: 2021-10-triple-comma-goldspoon
+name: Triple Comma / Goldspoon (트리플콤마 / 골드스푼)
+date: 2021-10
+disclosed: '2022-02-23'
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Compromised AWS administrator access key without IP access restrictions on AWS personal-data systems
+  escalation: External attacker accessed AWS-hosted database backups and stored identity verification documents
+  impact: ~143,000 dating app users' PII and KYC documents (resident registration numbers, family registries, income/property records) exfiltrated and used for member extortion; fined KRW 129.79M surcharge, KRW 18.6M penalty, and criminal referral by South Korea PIPC
+initial_access:
+- compromised_credentials
+- misconfiguration
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+- ransomware_extortion
+aws_services:
+- iam
+mitre_attack:
+- T1078.004
+- T1530
+- T1657
+sources:
+- title: PIPC Plenary Decision 제2022-004-013호 (KO)
+  url: https://www.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS214&nttId=7859
+  tier: 1
+  publisher: Personal Information Protection Commission
+- title: PIPC Decision 제2022-004-013호 (KO, PDF)
+  url: https://www.law.go.kr/LSW/flDownload.do?flSeq=117367691
+  tier: 1
+  publisher: Personal Information Protection Commission
+- title: Korea Policy Briefing Press Release (KO)
+  url: https://www.korea.kr/news/pressReleaseView.do?newsId=156494297
+  tier: 1
+  publisher: Korea Policy Briefing

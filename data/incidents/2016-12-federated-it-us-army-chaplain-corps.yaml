@@ -1,0 +1,33 @@
+id: 2016-12-federated-it-us-army-chaplain-corps
+name: Federated IT / U.S. Army Chaplain Corps
+date: 2016-12
+disclosed: '2019-09-12'
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Insider threat; disgruntled systems engineer abused privileged AWS and domain credentials upon learning of impending termination
+  escalation: Deleted all user and administrator accounts except his own, copied proprietary data and AMIs to his personal AWS account, and wiped company AWS instances and test servers
+  impact: Over $1.1M in damages and disruption to U.S. Army Chaplain Corps SharePoint infrastructure and training; perpetrator sentenced to 2 years in federal prison
+initial_access:
+- insider_threat
+credential_type:
+- console_password
+impact_categories:
+- sabotage_deletion
+- data_exfiltration
+- outage
+aws_services:
+- ec2
+- iam
+mitre_attack:
+- T1078.004
+- T1537
+- T1485
+- T1489
+sources:
+- title: 'DOJ Sentencing Press Release: Man Sentenced to Prison for Cyber Sabotage'
+  url: https://www.justice.gov/usao-edva/pr/man-sentenced-prison-cyber-sabotage
+  tier: 1
+  publisher: U.S. Department of Justice

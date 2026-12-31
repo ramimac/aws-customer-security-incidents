@@ -1,0 +1,41 @@
+id: 2019-05-canva
+name: Canva
+date: 2019-05
+disclosed: '2019-05-24'
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Hardcoded AWS access key stored in developer test source code on Buildkite compromised via credential stuffing without secure AWS authentication
+  escalation: External attacker (GnosticPlayers) used the stolen AWS access key to access Canva's AWS environment and user database
+  impact: 137M-139M user accounts exposed globally (including 236,775 South Korean users; names, emails, usernames, bcrypt hashes, OAuth tokens); fined KRW 10M penalty by South Korea PIPC
+initial_access:
+- leaked_credentials
+- compromised_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- iam
+mitre_attack:
+- T1110.004
+- T1552.001
+- T1078.004
+- T1530
+actors:
+- gnosticplayers
+sources:
+- title: May 24 Security Incident
+  url: https://www.canva.com/help/incident-may24/
+  tier: 1
+  publisher: Canva
+- title: PIPC Decision 제2022-005-014호 (KO, PDF)
+  url: https://www.law.go.kr/LSW/flDownload.do?flSeq=117367711
+  tier: 1
+  publisher: Personal Information Protection Commission
+- title: Korea Policy Briefing Press Release (KO)
+  url: https://www.korea.kr/news/pressReleaseView.do?newsId=156501174
+  tier: 1
+  publisher: Korea Policy Briefing
