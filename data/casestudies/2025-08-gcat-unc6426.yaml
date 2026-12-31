@@ -1,0 +1,47 @@
+id: 2025-08-gcat-unc6426
+name: Google Cloud Threat Horizons UNC6426 Case
+date: 2025-08
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: nx npm supply chain compromise (QUIETVAULT malware)
+  escalation: GitHub PAT theft, OIDC trust abuse, CloudFormation IAM escalation
+  impact: S3 exfiltration, EC2/RDS termination, source code exposure
+initial_access:
+- ci_cd_supply_chain
+credential_type:
+- third_party_token
+- oidc_federated
+impact_categories:
+- data_exfiltration
+- sabotage_deletion
+aws_services:
+- sts
+- cloudformation
+- iam
+- s3
+- ec2
+- rds
+cloudtrail_apis:
+- sts:AssumeRoleWithWebIdentity
+- cloudformation:CreateStack
+- s3:GetObject
+- ec2:TerminateInstances
+- rds:DeleteDBInstance
+mitre_attack:
+- T1195.002
+- T1528
+- T1550.001
+- T1098.003
+- T1530
+- T1578.003
+- T1485
+actors:
+- unc6426
+sources:
+- title: Cloud Threat Horizons Report H1 2026
+  url: https://cloud.google.com/security/report/resources/cloud-threat-horizons-report-h1-2026
+  tier: 2
+  publisher: Google Cloud Threat Horizons

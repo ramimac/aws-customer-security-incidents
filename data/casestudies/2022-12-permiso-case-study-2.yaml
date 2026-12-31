@@ -1,0 +1,28 @@
+id: 2022-12-permiso-case-study-2
+name: Permiso case study 2
+date: 2022-12
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Exploit publicly facing software, mainly Jupyter notebooks or k8s
+  escalation: N/A
+  impact: Credential Theft
+initial_access:
+- vulnerability_exploit
+- misconfiguration
+impact_categories:
+- credential_harvesting
+aws_services:
+- eks
+- iam
+mitre_attack:
+- T1190
+- T1552.007
+- T1552.001
+sources:
+- title: Cloud Cred Harvesting Campaign - Grinch Edition
+  url: https://permiso.io/blog/s/christmas-cloud-cred-harvesting-campaign/
+  tier: 2
+  publisher: Permiso

@@ -14,7 +14,7 @@ Research publicly disclosed AWS customer security incidents, threat actors, and 
 | File | What Belongs Here | Format | Ordering |
 |------|-------------------|--------|----------|
 | **README.md** (generated from `data/incidents/*.yaml`) | Named customer AWS security incidents | YAML in `data/incidents/<yyyy-mm>-<slug>.yaml` → regenerated 6-col table | Chronological (oldest first, auto-sorted by `scripts/build.py`) |
-| **CASESTUDIES.md** | Anonymized vendor-reported IR case studies | Table: `Report \| Date \| Root Cause \| Escalation or Persistence Vector(s) \| Impact \| Link to details` | Chronological (oldest first) |
+| **CASESTUDIES.md** (generated from `data/casestudies/*.yaml`) | Anonymized vendor-reported IR case studies | YAML in `data/casestudies/<yyyy-mm>-<slug>.yaml` → regenerated 6-col table | Chronological (oldest first, auto-sorted by `scripts/build.py`) |
 | **ACTORS.md** | Threat actors/malware targeting AWS | Table: `Name \| Vectors \| Reports` | Alphabetical by actor name |
 | **KEYLEAKS.md** | Research identifying bulk AWS credential leaks | Table: `Date \| Leak \| Reference` | Chronological (oldest first) |
 | **SSRF.md** | SSRF exploits targeting AWS / IMDS | **Bulleted list** (not a table): `* Month YYYY - [Title](url) (summary)` | Chronological among dated entries, above the closing footer |
@@ -120,30 +120,50 @@ If **out of scope** (e.g., plain public S3 bucket leak or open database with no 
 
 Follow existing conventions in the target file:
 
-- **Named customer incidents (`README.md`):**
-  - Do **not** edit the `README.md` table directly—add or update `data/incidents/<id>.yaml` (validated against `data/schema/incident.schema.json`), then run `python3 scripts/build.py` (or `.venv/bin/python scripts/build.py`) to regenerate `README.md`.
-  - Use `date` in `YYYY-MM` format (e.g., `"2026-10"`), matching filename `<yyyy-mm>-<slug>.yaml` and `id: <yyyy-mm>-<slug>`. Populate optional enrichment fields (`initial_access`, `credential_type`, `impact_categories`, `aws_services`, `cloudtrail_apis`, `mitre_attack`, `cves`, `actors`, `clouds`, `ai_assisted`, `sources[].tier`) whenever confirmed by primary sources.
+- **YAML-backed catalogs (`README.md` and `CASESTUDIES.md`):**
+  - **Never edit the markdown tables in `README.md` or `CASESTUDIES.md` directly.**
+  - Add or update `data/incidents/<yyyy-mm>-<slug>.yaml` (for `README.md`) or `data/casestudies/<yyyy-mm>-<slug>.yaml` (for `CASESTUDIES.md`), then run `.venv/bin/python scripts/build.py` (or `python3 scripts/build.py`) to regenerate the markdown tables.
+  - Use `date` in `YYYY-MM` format (e.g., `"2026-10"`, or `"YYYY"` if month is unknown), matching filename `<yyyy-mm>-<slug>.yaml` and `id: <yyyy-mm>-<slug>`.
+
+#### Enriched YAML Checklist
+
+When adding or updating entries in `data/incidents/*.yaml` or `data/casestudies/*.yaml`:
+
+1. **Canonical key order**: Keep top-level keys in exact canonical order (omitting unused optional keys):
+   `id`, `name`, `date`, `disclosed`, `order`, `clouds`, `ai_assisted`, `summary`, `initial_access`, `credential_type`, `impact_categories`, `aws_services`, `cloudtrail_apis`, `mitre_attack`, `cves`, `actors`, `sources`.
+2. **Source metadata & canonical URLs**:
+   - Always include `sources[].tier` (`1` = victim disclosure / regulator, `2` = primary security research / advisory, `3` = tech/security journalism) and `sources[].publisher`.
+   - Use canonical live URLs only—**never** redirect, tracking, or AI grounding URLs. Store verified archive links in `sources[].archive_url` (or use an archive URL only when the original is dead, paywalled, or ephemeral).
+3. **MITRE ATT&CK v16 sub-technique discipline**:
+   - Use exact sub-techniques when evidenced rather than generic parent techniques:
+     `T1078.004` (Cloud Accounts), `T1552.001/.004/.005/.007` (Credentials in Files / Private Keys / Cloud Instance Metadata API / Container API), `T1496.001/.004` (Compute Hijacking / Cloud Service Hijacking), `T1555.006` (Cloud Secrets Management Stores), `T1136.003` (Cloud Account), `T1098.001/.003/.004` (Additional Cloud Credentials / Cloud Roles / SSH Authorized Keys), `T1562.007/.008` (Disable or Modify Cloud Firewall / Cloud Logs), `T1578.001/.002/.003` (Create Snapshot / Create Cloud Instance / Delete Cloud Instance), `T1195.002` (Compromise Software Supply Chain).
+   - **Zero parent+child duplicates**: Never list both a parent technique and its sub-technique in the same entry (e.g., use `T1078.004`, never `T1078` + `T1078.004`).
+4. **CloudTrail APIs & TrailDiscover validation**:
+   - Format `cloudtrail_apis` as `<service>:<Action>` (e.g., `sts:GetCallerIdentity`, `iam:CreateAccessKey`, `s3:GetObject`).
+   - All `cloudtrail_apis` values are validated offline against `data/schema/traildiscover_events.json`. If a confirmed CloudTrail API is missing from the local index, refresh it via `.venv/bin/python scripts/sync_traildiscover.py` (or `python3 scripts/sync_traildiscover.py`).
+
 - **Date format (other markdown tables)**:
-  - `CASESTUDIES.md`, `KEYLEAKS.md`, `DISCLOSURE.md`: `YYYY, Month` with full month name (e.g., `2026, October`). Use the publication/disclosure date (or incident date when explicitly stated).
+  - `KEYLEAKS.md`, `DISCLOSURE.md`: `YYYY, Month` with full month name (e.g., `2026, October`). Use the publication/disclosure date (or incident date when explicitly stated).
   - `SSRF.md`: `* Month YYYY - [Title](url) (concise technical summary)` (or `* YYYY - ...` if month is unknown).
 - **Ordering**: Always insert in the proper chronological or alphabetical position—never blindly append to the end of a table.
-- **URLs**: Use verified, canonical live URLs. Use `web.archive.org` or `archive.ph` only when the original is dead, paywalled, or ephemeral (e.g., defaced site, social post)—and verify any archive URL before linking it.
+- **URLs**: Use verified, canonical live URLs (never redirect or grounding URLs). Use `web.archive.org` or `archive.ph` only when the original is dead, paywalled, or ephemeral (e.g., defaced site, social post)—and verify any archive URL before linking it.
 - **Style & tone**: Keep cells concise, factual, and neutral (blameless postmortem tone). Match the density of recent rows.
-- **Markdown table safety**:
+- **Markdown table safety** (manual markdown catalogs):
   - Escape literal pipe characters inside cells as `\|` (e.g., `[Sentinel Labs - Dissecting AlienFox \| ...](url)`).
   - Match the exact column count of the table header.
   - Use `N/A` when a column does not apply (e.g., no escalation vector) and `Unknown` when undisclosed.
 - **Updating existing entries**:
   - In `ACTORS.md`, merge new aliases (`ActorA / ActorB`), expand `Vectors`, and append new links to `Reports` rather than creating a duplicate row.
-  - In `README.md`, upgrade news links to victim disclosures or fill in `Unknown` fields when authoritative follow-ups emerge.
+  - In `README.md` / `CASESTUDIES.md`, edit the corresponding YAML file under `data/incidents/` or `data/casestudies/` to upgrade news links to victim disclosures, fill in `Unknown` fields, or enrich metadata, then run `scripts/build.py`.
 
 ### Step 5: Verify & Commit
 
 1. Run automated checks and review `git diff`:
    ```bash
-   python3 scripts/build.py --check && python3 scripts/validate.py
+   .venv/bin/python scripts/build.py --check --stats && .venv/bin/python scripts/validate.py && .venv/bin/python -m unittest discover -s tests -v
    ```
-   Verify correct placement, valid schema/table syntax, accurate dates, CVEs, service names, and verified URLs. Include both `data/incidents/<id>.yaml` and the regenerated `README.md` in the commit.
+   *(Use `python3` in CI or environments without `.venv`.)*
+   Verify correct placement, valid schema/table syntax, accurate dates, CVEs, service names, CloudTrail APIs, ATT&CK sub-techniques, and verified URLs. Include both the YAML file (`data/incidents/<id>.yaml` or `data/casestudies/<id>.yaml`) and the regenerated catalog (`README.md` or `CASESTUDIES.md`) in the commit.
 
 2. **One commit per issue**: Always create a separate commit for each issue—even when working through a batch. GitHub reliably auto-closes issues only with single-issue `Fixes #<NUMBER>` commits, and separate commits remain cleanly revertible.
 
@@ -168,8 +188,8 @@ Do not push to remote unless the user asks.
 **Issue #288**: `"LexisNexis"` linking to a BleepingComputer article (Tier 3).
 - **Research**: Primary URL returned 403. Searched for alternatives; no official victim blog post or Tier 2 research report existed yet. Selected *The Register* (most technical depth among Tier 3 sources).
 - **Verification**: Confirmed AWS (`"AWS infrastructure"`, Redshift, VPC databases, AWS Secrets Manager). Minor impact discrepancy (actor claimed 2GB / ~400K profiles vs. company calling it "limited servers with legacy data") → noted factual size and qualified user count with `~`.
-- **Edits**: Inserted chronologically (`2026, February`) in `README.md`; checked `ACTORS.md` for `FulcrumSec` (not present) and inserted alphabetically.
-- **Commit**: Single commit touching both `README.md` and `ACTORS.md`: `Fixes #288: LexisNexis breach and FulcrumSec threat actor`.
+- **Edits**: Added `data/incidents/2026-02-lexisnexis.yaml` and regenerated `README.md` via `scripts/build.py`; checked `ACTORS.md` for `FulcrumSec` (not present) and inserted alphabetically.
+- **Commit**: Single commit touching `data/incidents/2026-02-lexisnexis.yaml`, `README.md`, and `ACTORS.md`: `Fixes #288: LexisNexis breach and FulcrumSec threat actor`.
 
 ### Insufficient AWS Evidence
 

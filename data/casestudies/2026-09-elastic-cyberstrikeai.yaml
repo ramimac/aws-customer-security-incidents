@@ -1,0 +1,35 @@
+id: 2026-09-elastic-cyberstrikeai
+name: Elastic Security Labs
+date: 2026-09
+order: 4
+clouds:
+- aws
+ai_assisted: true
+summary:
+  root_cause: Compromised AWS identities abused via CyberStrikeAI (8 identities across 4 accounts)
+  escalation: Fetched 56 EC2 user-data scripts in 141ms, read AWS Secrets Manager and SSM Parameter Store, executed ssm:SendCommand
+  impact: Multi-account AWS reconnaissance, secret access, and remote command execution
+initial_access:
+- compromised_credentials
+impact_categories:
+- credential_harvesting
+aws_services:
+- ec2
+- secretsmanager
+- ssm
+- iam
+cloudtrail_apis:
+- ec2:DescribeInstanceAttribute
+- secretsmanager:GetSecretValue
+- ssm:GetParameter
+- ssm:SendCommand
+mitre_attack:
+- T1078.004
+- T1580
+- T1555.006
+- T1021.007
+sources:
+- title: Elastic Security Labs - CyberStrikeAI AWS CloudTrail Intrusion
+  url: https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion
+  tier: 2
+  publisher: Elastic Security Labs

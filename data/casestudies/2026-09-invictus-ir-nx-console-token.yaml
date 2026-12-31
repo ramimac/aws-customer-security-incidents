@@ -1,0 +1,35 @@
+id: 2026-09-invictus-ir-nx-console-token
+name: Invictus IR
+date: 2026-09
+order: 2
+clouds:
+- aws
+- gcp
+ai_assisted: false
+summary:
+  root_cause: Stolen GitLab PAT from compromised Nx Console VS Code extension (v18.95.0)
+  escalation: Reused token to clone ~300 repositories and access AWS and GCP environments
+  impact: 'Amazon Bedrock LLMJacking, BigQuery data export, LAPSUS$-signed extortion note (multi-cloud: AWS + GCP)'
+initial_access:
+- ci_cd_supply_chain
+credential_type:
+- third_party_token
+impact_categories:
+- llmjacking
+- data_exfiltration
+- ransomware_extortion
+aws_services:
+- bedrock
+- iam
+mitre_attack:
+- T1195.002
+- T1528
+- T1496.004
+- T1530
+actors:
+- lapsus
+sources:
+- title: Invictus IR - Nine Lives of a Stolen Token
+  url: https://www.invictus-ir.com/blog/nine-lives-of-a-stolen-token
+  tier: 2
+  publisher: Invictus IR

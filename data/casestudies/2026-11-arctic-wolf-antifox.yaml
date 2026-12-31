@@ -1,0 +1,43 @@
+id: 2026-11-arctic-wolf-antifox
+name: Arctic Wolf
+date: 2026-11
+order: 2
+clouds:
+- aws
+ai_assisted: true
+summary:
+  root_cause: IIS web-shell compromises orchestrated from Alibaba Cloud-hosted AntiFox agentic consoles
+  escalation: Rapid cross-service AWS API bursts across IAM, EC2, S3, Lambda, Secrets Manager, KMS, RDS, ECS, EKS, and Bedrock
+  impact: Secrets retrieved (GetSecretValue) and S3 object copy/delete operations
+initial_access:
+- vulnerability_exploit
+impact_categories:
+- credential_harvesting
+- data_exfiltration
+- sabotage_deletion
+aws_services:
+- iam
+- ec2
+- s3
+- lambda
+- secretsmanager
+- kms
+- rds
+- ecs
+- eks
+- bedrock
+cloudtrail_apis:
+- secretsmanager:GetSecretValue
+- s3:CopyObject
+- s3:DeleteObject
+mitre_attack:
+- T1505.003
+- T1580
+- T1555.006
+- T1530
+- T1485
+sources:
+- title: Arctic Wolf - AntiFox Platforms Facilitate Web and Cloud Intrusions
+  url: https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions
+  tier: 2
+  publisher: Arctic Wolf

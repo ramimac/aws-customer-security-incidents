@@ -1,0 +1,37 @@
+id: 2019-07-riskiq-magecart-group-7
+name: RiskIQ (Magecart Group 7)
+date: 2019-07
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Automated scanning for misconfigured Amazon S3 buckets with global write permissions
+  escalation: Downloaded hosted JavaScript files, appended Magecart credit-card skimming code, and overwrote original S3 objects
+  impact: Compromised 17,000+ domains (including Alexa top 2,000 sites) for payment card formjacking
+initial_access:
+- misconfiguration
+impact_categories:
+- supply_chain_downstream
+- financial_crypto_theft
+aws_services:
+- s3
+cloudtrail_apis:
+- s3:GetObject
+- s3:PutObject
+mitre_attack:
+- T1530
+- T1565.001
+- T1189
+- T1657
+actors:
+- magecart-group-7
+sources:
+- title: RiskIQ - Magecart Amazon S3 Buckets (archived)
+  url: https://web.archive.org/web/20210620145033/https://www.riskiq.com/blog/labs/magecart-amazon-s3-buckets/
+  tier: 2
+  publisher: RiskIQ
+- title: CyberScoop
+  url: https://cyberscoop.com/magecart-amazon-s3-buckets-riskiq/
+  tier: 3
+  publisher: CyberScoop

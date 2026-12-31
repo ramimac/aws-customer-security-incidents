@@ -1,0 +1,32 @@
+id: 2026-10-wiz-black-october-bedrock
+name: Wiz Research
+date: 2026-10
+order: 3
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Vendor-stolen AWS keys (2 anonymized enterprise case studies)
+  escalation: Weaponized within 30 minutes for Amazon Bedrock LLMJacking (~800K calls in 30h; >1.7M calls in 13h)
+  impact: $100K+ in unauthorized Amazon Bedrock LLMJacking charges
+initial_access:
+- third_party_pivot
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- llmjacking
+aws_services:
+- bedrock
+- iam
+cloudtrail_apis:
+- bedrock:InvokeModel
+mitre_attack:
+- T1199
+- T1078.004
+- T1496.004
+sources:
+- title: Wiz Research - Black October for AI Developer Platforms
+  url: https://www.wiz.io/blog/black-october-for-ai-developer-platforms
+  tier: 2
+  publisher: Wiz

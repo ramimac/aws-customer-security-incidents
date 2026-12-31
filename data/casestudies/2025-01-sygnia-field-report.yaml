@@ -1,0 +1,28 @@
+id: 2025-01-sygnia-field-report
+name: Sygnia
+date: 2025-01
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Infostealer deployed via social engineering
+  escalation: Lambda PrivEsc to execute commands on EC2 instance
+  impact: '"API calls" to "critical assets"'
+initial_access:
+- social_engineering
+impact_categories:
+- unknown
+aws_services:
+- lambda
+- ec2
+- iam
+mitre_attack:
+- T1566
+- T1078.004
+- T1648
+sources:
+- title: Sygnia’s 2025 Field Report
+  url: https://www.sygnia.co/blog/sygnia-2025-field-report-identity-based-attacks/
+  tier: 2
+  publisher: Sygnia

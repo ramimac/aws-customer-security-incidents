@@ -1,0 +1,25 @@
+id: 2024-03-sysdig-meson-crypto-cdn
+name: Sysdig
+date: 2024-03
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Exploited vulnerable Laravel + Wordpress
+  escalation: N/A
+  impact: Meson CDN cryptomining
+initial_access:
+- vulnerability_exploit
+impact_categories:
+- cryptojacking
+aws_services:
+- ec2
+mitre_attack:
+- T1190
+- T1496.001
+sources:
+- title: Cloud Threats deploying Crypto CDN
+  url: https://sysdig.com/blog/cloud-threats-deploying-crypto-cdn/
+  tier: 2
+  publisher: Sysdig

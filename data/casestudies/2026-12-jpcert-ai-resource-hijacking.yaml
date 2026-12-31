@@ -1,0 +1,37 @@
+id: 2026-12-jpcert-ai-resource-hijacking
+name: JPCERT/CC
+date: 2026-12
+order: 2
+clouds:
+- aws
+ai_assisted: true
+summary:
+  root_cause: Exposed AWS IAM access keys and compromised EC2 development instances
+  escalation: Unauthorized Amazon Bedrock invocation and pivoting via coding assistants (Claude Code) on EC2
+  impact: Unauthorized Amazon Bedrock LLMJacking generating multi-million-JPY bills across Japanese corporate environments
+initial_access:
+- leaked_credentials
+- compromised_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- llmjacking
+aws_services:
+- iam
+- ec2
+- bedrock
+cloudtrail_apis:
+- bedrock:InvokeModel
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1496.004
+sources:
+- title: JPCERT/CC - AI Resource Hijacking
+  url: https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html
+  tier: 1
+  publisher: JPCERT/CC
+- title: Midterm Report on AOF Attacks
+  url: https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html
+  tier: 1
+  publisher: JPCERT/CC

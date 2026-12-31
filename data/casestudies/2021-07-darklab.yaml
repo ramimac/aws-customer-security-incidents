@@ -1,0 +1,30 @@
+id: 2021-07-darklab
+name: DarkLab case study
+date: 2021-07
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Jenkins RCE
+  escalation: Create IAM users, use S3 Browser tool
+  impact: Use environment to launch scanning, nuked account
+initial_access:
+- vulnerability_exploit
+impact_categories:
+- sabotage_deletion
+aws_services:
+- iam
+- s3
+cloudtrail_apis:
+- iam:CreateUser
+- s3:ListBuckets
+mitre_attack:
+- T1190
+- T1136.003
+- T1485
+sources:
+- title: Trouble in Paradise
+  url: https://blog.darklab.hk/2021/07/06/trouble-in-paradise/
+  tier: 2
+  publisher: DarkLab

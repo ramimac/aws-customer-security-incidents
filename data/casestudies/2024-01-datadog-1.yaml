@@ -1,0 +1,38 @@
+id: 2024-01-datadog-1
+name: 'Datadog #1'
+date: 2024-01
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Leaked IAM User Key
+  escalation: created administrator IAM user
+  impact: S3 data exfiltration, attempted cryptomining
+initial_access:
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+- cryptojacking
+aws_services:
+- iam
+- s3
+- ecs
+cloudtrail_apis:
+- iam:CreateUser
+- iam:AttachUserPolicy
+- s3:GetObject
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1136.003
+- T1098.003
+- T1530
+- T1496.001
+sources:
+- title: 'Tales from the cloud trenches: Amazon ECS is the new EC2 for crypto mining'
+  url: https://securitylabs.datadoghq.com/articles/tales-from-the-cloud-trenches-ecs-crypto-mining/
+  tier: 2
+  publisher: Datadog Security Labs

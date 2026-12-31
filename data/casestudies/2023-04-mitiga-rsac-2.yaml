@@ -1,0 +1,30 @@
+id: 2023-04-mitiga-rsac-2
+name: 'Mitiga (RSAC) #2'
+date: 2023-04
+order: 5
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Unknown root cause of access key compromise
+  escalation: N/A
+  impact: Shared AMIs publicly for exfil
+initial_access:
+- compromised_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- iam
+- ec2
+cloudtrail_apis:
+- ec2:ModifyImageAttribute
+mitre_attack:
+- T1078.004
+- T1537
+sources:
+- title: 'It’s Getting Real & Hitting the Fan: 2023 Edition'
+  url: https://static.rainfocus.com/rsac/us23/sess/1664697541032001cak3/finalwebsite/2023_USA23_AIR-T02_01_It%E2%80%99s_Getting_Real__Hitting_the_Fan_2023_Edition_Real_World_SaaS_Attacks_1682607053333001zlzZ.pdf?_gl=1*trgj4t*_ga*MjAwODIwNzYxLjE2NzA0MzUzODQ.*_ga_Q3JZKF3KQM*MTY4MzYzODkzMS44My4xLjE2ODM2NDEwMTQuNTkuMC4w
+  tier: 2
+  publisher: Mitiga (RSAC)

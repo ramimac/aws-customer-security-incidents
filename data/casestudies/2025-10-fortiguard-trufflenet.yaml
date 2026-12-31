@@ -1,0 +1,42 @@
+id: 2025-10-fortiguard-trufflenet
+name: FortiGuard Labs (TruffleNet)
+date: 2025-10
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Stolen long-term AWS IAM access keys validated at scale across 800+ hosts via TruffleHog/Portainer automation
+  escalation: Automated GetCallerIdentity, GetSendQuota, and cross-region PutAccountDetails to exit Amazon SES sandbox and verify sender identities
+  impact: High-volume BEC and phishing campaigns sent via compromised Amazon SES accounts
+initial_access:
+- leaked_credentials
+- compromised_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- email_sms_abuse
+aws_services:
+- iam
+- sts
+- ses
+cloudtrail_apis:
+- sts:GetCallerIdentity
+- ses:GetSendQuota
+- ses:PutAccountDetails
+- ses:VerifyEmailIdentity
+mitre_attack:
+- T1078.004
+- T1526
+- T1496.004
+actors:
+- trufflenet
+sources:
+- title: FortiGuard Labs - Cloud Abuse at Scale
+  url: https://www.fortinet.com/blog/threat-research/cloud-abuse-at-scale
+  tier: 2
+  publisher: FortiGuard Labs
+- title: Wiz Threat DB - TruffleNet
+  url: https://threats.wiz.io/all-incidents/trufflenet-campaign-exploits-aws-ses-for-large-scale-cloud-abuse-and-bec-fraud
+  tier: 2
+  publisher: Wiz Threat Database

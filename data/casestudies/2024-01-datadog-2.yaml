@@ -1,0 +1,32 @@
+id: 2024-01-datadog-2
+name: 'Datadog #2'
+date: 2024-01
+order: 3
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Leaked IAM User Key
+  escalation: N/A
+  impact: Cryptomining (via ECS Fargate, XMRig)
+initial_access:
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- cryptojacking
+aws_services:
+- iam
+- ecs
+cloudtrail_apis:
+- ecs:RegisterTaskDefinition
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1610
+- T1496.001
+sources:
+- title: 'Tales from the cloud trenches: Amazon ECS is the new EC2 for crypto mining'
+  url: https://securitylabs.datadoghq.com/articles/tales-from-the-cloud-trenches-ecs-crypto-mining/
+  tier: 2
+  publisher: Datadog Security Labs

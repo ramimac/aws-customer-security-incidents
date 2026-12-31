@@ -1,0 +1,27 @@
+id: 2024-02-infoguard-s3-ransomware
+name: Stephen Berger (InfoGuardAG)
+date: 2024-02
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Unknown
+  escalation: N/A
+  impact: S3 Ransomware (deleted buckets)
+initial_access:
+- unknown
+impact_categories:
+- ransomware_extortion
+- sabotage_deletion
+aws_services:
+- s3
+cloudtrail_apis:
+- s3:DeleteBucket
+mitre_attack:
+- T1485
+sources:
+- title: AWS Ransomware
+  url: https://dfir.ch/posts/aws_ransomware/
+  tier: 2
+  publisher: Stephen Berger (InfoGuard)

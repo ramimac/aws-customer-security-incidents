@@ -1,0 +1,28 @@
+id: 2023-04-kroll-1
+name: 'Kroll #1'
+date: 2023-04
+order: 6
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Third party compromised
+  escalation: N/A
+  impact: Redirect DNS and Email
+initial_access:
+- third_party_pivot
+impact_categories:
+- email_sms_abuse
+aws_services:
+- route53
+- ses
+cloudtrail_apis:
+- route53:ChangeResourceRecordSets
+mitre_attack:
+- T1199
+- T1078.004
+sources:
+- title: 'Effective AWS Incident Response: Examples and Recommendations'
+  url: https://www.kroll.com/en/insights/publications/cyber/effective-aws-incident-response
+  tier: 2
+  publisher: Kroll

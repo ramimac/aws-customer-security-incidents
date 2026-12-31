@@ -1,0 +1,43 @@
+id: 2023-01-cado-invictus-public-s3
+name: Cado Security and Invictus Incident Response
+date: 2023-01
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: IAM credentials without MFA exposed in public S3 bucket
+  escalation: Created unauthorized admin IAM user, pivoted to EC2 via SSM Session Manager
+  impact: Data exfiltration via unauthorized S3 bucket
+initial_access:
+- leaked_credentials
+- misconfiguration
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- s3
+- iam
+- ec2
+- ssm
+cloudtrail_apis:
+- iam:CreateUser
+- ssm:StartSession
+- s3:GetObject
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1136.003
+- T1021.007
+- T1530
+- T1537
+sources:
+- title: Responding to an attack in AWS
+  url: https://awstip.com/responding-to-an-attack-in-aws-9048a1a551ac
+  tier: 2
+  publisher: Cado Security / Invictus IR
+- title: Part 2
+  url: https://awstip.com/responding-to-an-attack-in-aws-dae857806aa7
+  tier: 2
+  publisher: Cado Security / Invictus IR

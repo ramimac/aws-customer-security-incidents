@@ -1,0 +1,33 @@
+id: 2024-06-lacework-llmjacking
+name: Lacework
+date: 2024-06
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Stolen or compromised credentials
+  escalation: Create new console user
+  impact: LLMJacking
+initial_access:
+- compromised_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- llmjacking
+aws_services:
+- iam
+- bedrock
+cloudtrail_apis:
+- iam:CreateUser
+- iam:CreateLoginProfile
+mitre_attack:
+- T1078.004
+- T1136.003
+- T1098.001
+- T1496.004
+sources:
+- title: Detecting AI resource-hijacking with Composite Alerts
+  url: https://www.lacework.com/blog/detecting-ai-resource-hijacking-with-composite-alerts
+  tier: 2
+  publisher: Lacework

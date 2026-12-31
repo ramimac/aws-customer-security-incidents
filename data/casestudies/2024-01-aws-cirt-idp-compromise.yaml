@@ -1,0 +1,33 @@
+id: 2024-01-aws-cirt-idp-compromise
+name: AWS CIRT
+date: 2024-01
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Third-party IdP compromise
+  escalation: Federated access to AWS environment
+  impact: Data exfiltration
+initial_access:
+- third_party_pivot
+- compromised_credentials
+credential_type:
+- oidc_federated
+impact_categories:
+- data_exfiltration
+aws_services:
+- iam
+- sts
+cloudtrail_apis:
+- sts:AssumeRoleWithSAML
+mitre_attack:
+- T1199
+- T1078.004
+- T1550.001
+- T1530
+sources:
+- title: How to investigate and respond to compromised third-party identity provider keys
+  url: https://aws.amazon.com/blogs/security/how-to-investigate-and-respond-to-compromised-third-party-identity-provider-keys/
+  tier: 1
+  publisher: AWS Security Blog

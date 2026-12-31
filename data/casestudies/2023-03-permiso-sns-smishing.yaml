@@ -1,0 +1,32 @@
+id: 2023-03-permiso-sns-smishing
+name: Permiso (P0 Labs)
+date: 2023-03
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Long-lived AWS IAM access key (`AKIA*`) exposed in a newly published mobile application
+  escalation: Probed `sns:GetSMSAttributes` and abused Amazon SNS SMS publishing (`sns:Publish`)
+  impact: Bulk SMS phishing (smishing) campaigns sent via compromised AWS infrastructure
+initial_access:
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- email_sms_abuse
+aws_services:
+- iam
+- sns
+cloudtrail_apis:
+- sns:GetSMSAttributes
+- sns:Publish
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1496.004
+sources:
+- title: New Phone, Who Dis? How Cloud Environments Are Exploited for Smishing Campaigns
+  url: https://permiso.io/blog/s/smishing-attack-on-aws-sms
+  tier: 2
+  publisher: Permiso

@@ -1,0 +1,32 @@
+id: 2023-08-crowdstrike-php-rce-ssm
+name: CrowdStrike
+date: 2023-08
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Exploiting RCE in a custom PHP web application
+  escalation: IAM creds, including via IMDS. Lateral movement via SSM
+  impact: Unknown
+initial_access:
+- vulnerability_exploit
+credential_type:
+- imds_role
+impact_categories:
+- unknown
+aws_services:
+- ec2
+- iam
+- ssm
+cloudtrail_apis:
+- ssm:SendCommand
+mitre_attack:
+- T1190
+- T1552.005
+- T1021.007
+sources:
+- title: 2023 Threat Hunting Report
+  url: https://go.crowdstrike.com/rs/281-OBQ-266/images/report-crowdstrike-2023-threat-hunting-report.pdf
+  tier: 2
+  publisher: CrowdStrike

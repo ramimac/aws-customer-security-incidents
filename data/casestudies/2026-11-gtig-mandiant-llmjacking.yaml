@@ -1,0 +1,44 @@
+id: 2026-11-gtig-mandiant-llmjacking
+name: Google Threat Intelligence Group (GTIG) / Mandiant
+date: 2026-11
+order: 3
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Leaked IAM keys, EC2 temporary session tokens, .env files, GitHub PATs, phishing/infostealers, or vulnerable apps
+  escalation: Invoked Amazon Bedrock (Converse, InvokeModel, InvokeModelWithResponseStream) and pooled stolen cloud keys into criminal LLM Mixer proxies (e.g., Jet Night)
+  impact: Fraudulent LLMJacking bills exceeding $100K/day and up to $1M cumulatively per victim
+initial_access:
+- leaked_credentials
+- compromised_credentials
+- social_engineering
+- vulnerability_exploit
+credential_type:
+- long_lived_iam_key
+- sts_session
+- third_party_token
+impact_categories:
+- llmjacking
+aws_services:
+- bedrock
+- iam
+- ec2
+- sts
+cloudtrail_apis:
+- bedrock:Converse
+- bedrock:InvokeModel
+- bedrock:InvokeModelWithResponseStream
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1496.004
+sources:
+- title: Google Cloud Threat Intelligence - The Rise of LLMJacking
+  url: https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models
+  tier: 2
+  publisher: Google Threat Intelligence Group
+- title: The Hacker News
+  url: https://thehackernews.com/2026/11/google-warns-llmjacking-attacks-are.html
+  tier: 3
+  publisher: The Hacker News

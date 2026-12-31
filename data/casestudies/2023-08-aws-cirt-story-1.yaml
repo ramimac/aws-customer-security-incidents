@@ -1,0 +1,33 @@
+id: 2023-08-aws-cirt-story-1
+name: AWS
+date: 2023-08
+order: 4
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Compromise of federated user via unknown means
+  escalation: Access keys on EC2 hosts, Pacu + Scoutsuite scanning
+  impact: DB data exfiltration
+initial_access:
+- compromised_credentials
+credential_type:
+- oidc_federated
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- ec2
+- iam
+- rds
+- sts
+mitre_attack:
+- T1078.004
+- T1552.001
+- T1580
+- T1530
+sources:
+- title: 'Two real-life examples of why limiting permissions works: Lessons from AWS CIRT - Story 1: On the hunt for credentials'
+  url: https://aws.amazon.com/blogs/security/two-real-life-examples-of-why-limiting-permissions-works-lessons-from-aws-cirt/
+  tier: 1
+  publisher: AWS Security Blog

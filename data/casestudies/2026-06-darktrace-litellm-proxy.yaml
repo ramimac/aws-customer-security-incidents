@@ -1,0 +1,36 @@
+id: 2026-06-darktrace-litellm-proxy
+name: Darktrace
+date: 2026-06
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Internet-exposed SSH with weak credentials (LiteLLM-Proxy)
+  escalation: IAM CreateUser attempts, Bedrock InvokeModel attempts
+  impact: Cryptomining (XMRig), potential LLMJacking
+initial_access:
+- compromised_credentials
+- misconfiguration
+credential_type:
+- ssh_key
+impact_categories:
+- cryptojacking
+- llmjacking
+aws_services:
+- ec2
+- iam
+- bedrock
+cloudtrail_apis:
+- iam:CreateUser
+- bedrock:InvokeModel
+mitre_attack:
+- T1110
+- T1136.003
+- T1496.001
+- T1496.004
+sources:
+- title: When AI Infrastructure Becomes Part of the Attack Surface
+  url: https://www.darktrace.com/blog/when-ai-infrastructure-becomes-part-of-the-attack-surface
+  tier: 2
+  publisher: Darktrace

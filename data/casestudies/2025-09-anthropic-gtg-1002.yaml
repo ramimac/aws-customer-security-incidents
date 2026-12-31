@@ -1,0 +1,38 @@
+id: 2025-09-anthropic-gtg-1002
+name: Anthropic (GTG-1002)
+date: 2025-09
+order: 2
+clouds:
+- aws
+ai_assisted: true
+summary:
+  root_cause: Public-facing web server SSRF exploited by autonomous Claude Code MCP framework
+  escalation: Harvested SSH private keys, cloud metadata tokens, and AWS Secrets Manager secrets for lateral movement
+  impact: Confirmed intrusions across subset of ~30 targeted tech, financial, chemical, and government organizations
+initial_access:
+- ssrf_imds
+- vulnerability_exploit
+credential_type:
+- imds_role
+- ssh_key
+impact_categories:
+- data_exfiltration
+- credential_harvesting
+aws_services:
+- ec2
+- secretsmanager
+- iam
+cloudtrail_apis:
+- secretsmanager:GetSecretValue
+mitre_attack:
+- T1190
+- T1552.005
+- T1552.004
+- T1555.006
+actors:
+- gtg-1002
+sources:
+- title: Anthropic - Disrupting the First Reported AI-Orchestrated Cyber Espionage Campaign
+  url: https://www.anthropic.com/news/disrupting-AI-espionage
+  tier: 2
+  publisher: Anthropic

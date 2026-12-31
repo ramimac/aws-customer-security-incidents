@@ -1,0 +1,36 @@
+id: 2023-09-oligo-shadowray
+name: Oligo Security (ShadowRay)
+date: 2023-09
+disclosed: 2024-03
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Exposed Anyscale Ray Jobs API without authentication (CVE-2023-48022) on cloud/AWS AI clusters
+  escalation: Remote command execution harvesting AWS IAM instance role credentials, environment secrets, and reverse shell persistence
+  impact: Cloud credential theft, AI model/data exposure, and GPU/CPU cryptojacking (XMRig) across thousands of clusters (disclosed March 2024)
+initial_access:
+- vulnerability_exploit
+- misconfiguration
+credential_type:
+- imds_role
+impact_categories:
+- credential_harvesting
+- data_exfiltration
+- cryptojacking
+aws_services:
+- ec2
+- iam
+mitre_attack:
+- T1190
+- T1552.005
+- T1552.001
+- T1496.001
+cves:
+- CVE-2023-48022
+sources:
+- title: 'ShadowRay: First Known Attack Campaign Targeting AI Workloads Exploited in the Wild'
+  url: https://www.oligo.security/blog/shadowray-first-known-attack-campaign-targeting-ai-workloads-exploited-in-the-wild
+  tier: 2
+  publisher: Oligo Security

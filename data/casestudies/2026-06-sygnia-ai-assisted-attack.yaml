@@ -1,0 +1,36 @@
+id: 2026-06-sygnia-ai-assisted-attack
+name: Sygnia
+date: 2026-06
+order: 1
+clouds:
+- aws
+ai_assisted: true
+summary:
+  root_cause: Compromised internet-facing application credentials
+  escalation: IAM user creation, reverse shells, CI/CD pipeline modification, Secrets Manager/Parameter Store access
+  impact: Data exfiltration from RDS, infrastructure control for extortion
+initial_access:
+- compromised_credentials
+impact_categories:
+- data_exfiltration
+- ransomware_extortion
+- credential_harvesting
+aws_services:
+- iam
+- secretsmanager
+- ssm
+- rds
+cloudtrail_apis:
+- iam:CreateUser
+- secretsmanager:GetSecretValue
+- ssm:GetParameter
+mitre_attack:
+- T1078.004
+- T1136.003
+- T1555.006
+- T1530
+sources:
+- title: Inside an AI-Assisted Cloud Attack
+  url: https://www.sygnia.co/blog/inside-an-ai-assisted-cloud-attack/
+  tier: 2
+  publisher: Sygnia

@@ -1,0 +1,26 @@
+id: 2023-06-checkmarx-s3-bignum
+name: Checkmarx
+date: 2023-06
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: S3 bucket serving npm package bignum hijacked
+  escalation: N/A
+  impact: Credential theft
+initial_access:
+- ci_cd_supply_chain
+- misconfiguration
+impact_categories:
+- credential_harvesting
+- supply_chain_downstream
+aws_services:
+- s3
+mitre_attack:
+- T1195.002
+sources:
+- title: 'Hijacking S3 Buckets: New Attack Technique Exploited in the Wild by Supply Chain Attackers'
+  url: https://checkmarx.com/blog/hijacking-s3-buckets-new-attack-technique-exploited-in-the-wild-by-supply-chain-attackers/
+  tier: 2
+  publisher: Checkmarx

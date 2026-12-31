@@ -1,0 +1,34 @@
+id: 2024-07-rapid7-2
+name: 'Rapid7 #2'
+date: 2024-07
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Compromised credential in public s3
+  escalation: Create IAM users with SES access
+  impact: SES Abuse
+initial_access:
+- leaked_credentials
+- misconfiguration
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- email_sms_abuse
+aws_services:
+- s3
+- iam
+- ses
+cloudtrail_apis:
+- iam:CreateUser
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1136.003
+- T1496.004
+sources:
+- title: 'Cloud Attack Paths Unveiled: Lessons Learned from the SOC'
+  url: https://2631050.fs1.hubspotusercontent-na1.net/hubfs/2631050/1108-24/Day%201%20-%20Presentations/Daniel%20Comarmond.pdf
+  tier: 2
+  publisher: Rapid7

@@ -1,0 +1,33 @@
+id: 2026-05-aws-cirt-leave-organization
+name: AWS CIRT
+date: 2026-05
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Compromised member-account root or IAM credentials with privilege escalation
+  escalation: Invoked organizations:LeaveOrganization to detach compromised member accounts from parent AWS Organizations
+  impact: Stripped SCPs, centralized CloudTrail logging, and GuardDuty visibility for defense evasion
+initial_access:
+- compromised_credentials
+credential_type:
+- root
+- long_lived_iam_key
+impact_categories:
+- unknown
+aws_services:
+- organizations
+- cloudtrail
+- guardduty
+- iam
+cloudtrail_apis:
+- organizations:LeaveOrganization
+mitre_attack:
+- T1078.004
+- T1562.008
+sources:
+- title: 'CIRT insights: How to help prevent unauthorized account removals from AWS Organizations'
+  url: https://aws.amazon.com/blogs/security/cirt-insights-how-to-help-prevent-unauthorized-account-removals-from-aws-organizations/
+  tier: 1
+  publisher: AWS Security Blog

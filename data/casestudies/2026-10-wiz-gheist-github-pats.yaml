@@ -1,0 +1,37 @@
+id: 2026-10-wiz-gheist-github-pats
+name: Wiz Research (Gheist)
+date: 2026-10
+order: 6
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Stolen GitHub PATs across 850+ accounts injecting 13,500+ malicious ci-sync-* GitHub Actions branches
+  escalation: Base32-encoded CI/CD secrets to workflow logs; assumed AWS IAM roles and enumerated AWS Secrets Manager in private/enterprise repos
+  impact: Large-scale CI/CD secret theft and unauthorized AWS IAM role assumption / Secrets Manager enumeration
+initial_access:
+- ci_cd_supply_chain
+- compromised_credentials
+credential_type:
+- third_party_token
+- oidc_federated
+impact_categories:
+- credential_harvesting
+aws_services:
+- sts
+- iam
+- secretsmanager
+cloudtrail_apis:
+- sts:AssumeRole
+- secretsmanager:ListSecrets
+mitre_attack:
+- T1528
+- T1550.001
+- T1555.006
+actors:
+- gheist
+sources:
+- title: 'Wiz Research - Gheist: Attempted Scaled Abuse of Stolen GitHub Tokens Stumbles'
+  url: https://www.wiz.io/blog/gheist-attempted-scaled-abuse-of-stolen-github-tokens-stumbles
+  tier: 2
+  publisher: Wiz

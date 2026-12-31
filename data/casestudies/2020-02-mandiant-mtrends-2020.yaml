@@ -1,0 +1,35 @@
+id: 2020-02-mandiant-mtrends-2020
+name: Mandiant M-Trends 2020
+date: 2020-02
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Credentials stolen from GitHub repository commit history
+  escalation: Takes snapshot of EBS volumes, creates EC2 instances, exfiltrates data over SSH
+  impact: Stolen EBS volumes
+initial_access:
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- ebs
+- ec2
+- iam
+cloudtrail_apis:
+- ec2:CreateSnapshot
+- ec2:RunInstances
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1578.001
+- T1578.002
+- T1021.004
+sources:
+- title: M-Trends 2020
+  url: https://web.archive.org/https://www.mandiant.com/sites/default/files/2021-09/mtrends-2020.pdf
+  tier: 2
+  publisher: Mandiant

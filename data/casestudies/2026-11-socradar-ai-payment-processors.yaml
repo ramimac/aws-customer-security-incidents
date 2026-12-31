@@ -1,0 +1,33 @@
+id: 2026-11-socradar-ai-payment-processors
+name: SOCRadar
+date: 2026-11
+order: 1
+clouds:
+- aws
+- gcp
+ai_assisted: true
+summary:
+  root_cause: Autonomous AI agent campaign (Strix/Cairn) targeting payment processors
+  escalation: Targeted EC2 role credentials, S3, and Redshift on AWS-hosted payment processor
+  impact: '3 payment processors breached (737,793 payment cards, 4M+ records; multi-cloud: AWS + GCP)'
+initial_access:
+- vulnerability_exploit
+credential_type:
+- imds_role
+impact_categories:
+- data_exfiltration
+- financial_crypto_theft
+aws_services:
+- ec2
+- s3
+- redshift
+- iam
+mitre_attack:
+- T1552.005
+- T1530
+- T1657
+sources:
+- title: SOCRadar - AI Agents Compromised Payment Processors
+  url: https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/
+  tier: 2
+  publisher: SOCRadar

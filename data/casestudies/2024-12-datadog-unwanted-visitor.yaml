@@ -1,0 +1,30 @@
+id: 2024-12-datadog-unwanted-visitor
+name: Datadog
+date: 2024-12
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Stolen or compromised credentials
+  escalation: Create new role assumable by attacker account
+  impact: Targeting SES
+initial_access:
+- compromised_credentials
+impact_categories:
+- email_sms_abuse
+aws_services:
+- iam
+- sts
+- ses
+cloudtrail_apis:
+- iam:CreateRole
+mitre_attack:
+- T1078.004
+- T1098.003
+- T1496.004
+sources:
+- title: 'Tales from the cloud trenches: Unwanted visitor'
+  url: https://securitylabs.datadoghq.com/articles/tales-from-the-cloud-trenches-unwanted-visitor/#key-points-and-observations
+  tier: 2
+  publisher: Datadog Security Labs

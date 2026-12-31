@@ -1,0 +1,35 @@
+id: 2021-04-fireeye-mtrends-2021
+name: FireEye M-Trends 2021 case study
+date: 2021-04
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Use of SSH key by former employee
+  escalation: Creates users and EC2 instances
+  impact: Deleted RDS backups
+initial_access:
+- insider_threat
+credential_type:
+- ssh_key
+impact_categories:
+- sabotage_deletion
+aws_services:
+- iam
+- ec2
+- rds
+cloudtrail_apis:
+- iam:CreateUser
+- ec2:RunInstances
+mitre_attack:
+- T1078.004
+- T1136.003
+- T1578.002
+- T1490
+- T1485
+sources:
+- title: M-Trends 2021
+  url: https://www.arrow.com/ecs-media/16352/fireeye-rpt-mtrends-2021.pdf
+  tier: 2
+  publisher: FireEye Mandiant

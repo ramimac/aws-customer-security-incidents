@@ -1,0 +1,32 @@
+id: 2026-10-wiz-cyberstrikeai-eks
+name: Wiz Research
+date: 2026-10
+order: 4
+clouds:
+- aws
+ai_assisted: true
+summary:
+  root_cause: Stolen Terraform-runner session (CyberStrikeAI intrusion across 2 AWS accounts, 7 EKS clusters)
+  escalation: Obtained kubelet kubeconfig, deployed privileged pod for cluster-admin and node escape, installed ld.so.preload rootkit, exploited Jenkins RCE
+  impact: Multi-cluster AWS EKS compromise and rootkit persistence
+initial_access:
+- compromised_credentials
+- vulnerability_exploit
+credential_type:
+- sts_session
+impact_categories:
+- unknown
+aws_services:
+- eks
+- iam
+mitre_attack:
+- T1078.004
+- T1610
+- T1611
+- T1014
+- T1190
+sources:
+- title: 'Wiz Research - Agentic Attacks: ARTEX and Offensive AI Frameworks'
+  url: https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks
+  tier: 2
+  publisher: Wiz

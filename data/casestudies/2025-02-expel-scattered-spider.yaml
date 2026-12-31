@@ -1,0 +1,30 @@
+id: 2025-02-expel-scattered-spider
+name: Expel
+date: 2025-02
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Phishing/Smishing compromising Okta identities
+  escalation: N/A
+  impact: N/A
+initial_access:
+- social_engineering
+credential_type:
+- oidc_federated
+impact_categories:
+- unknown
+aws_services:
+- iam-identity-center
+- sts
+mitre_attack:
+- T1566
+- T1078.004
+actors:
+- scattered-spider
+sources:
+- title: Expel's 2025 Annual Threat Report - Scattered Spider
+  url: https://expel.com/wp-content/uploads/2025/01/Expel-Annual-Threat-Report-2025-013025.pdf
+  tier: 2
+  publisher: Expel

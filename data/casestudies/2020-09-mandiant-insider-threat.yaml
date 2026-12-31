@@ -1,0 +1,34 @@
+id: 2020-09-mandiant-insider-threat
+name: 'Mandiant: Insider Threat Scenario'
+date: 2020-09
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Fired employee uses credentials
+  escalation: Access CI/CD server, create a new user, steal credentials
+  impact: Deleted production databases
+initial_access:
+- insider_threat
+- compromised_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- sabotage_deletion
+- credential_harvesting
+aws_services:
+- iam
+- rds
+cloudtrail_apis:
+- iam:CreateUser
+- rds:DeleteDBInstance
+mitre_attack:
+- T1078.004
+- T1136.003
+- T1485
+sources:
+- title: 'Cloud Breaches: Case Studies, Best Practices, and Pitfalls'
+  url: https://web.archive.org/web/20201103091354/https://www.youtube.com/watch?v=rtEjI_5TPdw&feature=youtu.be/
+  tier: 2
+  publisher: Mandiant (YouTube)

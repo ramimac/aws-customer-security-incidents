@@ -1,0 +1,50 @@
+id: 2025-02-unit-42-javaghost
+name: Unit 42 (JavaGhost / TGR-UNK-0011)
+date: 2025-02
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Long-term AWS IAM access keys exposed in public repos, .env files, or insecure web apps
+  escalation: Avoided GetCallerIdentity; used GetFederationToken/GetSigninToken, created backdoor admin IAM users/roles, enabled unused regions, created Java_Ghost EC2 security groups
+  impact: Persistent account takeover and Amazon SES / AWS WorkMail phishing campaigns
+initial_access:
+- leaked_credentials
+- vulnerability_exploit
+credential_type:
+- long_lived_iam_key
+- sts_session
+impact_categories:
+- email_sms_abuse
+aws_services:
+- iam
+- sts
+- ec2
+- ses
+- workmail
+cloudtrail_apis:
+- sts:GetFederationToken
+- signin:GetSigninToken
+- iam:CreateUser
+- iam:CreateRole
+- ec2:CreateSecurityGroup
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1136.003
+- T1098.003
+- T1562.007
+- T1538
+- T1496.004
+actors:
+- javaghost
+sources:
+- title: Unit 42 - JavaGhost's Persistent Phishing Attacks From the Cloud
+  url: https://unit42.paloaltonetworks.com/javaghost-cloud-phishing/
+  tier: 2
+  publisher: Palo Alto Networks Unit 42
+- title: Wiz Threat DB - JavaGhost
+  url: https://threats.wiz.io/all-incidents/javaghost-ses-abuse
+  tier: 2
+  publisher: Wiz Threat Database

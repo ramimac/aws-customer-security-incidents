@@ -1,0 +1,25 @@
+id: 2025-07-darktrace-2
+name: 'Darktrace #2'
+date: 2025-07
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: SonicWall
+  escalation: N/A
+  impact: Data Exfiltration
+initial_access:
+- vulnerability_exploit
+impact_categories:
+- data_exfiltration
+aws_services:
+- ec2
+mitre_attack:
+- T1190
+- T1530
+sources:
+- title: 'Defending the Cloud: Stopping Cyber Threats in Azure and AWS with Darktrace'
+  url: https://www.darktrace.com/blog/defending-the-cloud-stopping-cyber-threats-in-azure-and-aws-with-darktrace
+  tier: 2
+  publisher: Darktrace

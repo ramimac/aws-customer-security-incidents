@@ -1,0 +1,32 @@
+id: 2022-04-expel-case-study-3
+name: Expel case study 3
+date: 2022-04
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Credentials in publicly available code repository
+  escalation: AttachUserPolicy used for privesc
+  impact: Cryptojacking (prevented)
+initial_access:
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- cryptojacking
+- prevented
+aws_services:
+- iam
+cloudtrail_apis:
+- iam:AttachUserPolicy
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1098.003
+- T1496.001
+sources:
+- title: 'Incident report: From CLI to console, chasing an attacker in AWS'
+  url: https://expel.com/blog/incident-report-from-cli-to-console-chasing-an-attacker-in-aws/
+  tier: 2
+  publisher: Expel

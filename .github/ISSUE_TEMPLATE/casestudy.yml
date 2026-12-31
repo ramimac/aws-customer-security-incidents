@@ -1,0 +1,106 @@
+name: Submit Vendor IR Case Study
+description: Submit an anonymized vendor-reported AWS incident response case study for CASESTUDIES.md.
+title: "[Case Study]: "
+labels: ["case-study"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for **anonymized vendor-reported IR case studies** with confirmed AWS involvement (entries for `CASESTUDIES.md` / `data/casestudies/*.yaml`).
+        For publicly named customer breaches, please use the **Report AWS Customer Security Incident** template instead.
+
+  - type: input
+    id: report_name
+    attributes:
+      label: Report / Vendor Name
+      description: Vendor name and concise report title.
+      placeholder: "e.g., Permiso: Cloud Intrusion via Stolen IAM Keys"
+    validations:
+      required: true
+
+  - type: input
+    id: date
+    attributes:
+      label: Date (YYYY-MM)
+      description: Publication or incident date in YYYY-MM format (or YYYY if month is unknown).
+      placeholder: "2026-04"
+    validations:
+      required: true
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: Primary Technical Report URL(s)
+      description: Canonical live URL(s) to the vendor IR report or technical writeup (one per line).
+      placeholder: "https://research.vendor.com/aws-ir-case-study"
+    validations:
+      required: true
+
+  - type: textarea
+    id: root_cause
+    attributes:
+      label: Root Cause / Initial Access
+      description: How initial access to AWS occurred (include CVEs if applicable).
+      placeholder: "Compromised CI/CD OIDC role via vulnerable build pipeline."
+    validations:
+      required: true
+
+  - type: textarea
+    id: escalation
+    attributes:
+      label: Escalation or Persistence Vector(s)
+      description: Privilege escalation, lateral movement, or persistence techniques observed in AWS (or "N/A" if none).
+      placeholder: "Attached AdministratorAccess policy and created long-lived IAM access keys."
+    validations:
+      required: false
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact
+      description: Observed or attempted impact (data exfiltration, ransomware/extortion, cryptojacking, LLMjacking, credential harvesting, etc.).
+      placeholder: "Attempted S3 ransomware extortion via customer-managed KMS keys; contained before data loss."
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ### Optional Structured Metadata
+        These fields help populate `data/casestudies/<yyyy-mm>-<slug>.yaml` and the interactive explorer. Leave blank if unknown.
+
+  - type: input
+    id: aws_services
+    attributes:
+      label: AWS Services
+      description: Comma-separated lowercase AWS service slugs involved.
+      placeholder: "iam, sts, ec2, s3, kms, bedrock"
+    validations:
+      required: false
+
+  - type: input
+    id: cloudtrail_apis
+    attributes:
+      label: CloudTrail APIs
+      description: Comma-separated CloudTrail API actions observed in `service:Action` format.
+      placeholder: "sts:AssumeRole, iam:AttachUserPolicy, kms:CreateKey"
+    validations:
+      required: false
+
+  - type: input
+    id: cves
+    attributes:
+      label: CVEs
+      description: Comma-separated CVE identifiers exploited in the case study.
+      placeholder: "CVE-2025-12345"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: ai_assisted
+    attributes:
+      label: AI-Assisted Activity
+      description: Check if the report confirms AI/LLM-assisted intrusion tooling or LLMjacking (e.g., Bedrock abuse).
+      options:
+        - label: Confirmed AI-assisted intrusion activity or LLMjacking
+          required: false

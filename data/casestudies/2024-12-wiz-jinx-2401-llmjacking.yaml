@@ -1,0 +1,35 @@
+id: 2024-12-wiz-jinx-2401-llmjacking
+name: Wiz
+date: 2024-12
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Stolen or compromised credentials
+  escalation: Create new users and access keys
+  impact: LLMJacking
+initial_access:
+- compromised_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- llmjacking
+aws_services:
+- iam
+- bedrock
+cloudtrail_apis:
+- iam:CreateUser
+- iam:CreateAccessKey
+mitre_attack:
+- T1078.004
+- T1136.003
+- T1098.001
+- T1496.004
+actors:
+- jinx-2401
+sources:
+- title: New Developments in LLM Hijacking Activity
+  url: https://www.wiz.io/blog/jinx-2401-llm-hijacking-aws
+  tier: 2
+  publisher: Wiz

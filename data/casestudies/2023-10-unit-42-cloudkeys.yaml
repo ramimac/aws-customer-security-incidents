@@ -1,0 +1,32 @@
+id: 2023-10-unit-42-cloudkeys
+name: Unit 42
+date: 2023-10
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Credentials exposed on GitHub
+  escalation: Create EC2 instances
+  impact: Monero Cryptojacking
+initial_access:
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- cryptojacking
+aws_services:
+- iam
+- ec2
+cloudtrail_apis:
+- ec2:RunInstances
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1578.002
+- T1496.001
+sources:
+- title: 'CloudKeys in the Air: Tracking Malicious Operations of Exposed IAM Keys'
+  url: https://unit42.paloaltonetworks.com/malicious-operations-of-exposed-iam-keys-cryptojacking/
+  tier: 2
+  publisher: Palo Alto Networks Unit 42

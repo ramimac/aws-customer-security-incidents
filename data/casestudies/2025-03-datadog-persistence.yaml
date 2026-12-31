@@ -1,0 +1,34 @@
+id: 2025-03-datadog-persistence
+name: Datadog
+date: 2025-03
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Leaked credentials
+  escalation: Create Admin IAM Users, Lambda persistence, AWS SSO Persistence
+  impact: N/A
+initial_access:
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- unknown
+aws_services:
+- iam
+- lambda
+- iam-identity-center
+cloudtrail_apis:
+- iam:CreateUser
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1136.003
+- T1648
+- T1098.003
+sources:
+- title: 'Tales from the cloud trenches: The Attacker doth persist too much, methinks'
+  url: https://securitylabs.datadoghq.com/articles/tales-from-the-cloud-trenches-the-attacker-doth-persist-too-much/
+  tier: 2
+  publisher: Datadog Security Labs

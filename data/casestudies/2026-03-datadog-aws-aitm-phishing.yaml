@@ -1,0 +1,35 @@
+id: 2026-03-datadog-aws-aitm-phishing
+name: Datadog
+date: 2026-03
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Adversary-in-the-middle (AiTM) phishing targeting AWS Console sign-in pages
+  escalation: Hijacked AWS Console credentials and MFA sessions
+  impact: Unauthorized AWS Console logins (cloned sign-in pages targeting US engineers)
+initial_access:
+- social_engineering
+credential_type:
+- console_password
+impact_categories:
+- credential_harvesting
+aws_services:
+- iam
+cloudtrail_apis:
+- signin:ConsoleLogin
+mitre_attack:
+- T1566.002
+- T1111
+- T1539
+- T1078.004
+sources:
+- title: 'Datadog - Behind the Console: AWS AiTM Phishing Campaign'
+  url: https://securitylabs.datadoghq.com/articles/behind-the-console-aws-aitm-phishing-campaign/
+  tier: 2
+  publisher: Datadog Security Labs
+- title: 'Part 2: Phishing Kit and Beyond'
+  url: https://securitylabs.datadoghq.com/articles/behind-the-console-aws-aitm-phishing-kit-and-beyond/
+  tier: 2
+  publisher: Datadog Security Labs

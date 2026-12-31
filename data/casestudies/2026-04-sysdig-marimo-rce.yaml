@@ -1,0 +1,47 @@
+id: 2026-04-sysdig-marimo-rce
+name: Sysdig
+date: 2026-04
+order: 1
+clouds:
+- aws
+ai_assisted: true
+summary:
+  root_cause: Pre-auth RCE in Marimo notebook (/terminal/ws, CVE-2026-39987)
+  escalation: AWS key theft from .env, EC2 credential harvesting, AWS Secrets Manager SSH key retrieval to bastion and PostgreSQL (LLM-assisted and automated Python exploits)
+  impact: Cloud credential theft and internal database access
+initial_access:
+- vulnerability_exploit
+credential_type:
+- long_lived_iam_key
+- imds_role
+- ssh_key
+impact_categories:
+- credential_harvesting
+- data_exfiltration
+aws_services:
+- ec2
+- iam
+- secretsmanager
+- rds
+cloudtrail_apis:
+- secretsmanager:GetSecretValue
+mitre_attack:
+- T1190
+- T1552.001
+- T1555.006
+- T1021.004
+cves:
+- CVE-2026-39987
+sources:
+- title: Sysdig - Marimo RCE Exploited in Under 10 Hours
+  url: https://www.sysdig.com/blog/marimo-oss-python-notebook-rce-from-disclosure-to-exploitation-in-under-10-hours
+  tier: 2
+  publisher: Sysdig
+- title: AI Agent 4-Pivot Intrusion
+  url: https://webflow.sysdig.com/blog/ai-agent-at-the-wheel-how-an-attacker-used-llms-to-move-from-a-cve-to-an-internal-database-in-4-pivots
+  tier: 2
+  publisher: Sysdig
+- title: 8-Second Python Exploit
+  url: https://www.sysdig.com/blog/machine-speed-hold-the-ai-hand-rolled-marimo-cve-2026-39987-exploit
+  tier: 2
+  publisher: Sysdig

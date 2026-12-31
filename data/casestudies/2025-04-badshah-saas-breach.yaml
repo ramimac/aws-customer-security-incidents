@@ -1,0 +1,28 @@
+id: 2025-04-badshah-saas-breach
+name: Badshah
+date: 2025-04
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Stolen or compromised credentials
+  escalation: N/A
+  impact: Exfiltration and deletion
+initial_access:
+- compromised_credentials
+impact_categories:
+- data_exfiltration
+- sabotage_deletion
+aws_services:
+- iam
+- s3
+mitre_attack:
+- T1078.004
+- T1530
+- T1485
+sources:
+- title: Securing a SaaS Company's AWS Environment After a Breach
+  url: https://badshah.io/case-studies/saas-aws-breach/
+  tier: 2
+  publisher: Badshah

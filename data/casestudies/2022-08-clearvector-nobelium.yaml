@@ -1,0 +1,30 @@
+id: 2022-08-clearvector-nobelium
+name: Clearvector case study
+date: 2022-08
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: ADFS pivot into IAM Identity Center
+  escalation: N/A
+  impact: N/A
+initial_access:
+- compromised_credentials
+credential_type:
+- oidc_federated
+impact_categories:
+- unknown
+aws_services:
+- iam-identity-center
+- sts
+mitre_attack:
+- T1078.004
+- T1550.001
+actors:
+- nobelium
+sources:
+- title: Auditing identity activity for NOBELIUM and MagicWeb in AWS
+  url: https://www.clearvector.com/blog/auditing-identity-activity-for-nobelium-and-magicweb-in-aws/
+  tier: 2
+  publisher: ClearVector

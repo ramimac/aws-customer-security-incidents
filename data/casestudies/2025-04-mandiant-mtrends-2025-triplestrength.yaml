@@ -1,0 +1,31 @@
+id: 2025-04-mandiant-mtrends-2025-triplestrength
+name: Mandiant M-Trends 2025
+date: 2025-04
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Stolen or compromised credentials
+  escalation: N/A
+  impact: Mining, LLMJacking, Resale
+initial_access:
+- compromised_credentials
+impact_categories:
+- cryptojacking
+- llmjacking
+aws_services:
+- ec2
+- bedrock
+- iam
+mitre_attack:
+- T1078.004
+- T1496.001
+- T1496.004
+actors:
+- triplestrength
+sources:
+- title: 'M-Trends 2025: TRIPLESTRENGTH Leverages Stolen Credentials for Cloud Assets for Illicit Cryptocurrency Mining'
+  url: https://services.google.com/fh/files/misc/m-trends-2025-en.pdf
+  tier: 2
+  publisher: Mandiant

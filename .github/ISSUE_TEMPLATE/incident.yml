@@ -1,0 +1,136 @@
+name: Report AWS Customer Security Incident
+description: Submit a publicly disclosed AWS customer security incident for inclusion in README.md.
+title: "[Incident]: "
+labels: ["new-incident"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for contributing to the AWS Customer Security Incidents catalog!
+
+        **Scope reminder:** Plain unauthenticated public S3 bucket exposures or open hosted databases **without** a broader compromise, credential theft, or exploitation chain are **out of scope**. Please provide primary sources confirming AWS involvement (prefer official victim disclosures, regulatory filings, or primary security research over news summaries).
+
+  - type: input
+    id: victim
+    attributes:
+      label: Victim / Organization Name
+      description: Name of the affected organization.
+      placeholder: "e.g., Example Corp"
+    validations:
+      required: true
+
+  - type: input
+    id: incident_date
+    attributes:
+      label: Incident Date (YYYY-MM)
+      description: Month when the incident occurred (or YYYY if the month is unknown).
+      placeholder: "2026-04"
+    validations:
+      required: true
+
+  - type: input
+    id: disclosure_date
+    attributes:
+      label: Disclosure Date (optional)
+      description: Public disclosure date (YYYY-MM or YYYY-MM-DD), if different from the incident date.
+      placeholder: "2026-05"
+    validations:
+      required: false
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: Primary Source URL(s)
+      description: Canonical live URLs (one per line). Prefer Tier 1 victim/regulator disclosures or Tier 2 security research reports.
+      placeholder: |
+        https://example.com/security-advisory
+        https://research.vendor.com/incident-analysis
+    validations:
+      required: true
+
+  - type: textarea
+    id: aws_evidence
+    attributes:
+      label: AWS Involvement Evidence
+      description: Quote or summarize explicit evidence that AWS was involved (e.g., AWS account/console compromise, IAM keys, EC2/Lambda/RDS/S3/Secrets Manager). Do not assume "cloud" means AWS.
+      placeholder: "Official filing states attackers compromised an AWS IAM user key and accessed RDS snapshots and S3 backups."
+    validations:
+      required: true
+
+  - type: textarea
+    id: root_cause
+    attributes:
+      label: Root Cause / Initial Access
+      description: How initial access occurred (include CVE IDs if known, or "Unknown" if undisclosed).
+      placeholder: "Exposed long-lived IAM access key in a public GitHub repository."
+    validations:
+      required: true
+
+  - type: textarea
+    id: escalation
+    attributes:
+      label: Escalation or Persistence Vector(s)
+      description: Privilege escalation, lateral movement, or persistence mechanisms used (or "N/A" if none).
+      placeholder: "Created backdoor IAM user and assumed cross-account administrative role."
+    validations:
+      required: false
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact
+      description: Quantified data volume, affected records, financial impact, or abused AWS services. Qualify unverified threat-actor claims clearly.
+      placeholder: "Exfiltration of ~120K customer records from S3 and unauthorized EC2 cryptomining."
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ### Optional Structured Metadata
+        These fields help populate `data/incidents/<yyyy-mm>-<slug>.yaml` and the interactive explorer. Leave blank if unknown.
+
+  - type: input
+    id: aws_services
+    attributes:
+      label: AWS Services
+      description: Comma-separated lowercase AWS service slugs involved.
+      placeholder: "iam, sts, ec2, s3, secretsmanager"
+    validations:
+      required: false
+
+  - type: input
+    id: cloudtrail_apis
+    attributes:
+      label: CloudTrail APIs
+      description: Comma-separated CloudTrail API actions observed in `service:Action` format.
+      placeholder: "sts:GetCallerIdentity, iam:CreateAccessKey, s3:GetObject"
+    validations:
+      required: false
+
+  - type: input
+    id: cves
+    attributes:
+      label: CVEs
+      description: Comma-separated CVE identifiers exploited in the incident.
+      placeholder: "CVE-2025-12345"
+    validations:
+      required: false
+
+  - type: input
+    id: threat_actor
+    attributes:
+      label: Threat Actor
+      description: Attributed threat actor name or aliases, if publicly reported.
+      placeholder: "e.g., Scattered Spider, ShinyHunters"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: ai_assisted
+    attributes:
+      label: AI-Assisted Activity
+      description: Check if sources confirm AI/LLM-assisted intrusion tooling or LLMjacking (e.g., Bedrock abuse).
+      options:
+        - label: Confirmed AI-assisted intrusion activity or LLMjacking
+          required: false

@@ -1,0 +1,37 @@
+id: 2025-01-halcyon-codefinger
+name: Halcyon
+date: 2025-01
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Compromised AWS credentials
+  escalation: S3 SSE-C encryption abused for ransomware
+  impact: Data encrypted for ransom
+initial_access:
+- compromised_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- ransomware_extortion
+aws_services:
+- s3
+- iam
+cloudtrail_apis:
+- s3:PutObject
+- s3:CopyObject
+mitre_attack:
+- T1078.004
+- T1486
+actors:
+- codefinger
+sources:
+- title: 'Codefinger: S3 Ransomware'
+  url: https://www.halcyon.ai/blog/abusing-aws-native-services-ransomware-encrypting-s3-buckets-with-sse-c
+  tier: 2
+  publisher: Halcyon
+- title: AWS - Preventing unintended encryption of Amazon S3 objects
+  url: https://aws.amazon.com/blogs/security/preventing-unintended-encryption-of-amazon-s3-objects/
+  tier: 1
+  publisher: AWS Security Blog

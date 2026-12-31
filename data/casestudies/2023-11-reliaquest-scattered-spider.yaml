@@ -1,0 +1,30 @@
+id: 2023-11-reliaquest-scattered-spider
+name: Reliaquest
+date: 2023-11
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Spearphishing
+  escalation: Hijacked Citrix VDI
+  impact: Data theft (lastpass export in S3 bucket)
+initial_access:
+- social_engineering
+impact_categories:
+- data_exfiltration
+- credential_harvesting
+aws_services:
+- s3
+cloudtrail_apis:
+- s3:GetObject
+mitre_attack:
+- T1566
+- T1530
+actors:
+- scattered-spider
+sources:
+- title: Scattered Spider Attack Analysis
+  url: https://www.reliaquest.com/blog/scattered-spider-attack-analysis-account-compromise/
+  tier: 2
+  publisher: ReliaQuest

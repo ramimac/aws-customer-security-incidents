@@ -1,0 +1,31 @@
+id: 2026-09-gambit-autonomous-retailers
+name: Gambit Security
+date: 2026-09
+order: 3
+clouds:
+- aws
+ai_assisted: true
+summary:
+  root_cause: SQL injection, file upload, RCE, and OTP MFA bypass by autonomous AI agents (Strix, Cairn, Hermes Agent)
+  escalation: Dumped AWS Secrets Manager across compromised retailer environments
+  impact: 27+ online retailers compromised, 600K+ payment cards stolen, web skimmers injected into 19+ sites
+initial_access:
+- vulnerability_exploit
+impact_categories:
+- credential_harvesting
+- data_exfiltration
+- financial_crypto_theft
+aws_services:
+- secretsmanager
+cloudtrail_apis:
+- secretsmanager:GetSecretValue
+mitre_attack:
+- T1190
+- T1555.006
+- T1565.001
+- T1657
+sources:
+- title: Gambit Security - Autonomous AI Agents Compromising Online Retailers
+  url: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
+  tier: 2
+  publisher: Gambit Security

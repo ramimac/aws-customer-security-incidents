@@ -1,0 +1,32 @@
+id: 2023-01-crowdstrike-user-federation
+name: CrowdStrike
+date: 2023-01
+order: 3
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Compromised long-term AWS IAM user access keys
+  escalation: Invoked sts:GetFederationToken to mint temporary federated sessions (up to 36h) surviving deactivation or deletion of base IAM credentials
+  impact: Containment-resistant persistence in compromised AWS environments
+initial_access:
+- compromised_credentials
+credential_type:
+- long_lived_iam_key
+- sts_session
+impact_categories:
+- unknown
+aws_services:
+- iam
+- sts
+cloudtrail_apis:
+- sts:GetFederationToken
+mitre_attack:
+- T1078.004
+- T1528
+- T1550.001
+sources:
+- title: How Adversaries Can Persist with AWS User Federation
+  url: https://www.crowdstrike.com/en-us/blog/how-adversaries-persist-with-aws-user-federation/
+  tier: 2
+  publisher: CrowdStrike

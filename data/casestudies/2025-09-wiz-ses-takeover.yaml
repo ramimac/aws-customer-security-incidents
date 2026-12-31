@@ -1,0 +1,32 @@
+id: 2025-09-wiz-ses-takeover
+name: Wiz
+date: 2025-09
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Stolen or compromised credentials
+  escalation: Exit SES sandbox via support
+  impact: SES abuse for phishing
+initial_access:
+- compromised_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- email_sms_abuse
+aws_services:
+- ses
+- support
+- iam
+cloudtrail_apis:
+- support:CreateCase
+- ses:SendEmail
+mitre_attack:
+- T1078.004
+- T1496.004
+sources:
+- title: 'From Compromised Keys to Phishing Campaigns: Inside a Cloud Email Service Takeover'
+  url: https://www.wiz.io/blog/wiz-discovers-cloud-email-abuse-campaign
+  tier: 2
+  publisher: Wiz

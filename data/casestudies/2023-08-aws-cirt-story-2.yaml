@@ -1,0 +1,27 @@
+id: 2023-08-aws-cirt-story-2
+name: AWS
+date: 2023-08
+order: 5
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: RCE via unintentionally exposed port in ECS task definition
+  escalation: N/A
+  impact: Cryptojacking
+initial_access:
+- misconfiguration
+- vulnerability_exploit
+impact_categories:
+- cryptojacking
+aws_services:
+- ecs
+- ec2
+mitre_attack:
+- T1190
+- T1496.001
+sources:
+- title: 'Two real-life examples of why limiting permissions works: Lessons from AWS CIRT - Story 2: More instances for crypto mining'
+  url: https://aws.amazon.com/blogs/security/two-real-life-examples-of-why-limiting-permissions-works-lessons-from-aws-cirt/
+  tier: 1
+  publisher: AWS Security Blog

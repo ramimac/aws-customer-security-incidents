@@ -1,0 +1,26 @@
+id: 2025-07-darktrace-1
+name: 'Darktrace #1'
+date: 2025-07
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Compromised credentials
+  escalation: RDP connections to other instances
+  impact: Data Exfiltration
+initial_access:
+- compromised_credentials
+impact_categories:
+- data_exfiltration
+aws_services:
+- ec2
+mitre_attack:
+- T1078.004
+- T1021.001
+- T1530
+sources:
+- title: 'Defending the Cloud: Stopping Cyber Threats in Azure and AWS with Darktrace'
+  url: https://www.darktrace.com/blog/defending-the-cloud-stopping-cyber-threats-in-azure-and-aws-with-darktrace
+  tier: 2
+  publisher: Darktrace

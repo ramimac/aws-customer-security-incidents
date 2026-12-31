@@ -1,0 +1,43 @@
+id: 2025-07-crowdstrike-scattered-spider
+name: CrowdStrike Services
+date: 2025-07
+order: 4
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Social engineering / valid account abuse targeting IdP and SSO (SCATTERED SPIDER)
+  escalation: Harvested credentials from AWS Secrets Manager and enumerated S3 via S3 Browser (ListBuckets/ListObjects)
+  impact: Bulk Amazon S3 data exfiltration to attacker-controlled S3 buckets for extortion
+initial_access:
+- social_engineering
+- compromised_credentials
+credential_type:
+- oidc_federated
+impact_categories:
+- data_exfiltration
+- ransomware_extortion
+- credential_harvesting
+aws_services:
+- iam-identity-center
+- secretsmanager
+- s3
+cloudtrail_apis:
+- secretsmanager:GetSecretValue
+- s3:ListBuckets
+- s3:ListObjects
+- s3:GetObject
+mitre_attack:
+- T1566
+- T1078.004
+- T1555.006
+- T1619
+- T1530
+- T1537
+actors:
+- scattered-spider
+sources:
+- title: CrowdStrike Services Observes SCATTERED SPIDER Escalate Attacks
+  url: https://www.crowdstrike.com/en-us/blog/crowdstrike-services-observes-scattered-spider-escalate-attacks/
+  tier: 2
+  publisher: CrowdStrike

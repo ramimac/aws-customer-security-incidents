@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Interactive AWS Security Incidents Explorer
+    url: https://ramimac.github.io/aws-customer-security-incidents/
+    about: Search and filter cataloged AWS security incidents, vendor IR case studies, CloudTrail APIs, and MITRE ATT&CK techniques before opening a duplicate issue.

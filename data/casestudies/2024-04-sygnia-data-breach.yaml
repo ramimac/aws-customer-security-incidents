@@ -1,0 +1,27 @@
+id: 2024-04-sygnia-data-breach
+name: Sygnia
+date: 2024-04
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Compromised privileged AWS IAM access key
+  escalation: Lateral movement across AWS environment amid visibility gaps
+  impact: Large-scale exfiltration of sensitive personal and financial customer data at $4B enterprise
+initial_access:
+- compromised_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- iam
+mitre_attack:
+- T1078.004
+- T1530
+sources:
+- title: Data Breach Remediated and Resilience Enhanced
+  url: https://www.sygnia.co/cases/data-breach-remediated-and-resilience-enhanced/
+  tier: 2
+  publisher: Sygnia

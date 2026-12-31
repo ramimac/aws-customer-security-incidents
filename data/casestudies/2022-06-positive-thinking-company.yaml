@@ -1,0 +1,24 @@
+id: 2022-06-positive-thinking-company
+name: Positive Thinking Company case study
+date: 2022-06
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Unknown
+  escalation: N/A
+  impact: Cryptojacking
+initial_access:
+- unknown
+impact_categories:
+- cryptojacking
+aws_services:
+- ec2
+mitre_attack:
+- T1496.001
+sources:
+- title: Mitigating a crypto jacking incident on an AWS machine from the earliest stages
+  url: https://positivethinking.tech/use-cases/mitigating-a-crypto-jacking-incident-on-an-aws-machine-from-the-earliest-stages/
+  tier: 2
+  publisher: Positive Thinking Company

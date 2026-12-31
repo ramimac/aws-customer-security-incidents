@@ -1,0 +1,30 @@
+id: 2024-03-datadog-sns-phishing
+name: Datadog
+date: 2024-03
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Compromised Credentials
+  escalation: N/A
+  impact: AWS SNS SMS Phishing
+initial_access:
+- compromised_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- email_sms_abuse
+aws_services:
+- iam
+- sns
+cloudtrail_apis:
+- sns:Publish
+mitre_attack:
+- T1078.004
+- T1496.004
+sources:
+- title: 'Tales from the cloud trenches: Using malicious AWS activity to spot phishing campaigns'
+  url: https://securitylabs.datadoghq.com/articles/tales-from-the-cloud-trenches-aws-activity-to-phishing/
+  tier: 2
+  publisher: Datadog Security Labs

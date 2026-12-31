@@ -1,0 +1,32 @@
+id: 2020-04-expel-case-study-1
+name: Expel case study 1
+date: 2020-04
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: 8 IAM access keys compromised
+  escalation: Backdoored security groups
+  impact: Command line access to EC2 instances
+initial_access:
+- compromised_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- unknown
+aws_services:
+- iam
+- ec2
+- vpc
+cloudtrail_apis:
+- ec2:AuthorizeSecurityGroupIngress
+mitre_attack:
+- T1078.004
+- T1562.007
+- T1021.004
+sources:
+- title: 'Finding evil in AWS: A key pair to remember'
+  url: https://web.archive.org/web/20210226132628/https://expel.io/blog/finding-evil-in-aws/
+  tier: 2
+  publisher: Expel

@@ -1,0 +1,35 @@
+id: 2023-04-invictus-ir-ransomware
+name: Invictus IR
+date: 2023-04
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: exposed long-term credentials
+  escalation: CreateUser
+  impact: data exfiltration and deletion with ransom note
+initial_access:
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+- ransomware_extortion
+- sabotage_deletion
+aws_services:
+- iam
+- s3
+cloudtrail_apis:
+- iam:CreateUser
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1136.003
+- T1530
+- T1485
+sources:
+- title: Ransomware in the cloud
+  url: https://invictus-ir.medium.com/ransomware-in-the-cloud-7f14805bbe82
+  tier: 2
+  publisher: Invictus IR

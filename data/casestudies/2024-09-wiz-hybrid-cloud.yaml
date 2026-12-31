@@ -1,0 +1,32 @@
+id: 2024-09-wiz-hybrid-cloud
+name: Wiz
+date: 2024-09
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Infostealer deployed via social engineering
+  escalation: VDP session hijack, RDP to server in cloud, extract AWS access keys
+  impact: Data exfiltration
+initial_access:
+- social_engineering
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+- credential_harvesting
+aws_services:
+- ec2
+- iam
+mitre_attack:
+- T1566
+- T1021.001
+- T1552.001
+- T1078.004
+- T1530
+sources:
+- title: Uncovering Hybrid Cloud Attacks Part 2 – The Attack
+  url: https://www.wiz.io/blog/uncovering-hybrid-cloud-attacks-part-2-the-attack
+  tier: 2
+  publisher: Wiz

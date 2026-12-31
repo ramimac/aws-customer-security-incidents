@@ -1,0 +1,29 @@
+id: 2024-06-wiz-k8s-ransom
+name: Yotam Meitar (Wiz)
+date: 2024-06
+order: 3
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Compromised vulnerable application (k8s Pod)
+  escalation: Exploit overprivileged secrets access to retrieve IDP-related credentials
+  impact: S3 data exfiltration and "Ransomware"
+initial_access:
+- vulnerability_exploit
+impact_categories:
+- data_exfiltration
+- ransomware_extortion
+aws_services:
+- eks
+- s3
+- secretsmanager
+mitre_attack:
+- T1190
+- T1555.006
+- T1530
+sources:
+- title: 'Responding to Sophisticated Ransom Attacks in the Cloud: A Real-World Case Study'
+  url: https://www.youtube.com/watch?v=f066e7WndTQ
+  tier: 2
+  publisher: Wiz (YouTube)

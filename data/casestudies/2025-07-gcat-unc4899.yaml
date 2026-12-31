@@ -1,0 +1,33 @@
+id: 2025-07-gcat-unc4899
+name: Google Cloud Threat Horizons UNC4899 Case
+date: 2025-07
+order: 3
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Malware via job opportunity premise
+  escalation: Session cookie theft, CloudFront & S3 JS modification
+  impact: Cryptocurrency theft
+initial_access:
+- social_engineering
+impact_categories:
+- financial_crypto_theft
+aws_services:
+- cloudfront
+- s3
+cloudtrail_apis:
+- cloudfront:UpdateDistribution
+- s3:PutObject
+mitre_attack:
+- T1566
+- T1539
+- T1565.001
+- T1657
+actors:
+- tradertraitor
+sources:
+- title: GCAT Threat Horizons H2 2025
+  url: https://services.google.com/fh/files/misc/cloud_threat_horizons_report_h22025.pdf
+  tier: 2
+  publisher: Google Cloud Threat Horizons

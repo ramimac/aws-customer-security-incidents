@@ -1,0 +1,32 @@
+id: 2026-01-rapid7-workmail-phishing
+name: Rapid7
+date: 2026-01
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Leaked long-term AWS access keys
+  escalation: Bypassed Amazon SES sandbox restrictions by pivoting to AWS WorkMail
+  impact: Phishing and spam campaigns sent from compromised customer accounts
+initial_access:
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- email_sms_abuse
+aws_services:
+- iam
+- ses
+- workmail
+cloudtrail_apis:
+- workmail:CreateUser
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1496.004
+sources:
+- title: Rapid7 - Threat Actors Abuse AWS WorkMail for Phishing
+  url: https://www.rapid7.com/blog/post/dr-threat-actors-aws-workmail-phishing-campaigns/
+  tier: 2
+  publisher: Rapid7

@@ -1,0 +1,72 @@
+name: Sync TrailDiscover CloudTrail Events
+
+on:
+  schedule:
+    - cron: "0 9 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dev dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Sync TrailDiscover event index
+        id: sync
+        run: |
+          python3 scripts/sync_traildiscover.py
+          if git diff --quiet data/schema/traildiscover_events.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate catalogs and run tests
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          python3 scripts/build.py --check
+          python3 -m unittest discover -s tests -v
+
+      - name: Commit and open or update PR
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="chore/sync-traildiscover"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add data/schema/traildiscover_events.json
+          git commit -m "chore: sync TrailDiscover CloudTrail event catalog"
+          git push --force origin "$BRANCH"
+
+          PR_BODY=$(cat <<'EOF'
+          Automated monthly refresh of `data/schema/traildiscover_events.json` from [TrailDiscover](https://traildiscover.cloud/events.json).
+
+          Validated with `python3 scripts/build.py --check` and `python3 -m unittest discover -s tests -v`.
+          EOF
+          )
+
+          EXISTING_PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" \
+              --title "chore: sync TrailDiscover CloudTrail event catalog" \
+              --body "$PR_BODY"
+          else
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore: sync TrailDiscover CloudTrail event catalog" \
+              --body "$PR_BODY"
+          fi

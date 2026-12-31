@@ -1,0 +1,25 @@
+id: 2023-09-security-joes-minio
+name: Security Joes
+date: 2023-09
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Exploited a vulnerable version of MinIO on an AWS EC2 instance via [evil_minIO](https://github.com/AbelChe/evil_minio)
+  escalation: Network reconnaissance, create windows accounts
+  impact: Unknown
+initial_access:
+- vulnerability_exploit
+impact_categories:
+- unknown
+aws_services:
+- ec2
+mitre_attack:
+- T1190
+- T1136.001
+sources:
+- title: 'New Attack Vector In The Cloud: Attackers caught exploiting Object Storage Services'
+  url: https://www.securityjoes.com/post/new-attack-vector-in-the-cloud-attackers-caught-exploiting-object-storage-services
+  tier: 2
+  publisher: Security Joes

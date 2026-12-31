@@ -1,0 +1,29 @@
+id: 2023-06-sentinelone-icefire
+name: SentinelOne
+date: 2023-06
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: CVE-2022-47986
+  escalation: N/A
+  impact: N/A
+initial_access:
+- vulnerability_exploit
+impact_categories:
+- ransomware_extortion
+aws_services:
+- ec2
+mitre_attack:
+- T1190
+- T1486
+cves:
+- CVE-2022-47986
+actors:
+- icefire
+sources:
+- title: Anatomy of a Cloud Incident | SentinelOne’s Vigilance vs. IceFire Ransomware
+  url: https://www.sentinelone.com/blog/anatomy-of-a-cloud-incident-sentinelones-vigilance-v-icefire-ransomware/
+  tier: 2
+  publisher: SentinelOne

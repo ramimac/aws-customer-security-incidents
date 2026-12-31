@@ -1,0 +1,43 @@
+id: 2026-10-wiz-cirt-kafka-ui-ai
+name: Wiz CIRT
+date: 2026-10
+order: 2
+clouds:
+- aws
+- gcp
+ai_assisted: true
+summary:
+  root_cause: Java RCE on internet-exposed Kafka UI (AI-driven intrusion)
+  escalation: Stole Kubernetes tokens and AWS IMDS credentials; SSM execution, admin IAM user/key creation, targeted OrganizationAccountAccessRole and IAM Identity Center
+  impact: Multi-cloud privilege escalation and account takeover attempts (AWS + GCP)
+initial_access:
+- vulnerability_exploit
+credential_type:
+- imds_role
+- third_party_token
+impact_categories:
+- credential_harvesting
+aws_services:
+- ec2
+- eks
+- ssm
+- iam
+- organizations
+- iam-identity-center
+cloudtrail_apis:
+- ssm:SendCommand
+- iam:CreateUser
+- iam:CreateAccessKey
+- sts:AssumeRole
+mitre_attack:
+- T1190
+- T1552.005
+- T1528
+- T1021.007
+- T1136.003
+- T1098.001
+sources:
+- title: Wiz - Anatomy of AI-Driven Cloud Attacks
+  url: https://www.wiz.io/blog/anatomy-of-ai-driven-cloud-attacks
+  tier: 2
+  publisher: Wiz

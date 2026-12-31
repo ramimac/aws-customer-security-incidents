@@ -1,0 +1,32 @@
+id: 2020-07-expel-case-study-2
+name: Expel case study 2
+date: 2020-07
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Root IAM user access key compromised
+  escalation: SSH keys generated for EC2 instances
+  impact: Cryptojacking
+initial_access:
+- compromised_credentials
+credential_type:
+- root
+impact_categories:
+- cryptojacking
+aws_services:
+- iam
+- ec2
+cloudtrail_apis:
+- ec2:CreateKeyPair
+- ec2:RunInstances
+mitre_attack:
+- T1078.004
+- T1098.004
+- T1496.001
+sources:
+- title: 'Behind the scenes in the Expel SOC: Alert-to-fix in AWS'
+  url: https://web.archive.org/web/20210128055101/https://expel.io/blog/behind-the-scenes-expel-soc-alert-aws/
+  tier: 2
+  publisher: Expel

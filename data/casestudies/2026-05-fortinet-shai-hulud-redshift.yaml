@@ -1,0 +1,37 @@
+id: 2026-05-fortinet-shai-hulud-redshift
+name: Fortinet
+date: 2026-05
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Shai-Hulud worm via poisoned npm/PyPI packages (TeamPCP)
+  escalation: IMDS credential theft, IAM admin user creation, Redshift access
+  impact: Redshift data breach, credential compromise
+initial_access:
+- ci_cd_supply_chain
+credential_type:
+- imds_role
+impact_categories:
+- data_exfiltration
+- credential_harvesting
+aws_services:
+- ec2
+- iam
+- redshift
+cloudtrail_apis:
+- iam:CreateUser
+- redshift:GetClusterCredentials
+mitre_attack:
+- T1195.002
+- T1552.005
+- T1136.003
+- T1530
+actors:
+- teampcp
+sources:
+- title: 'From CI/CD to Cloud Data: How Shai-Hulud Persistence Leads to Redshift Breach'
+  url: https://www.fortinet.com/blog/threat-research/from-ci-cd-to-cloud-data-how-shai-hulud-persistence-leads-to-redshift-breach
+  tier: 2
+  publisher: FortiGuard Labs

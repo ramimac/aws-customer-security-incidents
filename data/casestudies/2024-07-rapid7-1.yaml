@@ -1,0 +1,33 @@
+id: 2024-07-rapid7-1
+name: 'Rapid7 #1'
+date: 2024-07
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Compromised credential
+  escalation: Create SES user and KMS key
+  impact: Data Exfiltration & Destruction
+initial_access:
+- compromised_credentials
+impact_categories:
+- data_exfiltration
+- sabotage_deletion
+aws_services:
+- iam
+- ses
+- kms
+cloudtrail_apis:
+- iam:CreateUser
+- kms:CreateKey
+mitre_attack:
+- T1078.004
+- T1136.003
+- T1530
+- T1485
+sources:
+- title: 'Cloud Attack Paths Unveiled: Lessons Learned from the SOC'
+  url: https://2631050.fs1.hubspotusercontent-na1.net/hubfs/2631050/1108-24/Day%201%20-%20Presentations/Daniel%20Comarmond.pdf
+  tier: 2
+  publisher: Rapid7

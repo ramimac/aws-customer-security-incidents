@@ -1,0 +1,35 @@
+id: 2022-12-crowdstrike-forgerock-telco
+name: CrowdStrike
+date: 2022-12
+order: 3
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Exploit known ForgeRock CVE
+  escalation: aws_consoler used to obtain pivot to console sessions without MFA
+  impact: N/A
+initial_access:
+- vulnerability_exploit
+credential_type:
+- long_lived_iam_key
+- sts_session
+impact_categories:
+- unknown
+aws_services:
+- iam
+- sts
+cloudtrail_apis:
+- sts:GetFederationToken
+- signin:GetSigninToken
+mitre_attack:
+- T1190
+- T1078.004
+- T1538
+actors:
+- scattered-spider
+sources:
+- title: Analysis of an Intrusion Campaign Targeting Telco and BPO Companies
+  url: https://web.archive.org/web/20230316062338/https://www.crowdstrike.com/blog/analysis-of-intrusion-campaign-targeting-telecom-and-bpo-companies
+  tier: 2
+  publisher: CrowdStrike

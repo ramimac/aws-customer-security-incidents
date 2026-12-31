@@ -1,0 +1,34 @@
+id: 2024-08-unit-42-shinyhunters
+name: Unit 42
+date: 2024-08
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Exposed AWS credentials
+  escalation: N/A
+  impact: S3 data exfiltration and extortion
+initial_access:
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+- ransomware_extortion
+aws_services:
+- s3
+- iam
+cloudtrail_apis:
+- s3:GetObject
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1530
+actors:
+- shinyhunters
+sources:
+- title: 'Bling Libra’s Tactical Evolution: The Threat Actor Group Behind ShinyHunters Ransomware'
+  url: https://unit42.paloaltonetworks.com/shinyhunters-ransomware-extortion/
+  tier: 2
+  publisher: Palo Alto Networks Unit 42

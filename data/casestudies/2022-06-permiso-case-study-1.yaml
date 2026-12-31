@@ -1,0 +1,34 @@
+id: 2022-06-permiso-case-study-1
+name: Permiso case study 1
+date: 2022-06
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Gitlab vulnerability (CVE-2021-22205)
+  escalation: Credentials on the system found, used to create a backup user
+  impact: Cryptojacking
+initial_access:
+- vulnerability_exploit
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- cryptojacking
+aws_services:
+- iam
+- ec2
+cloudtrail_apis:
+- iam:CreateUser
+mitre_attack:
+- T1190
+- T1552.001
+- T1136.003
+- T1496.001
+cves:
+- CVE-2021-22205
+sources:
+- title: 'Anatomy of an Attack: Exposed keys to Crypto Mining'
+  url: https://web.archive.org/web/20220629061640/https://permiso.io/blog/s/anatomy-of-attack-exposed-keys-to-crypto-mining/
+  tier: 2
+  publisher: Permiso

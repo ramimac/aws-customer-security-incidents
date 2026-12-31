@@ -9,25 +9,32 @@
   <header>
     <h1>AWS Customer Security Incidents</h1>
     <p>
-      Publicly disclosed AWS customer security incidents compiled for threat-informed cloud defense.
+      Publicly disclosed AWS customer security incidents and vendor IR case studies compiled for threat-informed cloud defense.
       <a href="https://github.com/ramimac/aws-customer-security-incidents" target="_blank" rel="noopener noreferrer">GitHub</a> |
-      <a href="data/incidents.json" download>Download JSON</a> |
-      <a href="data/incidents.csv" download>Download CSV</a> |
-      <a href="data/attack-navigator.json" download>Download ATT&amp;CK Layer</a>
+      <a href="data/incidents.json" download>Incidents JSON</a> |
+      <a href="data/incidents.csv" download>Incidents CSV</a> |
+      <a href="data/casestudies.json" download>Case Studies JSON</a> |
+      <a href="data/casestudies.csv" download>Case Studies CSV</a> |
+      <a href="data/attack-navigator.json" download>ATT&amp;CK Layer</a>
     </p>
   </header>
 
   <main>
     <section aria-label="Summary">
       <p>
-        Showing <strong id="stat-filtered">0</strong> of <strong id="stat-total">0</strong> incidents
+        Showing <strong id="stat-filtered">0</strong> of <strong id="stat-total">0</strong> entries
         (<span id="stat-range">—</span>, <span id="stat-sources">0</span> sources, schema <span id="schema-version">v1.0</span>).
       </p>
       <p id="year-counts"></p>
     </section>
 
     <section aria-label="Search and filters">
-      <input id="search-input" type="search" size="45" placeholder="Search incidents, CVEs, services, APIs..." aria-label="Search incidents" />
+      <select id="dataset-filter" aria-label="Filter by dataset">
+        <option value="all">All entries</option>
+        <option value="incident">Customer incidents</option>
+        <option value="casestudy">Vendor case studies</option>
+      </select>
+      <input id="search-input" type="search" size="45" placeholder="Search entries, CVEs, services, APIs..." aria-label="Search entries" />
       <select id="year-filter" aria-label="Filter by year">
         <option value="">All years</option>
       </select>
@@ -57,11 +64,12 @@
 
     <hr />
 
-    <section aria-label="Incidents">
+    <section aria-label="Incidents and case studies">
       <table border="1" cellpadding="6" cellspacing="0" width="100%">
         <thead>
           <tr>
             <th>Name</th>
+            <th>Type</th>
             <th>Date</th>
             <th>Root Cause</th>
             <th>Escalation Vector(s)</th>
@@ -70,7 +78,7 @@
           </tr>
         </thead>
         <tbody id="incidents-tbody">
-          <tr><td colspan="6">Loading incidents...</td></tr>
+          <tr><td colspan="7">Loading entries...</td></tr>
         </tbody>
       </table>
     </section>

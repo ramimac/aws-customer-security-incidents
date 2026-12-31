@@ -1,0 +1,32 @@
+id: 2023-05-s2w-talon-donjuji
+name: S2W Talon "Donjuji"
+date: 2023-05
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Development server with exposed environment variables containing IAM user credentials
+  escalation: N/A
+  impact: Stole data from S3
+initial_access:
+- leaked_credentials
+- misconfiguration
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+aws_services:
+- iam
+- s3
+cloudtrail_apis:
+- s3:GetObject
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1530
+sources:
+- title: Detailed Analysis of CloudDon, Cloud Data Breach of Korea e-commerce company
+  url: https://medium.com/s2wblog/detailed-analysis-of-clouddon-cloud-data-breach-of-korea-e-commerce-company-948c3a5df90d
+  tier: 2
+  publisher: S2W Talon

@@ -1,0 +1,36 @@
+id: 2020-04-teamtnt-worm
+name: TeamTNT Worm
+date: 2020-04
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Misconfigured Docker & k8s platforms
+  escalation: Steals AWS credentials from \~/.aws/*
+  impact: Cryptojacking for Monero
+initial_access:
+- misconfiguration
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- cryptojacking
+- credential_harvesting
+aws_services:
+- iam
+- ec2
+mitre_attack:
+- T1552.007
+- T1552.001
+- T1496.001
+actors:
+- teamtnt
+sources:
+- title: Team TNT – The First Crypto-Mining Worm to Steal AWS Credentials
+  url: https://web.archive.org/web/20210607223609/https://www.cadosecurity.com/post/team-tnt-the-first-crypto-mining-worm-to-steal-aws-credentials/
+  tier: 2
+  publisher: Cado Security
+- title: TeamTNT with new campaign aka “Chimaera”
+  url: https://cybersecurity.att.com/blogs/labs-research/teamtnt-with-new-campaign-aka-chimaera
+  tier: 2
+  publisher: AT&T Alien Labs

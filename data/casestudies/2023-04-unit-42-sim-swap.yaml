@@ -1,0 +1,36 @@
+id: 2023-04-unit-42-sim-swap
+name: Unit 42
+date: 2023-04
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: sim-swap grants access to 10 access keys in source code
+  escalation: CreateUser with increased permissions
+  impact: data exfiltration and deletion with ransom note
+initial_access:
+- social_engineering
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+- ransomware_extortion
+- sabotage_deletion
+aws_services:
+- iam
+- s3
+cloudtrail_apis:
+- iam:CreateUser
+mitre_attack:
+- T1111
+- T1552.001
+- T1136.003
+- T1098.003
+- T1530
+- T1485
+sources:
+- title: From SIM-Swap to Data Leak on the Dark Web
+  url: https://www.paloaltonetworks.com/content/dam/pan/en_US/assets/pdf/reports/unit42-cloud-threat-report-volume7.pdf
+  tier: 2
+  publisher: Palo Alto Networks Unit 42

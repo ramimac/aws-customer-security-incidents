@@ -1,0 +1,37 @@
+id: 2026-04-aws-cirt-cognito-ami
+name: AWS CIRT
+date: 2026-04
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Compromised Amazon Cognito sessions or AWS IAM roles observed in customer investigations
+  escalation: Abused long-lived Cognito refresh tokens, modified IAM trust policies for persistence/escalation, and deleted AMIs
+  impact: Persistent unauthorized access and recovery inhibition
+initial_access:
+- compromised_credentials
+credential_type:
+- sts_session
+- oidc_federated
+impact_categories:
+- sabotage_deletion
+aws_services:
+- cognito
+- iam
+- ec2
+cloudtrail_apis:
+- cognito-idp:GetTokensFromRefreshToken
+- iam:UpdateAssumeRolePolicy
+- ec2:DeregisterImage
+mitre_attack:
+- T1078.004
+- T1550.001
+- T1098.003
+- T1578.003
+- T1490
+sources:
+- title: What the March 2026 Threat Technique Catalog Update Means for Your AWS Environment
+  url: https://aws.amazon.com/blogs/security/what-the-march-2026-threat-technique-catalog-update-means-for-your-aws-environment/
+  tier: 1
+  publisher: AWS Security Blog

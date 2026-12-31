@@ -1,0 +1,31 @@
+id: 2023-01-expel-case-study-4
+name: Expel case study 4
+date: 2023-01
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Publicly exposed Postman server with access key credentials stored in the project’s variables
+  escalation: N/A
+  impact: (likely) AWS SES abuse (prevented)
+initial_access:
+- leaked_credentials
+- misconfiguration
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- email_sms_abuse
+- prevented
+aws_services:
+- iam
+- ses
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1496.004
+sources:
+- title: 'Incident report: stolen AWS access keys'
+  url: https://expel.com/blog/incident-report-stolen-aws-access-keys/
+  tier: 2
+  publisher: Expel

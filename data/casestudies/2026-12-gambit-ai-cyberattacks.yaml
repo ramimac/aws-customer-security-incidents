@@ -1,0 +1,47 @@
+id: 2026-12-gambit-ai-cyberattacks
+name: Gambit Security
+date: 2026-12
+order: 3
+clouds:
+- aws
+ai_assisted: true
+summary:
+  root_cause: Autonomous AI agent harnesses (Cairn, Claude Code) scavenging plaintext AWS root/IAM keys and sts:GetSessionToken creds from staging pages and .env files
+  escalation: Probed ec2-instance-connect:SendSSHPublicKey and ssm:StartSession to reach EC2 hosts, accessed internal Amazon RDS databases, and modified S3-backed CDN JS
+  impact: Automated multi-victim AWS compromise, RDS database access, and card-skimming JS injection into S3-backed CDNs
+initial_access:
+- leaked_credentials
+credential_type:
+- root
+- long_lived_iam_key
+- sts_session
+impact_categories:
+- data_exfiltration
+- financial_crypto_theft
+- credential_harvesting
+aws_services:
+- iam
+- sts
+- ec2
+- ssm
+- rds
+- s3
+- cloudfront
+cloudtrail_apis:
+- sts:GetSessionToken
+- ec2-instance-connect:SendSSHPublicKey
+- ssm:StartSession
+- s3:PutObject
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1098.004
+- T1021.007
+- T1530
+- T1565.001
+- T1657
+sources:
+- title: 'Gambit Security - AI Cyberattacks: Lessons From Hundreds of Investigations'
+  url: https://gambit.security/blog-posts/ai-cyberattacks-autonomous-agents
+  tier: 2
+  publisher: Gambit Security

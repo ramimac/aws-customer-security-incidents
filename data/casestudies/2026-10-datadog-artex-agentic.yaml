@@ -1,0 +1,36 @@
+id: 2026-10-datadog-artex-agentic
+name: Datadog
+date: 2026-10
+order: 5
+clouds:
+- aws
+ai_assisted: true
+summary:
+  root_cause: Compromised long-term IAM keys and public Amazon Cognito user pools (ARTEX agentic attacks)
+  escalation: Queried CloudWatch Logs (FilterLogEvents) for financial data and AKIA access keys; abused anonymous Cognito sign-ups
+  impact: Sensitive log data and AWS access keys harvested
+initial_access:
+- compromised_credentials
+- misconfiguration
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- data_exfiltration
+- credential_harvesting
+aws_services:
+- iam
+- cognito
+- cloudwatch
+cloudtrail_apis:
+- logs:FilterLogEvents
+- cognito-idp:SignUp
+mitre_attack:
+- T1078.004
+- T1136.003
+- T1654
+- T1552.001
+sources:
+- title: Datadog - ARTEX Agentic Attacks in AWS Environments
+  url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+  tier: 2
+  publisher: Datadog Security Labs

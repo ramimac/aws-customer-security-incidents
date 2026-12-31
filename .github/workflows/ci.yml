@@ -15,9 +15,11 @@ jobs:
           python-version: "3.12"
       - name: Install dev dependencies
         run: pip install -r requirements-dev.txt
-      - name: Check YAML schema and README sync
+      - name: Check YAML schemas and catalog sync
         run: python3 scripts/build.py --check
       - name: Validate markdown catalogs
         run: python3 scripts/validate.py
+      - name: Check explorer JavaScript syntax
+        run: node --check site/app.js
       - name: Run unit tests
         run: python3 -m unittest discover -s tests -v

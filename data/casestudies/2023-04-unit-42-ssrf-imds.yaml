@@ -1,0 +1,32 @@
+id: 2023-04-unit-42-ssrf-imds
+name: Unit 42
+date: 2023-04
+order: 3
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: SSRF via known CVE and IMDSv1
+  escalation: Backdoored IAM role
+  impact: Cryptojacking, outbound DDOS
+initial_access:
+- vulnerability_exploit
+- ssrf_imds
+credential_type:
+- imds_role
+impact_categories:
+- cryptojacking
+aws_services:
+- ec2
+- iam
+mitre_attack:
+- T1190
+- T1552.005
+- T1098.003
+- T1496.001
+- T1498
+sources:
+- title: From Misconfigured Firewall to Cryptojacking Botnet
+  url: https://www.paloaltonetworks.com/content/dam/pan/en_US/assets/pdf/reports/unit42-cloud-threat-report-volume7.pdf
+  tier: 2
+  publisher: Palo Alto Networks Unit 42

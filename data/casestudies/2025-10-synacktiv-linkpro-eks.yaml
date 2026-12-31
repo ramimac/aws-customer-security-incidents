@@ -1,0 +1,32 @@
+id: 2025-10-synacktiv-linkpro-eks
+name: Synacktiv
+date: 2025-10
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Jenkins vulnerability (CVE-2024-23897) with lateral movement into AWS EKS
+  escalation: Deployed kvlnt/vv container and Rust vGet utility fetching encrypted vShell payloads from S3, container escape, LinkPro Go eBPF rootkit
+  impact: Persistent rootkit compromise of AWS EKS nodes
+initial_access:
+- vulnerability_exploit
+impact_categories:
+- unknown
+aws_services:
+- eks
+- s3
+cloudtrail_apis:
+- s3:GetObject
+mitre_attack:
+- T1190
+- T1610
+- T1611
+- T1014
+cves:
+- CVE-2024-23897
+sources:
+- title: Synacktiv - LinkPro eBPF Rootkit Analysis
+  url: https://www.synacktiv.com/en/publications/linkpro-ebpf-rootkit-analysis
+  tier: 2
+  publisher: Synacktiv

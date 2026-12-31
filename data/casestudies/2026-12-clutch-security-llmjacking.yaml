@@ -1,0 +1,42 @@
+id: 2026-12-clutch-security-llmjacking
+name: Clutch Security
+date: 2026-12
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Exposed 8-year-old plaintext AWS IAM administrator access key
+  escalation: Automated sweep across IAM, EC2, S3, and Secrets Manager (GetSecretValue); created rogue IAM users with dedicated Bedrock API keys
+  impact: 8 million unauthorized Amazon Bedrock requests in ~30 hours
+initial_access:
+- leaked_credentials
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- llmjacking
+- credential_harvesting
+aws_services:
+- iam
+- ec2
+- s3
+- secretsmanager
+- bedrock
+cloudtrail_apis:
+- secretsmanager:GetSecretValue
+- iam:CreateUser
+- iam:CreateServiceSpecificCredential
+- bedrock:InvokeModel
+mitre_attack:
+- T1552.001
+- T1078.004
+- T1580
+- T1555.006
+- T1136.003
+- T1098.001
+- T1496.004
+sources:
+- title: Clutch Security - LLMjacking from the Bottom Up
+  url: https://www.clutch.security/blog/llmjacking-from-the-bottom-up
+  tier: 2
+  publisher: Clutch Security

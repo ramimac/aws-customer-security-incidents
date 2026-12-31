@@ -1,0 +1,27 @@
+id: 2026-06-aws-cirt-eks-pod-modification
+name: AWS CIRT
+date: 2026-06
+order: 3
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Compromised Kubernetes or AWS IAM credentials with Amazon EKS permissions
+  escalation: Modified running EKS pod/container specs in-place (injecting sidecars or altering workloads) to inherit existing network and IAM role privileges
+  impact: Stealthy container persistence and compute hijacking in customer AWS EKS clusters
+initial_access:
+- compromised_credentials
+impact_categories:
+- cryptojacking
+aws_services:
+- eks
+- iam
+mitre_attack:
+- T1078.004
+- T1610
+- T1496.001
+sources:
+- title: What the June 2026 Threat Technique Catalog Update Means for Your AWS Environment
+  url: https://aws.amazon.com/blogs/security/what-the-june-2026-threat-technique-catalog-update-means-for-your-aws-environment/
+  tier: 1
+  publisher: AWS Security Blog

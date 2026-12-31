@@ -1,0 +1,25 @@
+id: 2023-04-kroll-2
+name: 'Kroll #2'
+date: 2023-04
+order: 7
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Internal network compromised
+  escalation: Lateral movement into cloud, years of persistence
+  impact: Data Exfiltration
+initial_access:
+- compromised_credentials
+impact_categories:
+- data_exfiltration
+aws_services:
+- iam
+mitre_attack:
+- T1078.004
+- T1530
+sources:
+- title: 'Effective AWS Incident Response: Examples and Recommendations'
+  url: https://www.kroll.com/en/insights/publications/cyber/effective-aws-incident-response
+  tier: 2
+  publisher: Kroll

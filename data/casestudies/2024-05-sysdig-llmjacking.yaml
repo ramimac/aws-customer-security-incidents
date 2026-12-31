@@ -1,0 +1,34 @@
+id: 2024-05-sysdig-llmjacking
+name: Sysdig
+date: 2024-05
+order: 1
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: Exploited known vulnerable Laravel (CVE-2021-3129)
+  escalation: N/A
+  impact: LLMJacking
+initial_access:
+- vulnerability_exploit
+credential_type:
+- long_lived_iam_key
+impact_categories:
+- llmjacking
+aws_services:
+- bedrock
+- iam
+cloudtrail_apis:
+- bedrock:InvokeModel
+mitre_attack:
+- T1190
+- T1552.001
+- T1078.004
+- T1496.004
+cves:
+- CVE-2021-3129
+sources:
+- title: 'LLMjacking: Stolen Cloud Credentials Used in New AI Attack'
+  url: https://sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack/
+  tier: 2
+  publisher: Sysdig

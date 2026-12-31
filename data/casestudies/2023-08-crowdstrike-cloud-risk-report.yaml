@@ -1,0 +1,28 @@
+id: 2023-08-crowdstrike-cloud-risk-report
+name: CrowdStrike
+date: 2023-08
+order: 2
+clouds:
+- aws
+ai_assisted: false
+summary:
+  root_cause: web application exploit
+  escalation: attempts to query IMDS and connect laterally
+  impact: Unknown
+initial_access:
+- vulnerability_exploit
+credential_type:
+- imds_role
+impact_categories:
+- unknown
+aws_services:
+- ec2
+- iam
+mitre_attack:
+- T1190
+- T1552.005
+sources:
+- title: 2023 Cloud Risk Report
+  url: https://www.dlt.com/sites/default/files/resource-attachments/2023-09/TDSPS_Oct2023_WS_2023_Cloud_risk_report.pdf
+  tier: 2
+  publisher: CrowdStrike
