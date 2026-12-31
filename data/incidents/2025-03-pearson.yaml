@@ -28,7 +28,9 @@ sources:
   url: https://www.bleepingcomputer.com/news/security/education-giant-pearson-hit-by-cyberattack-exposing-customer-data/
   tier: 3
   publisher: BleepingComputer
+  archive_url: https://web.archive.org/web/20261224123009/https://www.bleepingcomputer.com/news/security/education-giant-pearson-hit-by-cyberattack-exposing-customer-data/
 - title: Pearson Cyber Security Incident Statement
   url: https://plc.pearson.com/en-GB/news-and-insights/news/cyber-security-incident
   tier: 1
   publisher: Pearson
+  archive_url: https://web.archive.org/web/20250509075849/https://plc.pearson.com/en-GB/news-and-insights/news/cyber-security-incident

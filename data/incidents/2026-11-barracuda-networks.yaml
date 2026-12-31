@@ -30,10 +30,12 @@ mitre_attack:
 - T1619
 sources:
 - title: 'Barracuda Blog: Forty-four hours - Anatomy of a machine-speed intrusion'
-  url: https://blog.barracuda.com/2026/11/11/forty-four-hours-anatomy-of-a-machine-speed-intrusion
+  url: https://blog.barracuda.com/2026/11/11/anatomy-of-a-machine-speed-intrusion
   tier: 1
   publisher: Barracuda Networks
+  archive_url: https://web.archive.org/web/20261219032517/https://blog.barracuda.com/2026/11/11/anatomy-of-a-machine-speed-intrusion
 - title: 'BleepingComputer: Barracuda links cloud breach to ARTEX AI-powered cyberattack'
   url: https://www.bleepingcomputer.com/news/security/barracuda-links-cloud-breach-to-artex-ai-powered-cyberattack/
   tier: 3
   publisher: BleepingComputer
+  archive_url: https://web.archive.org/web/20261218175317/https://www.bleepingcomputer.com/news/security/barracuda-links-cloud-breach-to-artex-ai-powered-cyberattack/

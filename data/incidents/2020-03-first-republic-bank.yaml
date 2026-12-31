@@ -32,6 +32,7 @@ sources:
   url: https://www.breaches.cloud/incidents/first-republic/
   tier: 2
   publisher: Breaches.cloud
+  archive_url: https://web.archive.org/web/20260514110847/https://www.breaches.cloud/incidents/first-republic/
 - title: DOJ Sentencing Press Release
   url: https://www.justice.gov/usao-ndca/pr/disgruntled-cloud-engineer-sentenced-two-years-prison-intentionally-damaging-his-former
   tier: 1

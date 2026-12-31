@@ -31,15 +31,19 @@ sources:
   url: https://www.acquia.com/blog/preliminary-incident-report-security-incident-november-2026
   tier: 1
   publisher: Acquia
+  archive_url: https://web.archive.org/web/20261222161947/https://www.acquia.com/blog/preliminary-incident-report-security-incident-november-2026
 - title: Status Incident
   url: https://status.acquia.com/incidents/289tg0v47fx0
   tier: 1
   publisher: Acquia
+  archive_url: https://web.archive.org/web/20261217062516/https://status.acquia.com/incidents/289tg0v47fx0
 - title: 'Customer Actions: November 2026 Security Incident'
   url: https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident
   tier: 1
   publisher: Acquia
+  archive_url: https://web.archive.org/web/20261205211424/https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident
 - title: Amazon Threat Intelligence on ARTEX AI Agent Campaigns
   url: https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
   tier: 1
   publisher: AWS
+  archive_url: https://web.archive.org/web/20261223175757/https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/

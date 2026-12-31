@@ -17,11 +17,12 @@ impact_categories:
 mitre_attack:
 - T1485
 sources:
-- title: The Register
-  url: https://www.theregister.com/2023/08/15/coffee_meets_bagel_hack/
+- title: Coffee Meets Bagel says recent outage caused by destructive cyberattack
+  url: https://www.bleepingcomputer.com/news/security/coffee-meets-bagel-says-recent-outage-caused-by-destructive-cyberattack/
   tier: 3
-  publisher: The Register
+  publisher: BleepingComputer
 - title: Washington AG Data Breach Notification
   url: https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA26672.pdf
   tier: 1
   publisher: Washington Attorney General
+  archive_url: https://web.archive.org/web/20260811225024/https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA26672.pdf

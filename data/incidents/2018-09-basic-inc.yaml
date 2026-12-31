@@ -1,7 +1,7 @@
 id: 2018-09-basic-inc
 name: Basic Inc. (株式会社ベーシック)
 date: 2018-09
-disclosed: '2018-12'
+disclosed: 2018-12
 order: 1
 clouds:
 - aws
@@ -26,6 +26,7 @@ mitre_attack:
 - T1496.001
 sources:
 - title: Security NEXT (JA)
-  url: https://www.security-next.com/102047
+  url: https://www.security-next.com/101237
   tier: 3
   publisher: Security NEXT
+  archive_url: https://web.archive.org/web/20260307204636/https://www.security-next.com/101237

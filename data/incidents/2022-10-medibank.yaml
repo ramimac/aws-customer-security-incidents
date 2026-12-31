@@ -29,23 +29,29 @@ sources:
   url: https://www.bleepingcomputer.com/news/security/medibank-now-says-hackers-accessed-all-its-customers-personal-data/
   tier: 3
   publisher: BleepingComputer
+  archive_url: https://web.archive.org/web/20241115032933/https://www.bleepingcomputer.com/news/security/medibank-now-says-hackers-accessed-all-its-customers-personal-data/
 - title: Amazon Redshift gets new default settings to prevent data breaches
   url: https://www.bleepingcomputer.com/news/security/amazon-redshift-gets-new-default-settings-to-prevent-data-breaches/
   tier: 3
   publisher: BleepingComputer
+  archive_url: https://web.archive.org/web/20260221185826/https://www.bleepingcomputer.com/news/security/amazon-redshift-gets-new-default-settings-to-prevent-data-breaches/
 - title: OAIC Federal Court Proceedings Against Medibank
   url: https://www.oaic.gov.au/__data/assets/pdf_file/0025/221974/Australian-Information-Commissioner-v-Medibank-Private-Limited-concise-statement.pdf
   tier: 1
   publisher: Office of the Australian Information Commissioner
+  archive_url: https://web.archive.org/web/20261222054728/https://www.oaic.gov.au/__data/assets/pdf_file/0025/221974/Australian-Information-Commissioner-v-Medibank-Private-Limited-concise-statement.pdf
 - title: APRA $250M Capital Adequacy Action on Medibank
   url: https://www.apra.gov.au/news-and-publications/apra-takes-action-against-medibank-private-relation-cyber-incident
   tier: 1
   publisher: Australian Prudential Regulation Authority
+  archive_url: https://web.archive.org/web/20260814152239/https://www.apra.gov.au/news-and-publications/apra-takes-action-against-medibank-private-relation-cyber-incident
 - title: OFAC Sanctions Designation of Aleksandr Ermakov
   url: https://home.treasury.gov/news/press-releases/jy2041
   tier: 1
   publisher: U.S. Department of the Treasury
+  archive_url: https://web.archive.org/web/20261223180109/https://home.treasury.gov/news/press-releases/jy2041
 - title: Medibank Cybercrime Event Update
   url: https://www.medibank.com.au/livebetter/newsroom/post/medibank-cybercrime-update1Dec
   tier: 1
   publisher: Medibank
+  archive_url: https://web.archive.org/web/20260711051106/https://www.medibank.com.au/livebetter/newsroom/post/medibank-cybercrime-update1Dec

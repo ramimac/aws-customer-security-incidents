@@ -27,7 +27,9 @@ sources:
   url: https://www.bleepingcomputer.com/news/security/kasperskys-stolen-amazon-ses-token-used-in-office-365-phishing/
   tier: 3
   publisher: BleepingComputer
+  archive_url: https://web.archive.org/web/20261113173337/https://www.bleepingcomputer.com/news/security/kasperskys-stolen-amazon-ses-token-used-in-office-365-phishing/
 - title: Kaspersky Official Security Advisory
   url: https://support.kaspersky.com/vulnerability/list-of-advisories/12430
   tier: 1
   publisher: Kaspersky
+  archive_url: https://web.archive.org/web/20261118011832/https://support.kaspersky.com/vulnerability/list-of-advisories/12430

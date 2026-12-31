@@ -16,14 +16,16 @@ impact_categories:
 - ransomware_extortion
 sources:
 - title: Security Update
-  url: https://blog.sonder.com/news/security-update/
+  url: https://web.archive.org/web/20260117132556/https://blog.sonder.com/news/security-update/
   tier: 1
   publisher: Sonder
 - title: Breach Notification
   url: https://dojmt.gov/wp-content/uploads/Consumer-Notification-Letter-816.pdf
   tier: 1
   publisher: Montana Department of Justice
+  archive_url: https://web.archive.org/web/20260214234340/https://dojmt.gov/wp-content/uploads/Consumer-Notification-Letter-816.pdf
 - title: Sonder Holdings Inc. SEC Form 8-K
   url: https://www.sec.gov/Archives/edgar/data/1819395/000181939522000161/exhibit991-cybersecurity8xk.htm
   tier: 1
   publisher: U.S. Securities and Exchange Commission
+  archive_url: https://web.archive.org/web/20250309015213/https://www.sec.gov/Archives/edgar/data/1819395/000181939522000161/exhibit991-cybersecurity8xk.htm

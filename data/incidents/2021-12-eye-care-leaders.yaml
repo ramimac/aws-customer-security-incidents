@@ -25,10 +25,12 @@ sources:
   url: https://dojmt.gov/wp-content/uploads/Augusta-University-Medical-Center-Consumer-Notification-Letter.pdf
   tier: 1
   publisher: Montana Department of Justice
+  archive_url: https://web.archive.org/web/20260516000318/https://dojmt.gov/wp-content/uploads/Augusta-University-Medical-Center-Consumer-Notification-Letter.pdf
 - title: Eye Care Leaders Breach Impact Tally
   url: https://www.hipaajournal.com/eye-care-leaders-impacts-millions-of-patients/
   tier: 3
   publisher: The HIPAA Journal
+  archive_url: https://web.archive.org/web/20230801203006/https://www.hipaajournal.com/eye-care-leaders-impacts-millions-of-patients/
 - title: Eye Care Leaders $4M+ Class Action Settlement
   url: https://topclassactions.com/lawsuit-settlements/closed-settlements/eye-care-leaders-ecl-data-breach-class-action-settlement/
   tier: 3

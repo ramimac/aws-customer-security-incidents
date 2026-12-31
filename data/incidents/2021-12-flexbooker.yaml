@@ -25,11 +25,14 @@ sources:
   url: https://therecord.media/booking-management-platform-flexbooker-leaks-3-7-million-user-records/
   tier: 3
   publisher: The Record
+  archive_url: https://web.archive.org/web/20260810193033/https://therecord.media/booking-management-platform-flexbooker-leaks-3-7-million-user-records
 - title: Imperva Analysis of FlexBooker AWS Breach
   url: https://www.imperva.com/blog/five-takeaways-from-flexbookers-data-breach/
   tier: 2
   publisher: Imperva
+  archive_url: https://web.archive.org/web/20260521112851/https://www.imperva.com/blog/five-takeaways-from-flexbookers-data-breach/
 - title: Bitdefender Coverage of FlexBooker Breach
   url: https://www.bitdefender.com/en-us/blog/hotforsecurity/over-3-7-million-accounts-compromised-in-flexbooker-data-breach
   tier: 2
   publisher: Bitdefender
+  archive_url: https://web.archive.org/web/20260811114413/https://www.bitdefender.com/en-us/blog/hotforsecurity/over-3-7-million-accounts-compromised-in-flexbooker-data-breach

@@ -26,10 +26,11 @@ mitre_attack:
 - T1496.001
 sources:
 - title: Hackers hijacked Amazon cloud accounts of major firms to mine bitcoin
-  url: https://www.businessinsider.com/hackers-hijacked-amazon-cloud-accounts-to-mine-bitcoin-2017-10
+  url: https://www.businessinsider.com/hackers-broke-into-amazon-cloud-to-mine-bitcoin-2017-10
   tier: 3
   publisher: Business Insider
-- title: Unprotected Kubernetes consoles expose firms to cryptojacking
-  url: https://www.computerweekly.com/news/252434691/Unprotected-Kubernetes-consoles-expose-firms-to-cryptojacking
+  archive_url: https://web.archive.org/web/20250720113313/https://www.businessinsider.com/hackers-broke-into-amazon-cloud-to-mine-bitcoin-2017-10
+- title: TechTarget - Enterprises Wear Large Targets in Cloud Cryptomining Hacks
+  url: https://www.techtarget.com/news/Enterprises-wear-large-targets-in-cloud-cryptomining-hacks/868677/
   tier: 3
-  publisher: Computer Weekly
+  publisher: TechTarget

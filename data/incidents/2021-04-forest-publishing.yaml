@@ -25,6 +25,7 @@ mitre_attack:
 - T1485
 sources:
 - title: Security NEXT (JA)
-  url: https://www.security-next.com/128380
+  url: https://www.security-next.com/128026
   tier: 3
   publisher: Security NEXT
+  archive_url: https://web.archive.org/web/20260817195846/https://www.security-next.com/128026

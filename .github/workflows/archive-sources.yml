@@ -1,0 +1,100 @@
+name: Archive Catalog Sources
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/incidents/*.yaml"
+      - "data/casestudies/*.yaml"
+  schedule:
+    - cron: "0 10 15 * *"
+  workflow_dispatch:
+    inputs:
+      max_urls:
+        description: "Maximum unique unarchived URLs to process"
+        required: false
+        default: "40"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: archive-sources
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    if: "!startsWith(github.event.head_commit.message, 'chore: backfill Wayback archive URLs')"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dev dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Backfill Wayback archive URLs
+        id: archive
+        run: |
+          MAX_URLS="${{ inputs.max_urls || '40' }}"
+          if [ "${{ github.event_name }}" = "push" ] && [ -n "${{ github.event.before }}" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            CHANGED=$(git diff --name-only --diff-filter=AM "${{ github.event.before }}" "${{ github.sha }}" -- 'data/incidents/*.yaml' 'data/casestudies/*.yaml')
+            if [ -n "$CHANGED" ]; then
+              # shellcheck disable=SC2086
+              python3 scripts/sync_archives.py --save --max-urls "$MAX_URLS" --files $CHANGED
+            fi
+          else
+            python3 scripts/sync_archives.py --save --max-urls "$MAX_URLS"
+          fi
+
+          if git diff --quiet data/incidents/ data/casestudies/; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate catalogs and run tests
+        if: steps.archive.outputs.changed == 'true'
+        run: |
+          python3 scripts/build.py --check
+          python3 scripts/validate.py
+          python3 -m unittest discover -s tests -v
+
+      - name: Commit and open or update PR
+        if: steps.archive.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="chore/archive-sources"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add data/incidents/ data/casestudies/
+          git commit -m "chore: backfill Wayback archive URLs"
+          git push --force origin "$BRANCH"
+
+          PR_BODY=$(cat <<'EOF'
+          Automated Wayback Machine `sources[].archive_url` backfill via `scripts/sync_archives.py`.
+
+          Validated with `python3 scripts/build.py --check`, `python3 scripts/validate.py`, and `python3 -m unittest discover -s tests -v`.
+          EOF
+          )
+
+          EXISTING_PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" \
+              --title "chore: backfill Wayback archive URLs" \
+              --body "$PR_BODY"
+          else
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore: backfill Wayback archive URLs" \
+              --body "$PR_BODY"
+          fi

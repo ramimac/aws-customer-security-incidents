@@ -141,6 +141,9 @@ When adding or updating entries in `data/incidents/*.yaml` or `data/casestudies/
 4. **CloudTrail APIs & TrailDiscover validation**:
    - Format `cloudtrail_apis` as `<service>:<Action>` (e.g., `sts:GetCallerIdentity`, `iam:CreateAccessKey`, `s3:GetObject`).
    - All `cloudtrail_apis` values are validated offline against `data/schema/traildiscover_events.json`. If a confirmed CloudTrail API is missing from the local index, refresh it via `.venv/bin/python scripts/sync_traildiscover.py` (or `python3 scripts/sync_traildiscover.py`).
+5. **Wayback Machine archiving (`sources[].archive_url`)**:
+   - Optionally populate `sources[].archive_url` on new YAML files locally via `.venv/bin/python scripts/sync_archives.py --save --files data/incidents/<id>.yaml`.
+   - Any new or updated YAML pushed to `main` also triggers `.github/workflows/archive-sources.yml` automatically to capture and PR verified Wayback Machine snapshots.
 
 - **Date format (other markdown tables)**:
   - `KEYLEAKS.md`, `DISCLOSURE.md`: `YYYY, Month` with full month name (e.g., `2026, October`). Use the publication/disclosure date (or incident date when explicitly stated).

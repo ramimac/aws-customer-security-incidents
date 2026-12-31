@@ -28,6 +28,6 @@ mitre_attack:
 - T1496.004
 sources:
 - title: Detecting AI resource-hijacking with Composite Alerts
-  url: https://www.lacework.com/blog/detecting-ai-resource-hijacking-with-composite-alerts
+  url: https://web.archive.org/web/20250208202053/https://www.lacework.com/blog/detecting-ai-resource-hijacking-with-composite-alerts
   tier: 2
   publisher: Lacework

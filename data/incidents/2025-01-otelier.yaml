@@ -30,7 +30,9 @@ sources:
   url: https://www.bleepingcomputer.com/news/security/otelier-data-breach-exposes-info-hotel-reservations-of-millions/
   tier: 3
   publisher: BleepingComputer
+  archive_url: https://web.archive.org/web/20261207102217/https://www.bleepingcomputer.com/news/security/otelier-data-breach-exposes-info-hotel-reservations-of-millions/
 - title: 'Have I Been Pwned Breach Entry: Otelier'
   url: https://haveibeenpwned.com/PwnedWebsites#Otelier
   tier: 2
   publisher: Have I Been Pwned
+  archive_url: https://web.archive.org/web/20261231174151/https://haveibeenpwned.com/PwnedWebsites

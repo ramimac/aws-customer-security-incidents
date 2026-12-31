@@ -22,6 +22,7 @@ mitre_attack:
 - T1530
 sources:
 - title: Security NEXT (JA)
-  url: https://www.security-next.com/114972
+  url: https://www.security-next.com/113844
   tier: 3
   publisher: Security NEXT
+  archive_url: https://web.archive.org/web/20260412053445/https://www.security-next.com/113844

@@ -27,19 +27,24 @@ sources:
   url: https://www.bankinfosecurity.com/blogs/mobikwik-data-breach-denial-be-nimble-but-so-quick-p-3010
   tier: 3
   publisher: BankInfoSecurity
+  archive_url: https://web.archive.org/web/20240622015946/https://www.bankinfosecurity.com/blogs/mobikwik-data-breach-denial-be-nimble-but-so-quick-p-3010
 - title: TechCrunch
   url: https://techcrunch.com/2021/03/30/mobikwik-investigating-data-breach-after-100m-user-records-found-online/
   tier: 3
   publisher: TechCrunch
+  archive_url: https://web.archive.org/web/20260518082702/https://techcrunch.com/2021/03/30/mobikwik-investigating-data-breach-after-100m-user-records-found-online/
 - title: One MobiKwik Systems Limited SEBI DRHP Filing
   url: https://www.sebi.gov.in/filings/public-issues/jan-2024/one-mobikwik-systems-limited_80450.html
   tier: 1
   publisher: SEBI (One MobiKwik Systems Limited)
+  archive_url: https://web.archive.org/web/20260217161840/https://www.sebi.gov.in/filings/public-issues/jan-2024/one-mobikwik-systems-limited_80450.html
 - title: Mint Report on MobiKwik DRHP Forensic Audit Disclosure
   url: https://www.livemint.com/companies/news/forensic-audit-didn-t-reveal-any-unauthorized-access-to-customer-data-mobikwik-11626105814343.html
   tier: 3
   publisher: Mint
+  archive_url: https://web.archive.org/web/20241108155403/https://www.livemint.com/companies/news/forensic-audit-didn-t-reveal-any-unauthorized-access-to-customer-data-mobikwik-11626105814343.html
 - title: Economic Times Report on RBI-Mandated Forensic Audit
   url: https://timesofindia.indiatimes.com/business/india-business/rbi-orders-mobikwik-to-probe-alleged-data-leak-report/articleshow/81858618.cms
   tier: 3
   publisher: The Economic Times
+  archive_url: https://web.archive.org/web/20250319205526/https://timesofindia.indiatimes.com/business/india-business/rbi-orders-mobikwik-to-probe-alleged-data-leak-report/articleshow/81858618.cms

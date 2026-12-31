@@ -1,7 +1,7 @@
 id: 2022-11-goto-logmein
 name: GoTo (LogMeIn)
 date: 2022-11
-disclosed: '2023-01'
+disclosed: 2023-01
 order: 3
 clouds:
 - aws
@@ -28,7 +28,9 @@ sources:
   url: https://www.goto.com/blog/our-response-to-a-recent-security-incident
   tier: 1
   publisher: GoTo
-- title: "BleepingComputer: GoTo says hackers stole customers' backups and encryption key"
+  archive_url: https://web.archive.org/web/20260606073933/https://www.goto.com/blog/our-response-to-a-recent-security-incident
+- title: 'BleepingComputer: GoTo says hackers stole customers'' backups and encryption key'
   url: https://www.bleepingcomputer.com/news/security/goto-says-hackers-stole-customers-backups-and-encryption-key/
   tier: 3
   publisher: BleepingComputer
+  archive_url: https://web.archive.org/web/20261006101214/https://www.bleepingcomputer.com/news/security/goto-says-hackers-stole-customers-backups-and-encryption-key/

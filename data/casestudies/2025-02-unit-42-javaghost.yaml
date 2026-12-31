@@ -44,7 +44,9 @@ sources:
   url: https://unit42.paloaltonetworks.com/javaghost-cloud-phishing/
   tier: 2
   publisher: Palo Alto Networks Unit 42
+  archive_url: https://web.archive.org/web/20261124075533/https://unit42.paloaltonetworks.com/javaghost-cloud-phishing/
 - title: Wiz Threat DB - JavaGhost
   url: https://threats.wiz.io/all-incidents/javaghost-ses-abuse
   tier: 2
   publisher: Wiz Threat Database
+  archive_url: https://web.archive.org/web/20260614004702/https://threats.wiz.io/all-incidents/javaghost-ses-abuse

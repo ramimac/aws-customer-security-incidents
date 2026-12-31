@@ -42,23 +42,29 @@ sources:
   url: https://blog.lastpass.com/2022/12/notice-of-recent-security-incident/
   tier: 1
   publisher: LastPass
+  archive_url: https://web.archive.org/web/20240308023301/https://blog.lastpass.com/2022/12/notice-of-recent-security-incident/
 - title: Incident 2 – Additional details of the attack
   url: https://support.lastpass.com/help/incident-2-additional-details-of-the-attack
   tier: 1
   publisher: LastPass
+  archive_url: https://web.archive.org/web/20261208101042/https://support.lastpass.com/help/incident-2-additional-details-of-the-attack
 - title: 'Breaking the Vault: A Case Study of the 2022 LastPass Data Breach'
   url: https://arxiv.org/pdf/2502.04287
   tier: 2
   publisher: arXiv
+  archive_url: https://web.archive.org/web/20260715112013/https://arxiv.org/pdf/2502.04287
 - title: ICO Fines LastPass £1.2M Over 2022 Breach
   url: https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2025/12/password-manager-provider-fined/
   tier: 1
   publisher: UK Information Commissioner's Office
+  archive_url: https://web.archive.org/web/20261202064307/https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2025/12/password-manager-provider-fined/
 - title: ICO Enforcement Notice for LastPass UK Ltd
   url: https://ico.org.uk/action-weve-taken/enforcement/2025/11/lastpass-uk-ltd/
   tier: 1
   publisher: UK Information Commissioner's Office
+  archive_url: https://web.archive.org/web/20261004022403/https://ico.org.uk/action-weve-taken/enforcement/2025/11/lastpass-uk-ltd/
 - title: Official LastPass U.S. Class Action Settlement
   url: https://www.lastpasssettlement.com/
   tier: 1
   publisher: LastPass Settlement Administrator
+  archive_url: https://web.archive.org/web/20260718111212/https://www.lastpasssettlement.com/

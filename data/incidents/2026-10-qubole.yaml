@@ -43,7 +43,9 @@ sources:
   url: https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild
   tier: 2
   publisher: Wiz Research
+  archive_url: https://web.archive.org/web/20261115130422/https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild
 - title: Inside the Qubole Supply Chain Attack
   url: https://sentra.io/blog/breaches/inside-the-qubole-supply-chain-attack
   tier: 2
   publisher: Sentra
+  archive_url: https://web.archive.org/web/20261115200234/https://sentra.io/blog/breaches/inside-the-qubole-supply-chain-attack

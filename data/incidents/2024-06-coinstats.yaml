@@ -28,7 +28,9 @@ sources:
   url: https://coinstats.app/blog/security-incident-report/
   tier: 1
   publisher: CoinStats
+  archive_url: https://web.archive.org/web/20260829234158/https://coinstats.app/blog/security-incident-report/
 - title: lazarus.day CoinStats Incident Profile
   url: https://lazarus.day/incidents/coinstats/
   tier: 2
   publisher: lazarus.day
+  archive_url: https://web.archive.org/web/20241111132848/https://lazarus.day/incidents/coinstats

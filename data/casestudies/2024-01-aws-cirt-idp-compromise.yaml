@@ -27,7 +27,7 @@ mitre_attack:
 - T1550.001
 - T1530
 sources:
-- title: How to investigate and respond to compromised third-party identity provider keys
-  url: https://aws.amazon.com/blogs/security/how-to-investigate-and-respond-to-compromised-third-party-identity-provider-keys/
+- title: 'Unauthorized tactic spotlight: Initial access through a third-party identity provider'
+  url: https://aws.amazon.com/blogs/security/unauthorized-tactic-spotlight-initial-access-through-a-third-party-identity-provider/
   tier: 1
   publisher: AWS Security Blog

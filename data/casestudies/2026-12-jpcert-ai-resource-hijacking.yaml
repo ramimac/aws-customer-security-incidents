@@ -31,7 +31,9 @@ sources:
   url: https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html
   tier: 1
   publisher: JPCERT/CC
+  archive_url: https://web.archive.org/web/20261220011152/https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html
 - title: Midterm Report on AOF Attacks
   url: https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html
   tier: 1
   publisher: JPCERT/CC
+  archive_url: https://web.archive.org/web/20261224124628/https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html

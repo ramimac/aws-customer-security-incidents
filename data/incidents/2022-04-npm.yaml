@@ -35,11 +35,14 @@ sources:
   url: https://github.blog/2022-05-26-npm-security-update-oauth-tokens/
   tier: 1
   publisher: GitHub
+  archive_url: https://web.archive.org/web/20240716132401/https://github.blog/2022-05-26-npm-security-update-oauth-tokens/
 - title: GitHub Security Alert on Stolen OAuth Tokens
   url: https://blog.github.com/news-insights/company-news/security-alert-stolen-oauth-user-tokens/
   tier: 1
   publisher: GitHub
+  archive_url: https://web.archive.org/web/20261202034721/https://blog.github.com/news-insights/company-news/security-alert-stolen-oauth-user-tokens/
 - title: Heroku Security Incident Review
   url: https://www.heroku.com/blog/april-2022-incident-review/
   tier: 1
   publisher: Heroku
+  archive_url: https://web.archive.org/web/20261102123226/https://www.heroku.com/blog/april-2022-incident-review/

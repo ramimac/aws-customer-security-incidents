@@ -33,19 +33,24 @@ sources:
   url: https://cloudsecurityalliance.org/blog/2019/08/09/a-technical-analysis-of-the-capital-one-cloud-misconfiguration-breach
   tier: 2
   publisher: Cloud Security Alliance
+  archive_url: https://web.archive.org/web/20260904134943/https://cloudsecurityalliance.org/blog/2019/08/09/a-technical-analysis-of-the-capital-one-cloud-misconfiguration-breach/
 - title: Capital One 2019 Cyber Incident Disclosure
   url: https://www.capitalone.com/digital/facts2019/
   tier: 1
   publisher: Capital One
+  archive_url: https://web.archive.org/web/20261216102253/https://www.capitalone.com/digital/facts2019/
 - title: DOJ Sentencing Press Release
   url: https://www.justice.gov/usao-wdwa/pr/former-hacker-sentenced-stealing-computer-power-mine-cryptocurrency-and-stealing
   tier: 1
   publisher: U.S. Department of Justice
+  archive_url: https://web.archive.org/web/20261123082926/https://www.justice.gov/usao-wdwa/pr/former-hacker-sentenced-stealing-computer-power-mine-cryptocurrency-and-stealing
 - title: OCC $80 Million Civil Money Penalty Press Release
   url: https://www.occ.gov/news-issuances/news-releases/2020/nr-occ-2020-101.html
   tier: 1
   publisher: Office of the Comptroller of the Currency
+  archive_url: https://web.archive.org/web/20261222012704/https://www.occ.gov/news-issuances/news-releases/2020/nr-occ-2020-101.html
 - title: Federal Reserve Consent Order Press Release
   url: https://www.federalreserve.gov/newsevents/pressreleases/enforcement20200806a.htm
   tier: 1
   publisher: Federal Reserve Board
+  archive_url: https://web.archive.org/web/20260119032334/https://www.federalreserve.gov/newsevents/pressreleases/enforcement20200806a.htm

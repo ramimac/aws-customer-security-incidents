@@ -20,7 +20,9 @@ sources:
   url: https://www.teqtivity.com/breach-notification-statement
   tier: 1
   publisher: Teqtivity
+  archive_url: https://web.archive.org/web/20260906072919/https://teqtivity.com/breach-notification-statement/
 - title: Uber suffers new data breach after attack on vendor, info leaked online
   url: https://www.bleepingcomputer.com/news/security/uber-suffers-new-data-breach-after-attack-on-vendor-info-leaked-online/
   tier: 3
   publisher: BleepingComputer
+  archive_url: https://web.archive.org/web/20261112103213/https://www.bleepingcomputer.com/news/security/uber-suffers-new-data-breach-after-attack-on-vendor-info-leaked-online/

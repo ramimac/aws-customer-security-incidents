@@ -24,6 +24,6 @@ mitre_attack:
 - T1078.004
 sources:
 - title: Exchange rate service’s customer details hacked via AWS
-  url: https://nakedsecurity.sophos.com/2020/03/20/exchange-rate-services-customer-details-hacked-via-aws/
+  url: https://web.archive.org/web/20230922172438/https://nakedsecurity.sophos.com/2020/03/20/exchange-rate-services-customer-details-hacked-via-aws/
   tier: 3
   publisher: Sophos Naked Security

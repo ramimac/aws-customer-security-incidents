@@ -24,6 +24,7 @@ sources:
   url: https://www.securityweek.com/300000-people-impacted-by-eurail-data-breach/
   tier: 3
   publisher: SecurityWeek
+  archive_url: https://web.archive.org/web/20260514054950/https://www.securityweek.com/300000-people-impacted-by-eurail-data-breach/
 - title: Cybernews
   url: https://cybernews.com/security/eurail-data-breach-passenger-data-sale/
   tier: 3

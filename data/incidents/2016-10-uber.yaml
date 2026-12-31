@@ -36,14 +36,17 @@ sources:
   url: https://magoo.medium.com/a-blameless-post-mortem-of-usa-v-joseph-sullivan-a137162f7fc9
   tier: 2
   publisher: Ryan McGeehan (Medium)
+  archive_url: https://web.archive.org/web/20221211233921/https://magoo.medium.com/a-blameless-post-mortem-of-usa-v-joseph-sullivan-a137162f7fc9
 - title: 'DOJ Press Release: Hackers Plead Guilty to Extortion Conspiracy'
   url: https://www.justice.gov/usao-ndca/pr/florida-man-and-canadian-national-plead-guilty-hackingextortion-conspiracy
   tier: 1
   publisher: U.S. Department of Justice
+  archive_url: https://web.archive.org/web/20261212044636/https://www.justice.gov/usao-ndca/pr/florida-man-and-canadian-national-plead-guilty-hackingextortion-conspiracy
 - title: 'DOJ Press Release: Former Uber CSO Convicted'
   url: https://www.justice.gov/usao-ndca/pr/former-chief-security-officer-uber-convicted-federal-charges-covering-data-breach
   tier: 1
   publisher: U.S. Department of Justice
+  archive_url: https://web.archive.org/web/20261212044558/https://www.justice.gov/usao-ndca/pr/former-chief-security-officer-uber-convicted-federal-charges-covering-data-breach
 - title: 'DOJ Press Release: Former Uber CSO Sentenced'
   url: https://www.justice.gov/usao-ndca/pr/former-chief-security-officer-uber-sentenced-three-years-probation-covering-data-breach
   tier: 1
@@ -52,3 +55,4 @@ sources:
   url: https://ag.ny.gov/press-release/2018/ag-underwood-announces-record-148-million-settlement-uber-over-2016-data-breach
   tier: 1
   publisher: New York Attorney General
+  archive_url: https://web.archive.org/web/20261013122547/https://ag.ny.gov/press-release/2018/ag-underwood-announces-record-148-million-settlement-uber-over-2016-data-breach

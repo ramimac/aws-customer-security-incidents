@@ -19,7 +19,7 @@ mitre_attack:
 - T1078.004
 - T1530
 sources:
-- title: Gain Servicing Notice of Data Incident
-  url: https://gainservicing.com/notice-of-data-incident/
-  tier: 1
-  publisher: Gain Servicing
+- title: Claim Depot - Gain Servicing Data Breach Notice Summary
+  url: https://www.claimdepot.com/data-breach/gain-servicing-2026-12
+  tier: 3
+  publisher: Claim Depot

@@ -28,7 +28,9 @@ sources:
   url: https://www.beaconcrm.org/incident
   tier: 1
   publisher: Beacon
+  archive_url: https://web.archive.org/web/20260904030128/https://www.beaconcrm.org/incident
 - title: Beacon Final Incident Report
   url: https://www.beaconcrm.org/incident-report
   tier: 1
   publisher: Beacon
+  archive_url: https://web.archive.org/web/20261218023822/https://www.beaconcrm.org/incident-report

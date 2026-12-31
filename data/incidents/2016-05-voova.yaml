@@ -1,7 +1,7 @@
 id: 2016-05-voova
 name: Voova
 date: 2016-05
-disclosed: '2019-03'
+disclosed: 2019-03
 order: 1
 clouds:
 - aws
@@ -26,6 +26,6 @@ mitre_attack:
 - T1485
 sources:
 - title: Sacked IT guy annihilates 23 of his ex-employer’s AWS servers
-  url: https://nakedsecurity.sophos.com/2019/03/22/sacked-it-guy-annihilates-23-of-his-ex-employers-aws-servers/
+  url: https://web.archive.org/web/20230609084259/https://nakedsecurity.sophos.com/2019/03/22/sacked-it-guy-annihilates-23-of-his-ex-employers-aws-servers/
   tier: 3
   publisher: Sophos Naked Security

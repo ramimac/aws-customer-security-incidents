@@ -34,15 +34,19 @@ sources:
   url: https://trust.salesloft.com/
   tier: 1
   publisher: Salesloft
+  archive_url: https://web.archive.org/web/20261213010003/https://trust.salesloft.com/
 - title: FBI FLASH-20250912-001 Advisory
   url: https://www.ic3.gov/CSA/2025/250912.pdf
   tier: 1
   publisher: FBI IC3
+  archive_url: https://web.archive.org/web/20261214225437/https://www.ic3.gov/CSA/2025/250912.pdf
 - title: Salesloft Drift Security Notification
   url: https://trust.salesloft.com/?uid=Drift%2FSalesforce+Security+Notification
   tier: 1
   publisher: Salesloft
+  archive_url: https://web.archive.org/web/20261208145726/https://trust.salesloft.com/?uid=Drift%2FSalesforce+Security+Notification
 - title: GTIG Salesloft Drift Compromise Advisory
   url: https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift
   tier: 2
   publisher: Google Threat Intelligence Group
+  archive_url: https://web.archive.org/web/20261218154048/https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift

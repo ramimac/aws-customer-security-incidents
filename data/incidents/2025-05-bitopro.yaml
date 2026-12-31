@@ -28,11 +28,14 @@ sources:
   url: https://www.bleepingcomputer.com/news/security/bitopro-exchange-links-lazarus-hackers-to-11-million-crypto-heist/
   tier: 3
   publisher: BleepingComputer
+  archive_url: https://web.archive.org/web/20261021221143/https://www.bleepingcomputer.com/news/security/bitopro-exchange-links-lazarus-hackers-to-11-million-crypto-heist/
 - title: lazarus.day
   url: https://lazarus.day/incidents/bitopro/
   tier: 2
   publisher: lazarus.day
+  archive_url: https://web.archive.org/web/20260416142435/https://lazarus.day/incidents/bitopro
 - title: BitoPro Security Incident Progress Update
   url: https://www.bitopro.com/ns/en-US/announcements/1226
   tier: 1
   publisher: BitoPro
+  archive_url: https://web.archive.org/web/20260720143750/https://www.bitopro.com/ns/en-US/announcements/1226

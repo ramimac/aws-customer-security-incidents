@@ -30,7 +30,9 @@ sources:
   url: https://isc.sans.edu/diary/32880
   tier: 2
   publisher: SANS ISC
+  archive_url: https://web.archive.org/web/20260713162340/https://isc.sans.edu/diary/32880
 - title: FBI IC3 Advisory on TeamPCP Supply Chain Campaign
   url: https://www.ic3.gov/CSA/2026/260702.pdf
   tier: 1
   publisher: FBI IC3
+  archive_url: https://web.archive.org/web/20261218200233/https://www.ic3.gov/CSA/2026/260702.pdf

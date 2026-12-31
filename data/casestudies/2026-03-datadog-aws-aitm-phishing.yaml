@@ -29,7 +29,9 @@ sources:
   url: https://securitylabs.datadoghq.com/articles/behind-the-console-aws-aitm-phishing-campaign/
   tier: 2
   publisher: Datadog Security Labs
+  archive_url: https://web.archive.org/web/20261025183307/https://securitylabs.datadoghq.com/articles/behind-the-console-aws-aitm-phishing-campaign/
 - title: 'Part 2: Phishing Kit and Beyond'
   url: https://securitylabs.datadoghq.com/articles/behind-the-console-aws-aitm-phishing-kit-and-beyond/
   tier: 2
   publisher: Datadog Security Labs
+  archive_url: https://web.archive.org/web/20261108135419/https://securitylabs.datadoghq.com/articles/behind-the-console-aws-aitm-phishing-kit-and-beyond/

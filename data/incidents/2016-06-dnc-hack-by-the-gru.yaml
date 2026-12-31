@@ -32,11 +32,14 @@ sources:
   url: https://www.politico.com/f/?id=00000168-6161-de11-af7d-ef7327ea0000
   tier: 1
   publisher: Democratic National Committee (via Politico)
+  archive_url: https://web.archive.org/web/20231130220344/https://www.politico.com/f/?id=00000168-6161-de11-af7d-ef7327ea0000
 - title: 'DOJ Press Release: Grand Jury Indicts 12 Russian Intelligence Officers'
   url: https://www.justice.gov/archives/opa/pr/grand-jury-indicts-12-russian-intelligence-officers-hacking-offenses-related-2016-election
   tier: 1
   publisher: U.S. Department of Justice
+  archive_url: https://web.archive.org/web/20261218115738/https://www.justice.gov/archives/opa/pr/grand-jury-indicts-12-russian-intelligence-officers-hacking-offenses-related-2016-election
 - title: 'Bears in the Midst: Intrusion into the Democratic National Committee'
   url: https://www.crowdstrike.com/en-us/blog/bears-midst-intrusion-democratic-national-committee/
   tier: 2
   publisher: CrowdStrike
+  archive_url: https://web.archive.org/web/20261219195630/https://www.crowdstrike.com/en-us/blog/bears-midst-intrusion-democratic-national-committee/

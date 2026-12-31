@@ -23,7 +23,8 @@ mitre_attack:
 actors:
 - lapsus
 sources:
-- title: "The Record: Lapsus$ hits Portugal's largest TV channel"
+- title: 'The Record: Lapsus$ hits Portugal''s largest TV channel'
   url: https://therecord.media/lapsus-ransomware-gang-hits-sic-portugals-largest-tv-channel
   tier: 3
   publisher: The Record
+  archive_url: https://web.archive.org/web/20260909122846/https://therecord.media/lapsus-ransomware-gang-hits-sic-portugals-largest-tv-channel

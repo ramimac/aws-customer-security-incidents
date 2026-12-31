@@ -30,6 +30,7 @@ sources:
   url: https://www.news1.kr/it-science/security-hacking/6190664
   tier: 3
   publisher: News1
+  archive_url: https://web.archive.org/web/20260720132300/https://www.news1.kr/it-science/security-hacking/6190664
 - title: PIPC Investigation Launch Notice
   url: https://pipc.go.kr/eng/user/ltn/new/noticeDetail.do?bbsId=BBSMSTR_000000000001&nttId=3071
   tier: 1

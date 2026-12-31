@@ -263,7 +263,13 @@
     }
 
     const srcList = (item.sources || [])
-      .map((s) => `<li><a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title)}</a>${s.tier ? ` (Tier ${s.tier})` : ""}</li>`)
+      .map((s) => {
+        const tier = s.tier ? ` (Tier ${s.tier})` : "";
+        const arch = s.archive_url
+          ? ` [<a href="${escapeHtml(s.archive_url)}" target="_blank" rel="noopener noreferrer">archive</a>]`
+          : "";
+        return `<li><a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title)}</a>${tier}${arch}</li>`;
+      })
       .join("");
     rows.push(`<dt>Sources</dt><dd><ul>${srcList}</ul></dd>`);
 

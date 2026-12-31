@@ -29,7 +29,9 @@ sources:
   url: https://easydns.com/blog/2026/11/27/easydns-data-breach/
   tier: 1
   publisher: easyDNS
+  archive_url: https://web.archive.org/web/20261207155707/https://easydns.com/blog/2026/11/27/easydns-data-breach/
 - title: easyDNS Urgent AWS Key Rotation Alert
   url: https://easydns.com/blog/2026/11/26/urgent-rotate-aws-keys-stored-in-easydns-cp-immediately/
   tier: 1
   publisher: easyDNS
+  archive_url: https://web.archive.org/web/20261207155512/https://easydns.com/blog/2026/11/26/urgent-rotate-aws-keys-stored-in-easydns-cp-immediately/

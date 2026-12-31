@@ -34,15 +34,19 @@ sources:
   url: https://www.sygnia.co/case-study/bybit-heist-case-study/
   tier: 2
   publisher: Sygnia
+  archive_url: https://web.archive.org/web/20260902125712/https://www.sygnia.co/case-study/bybit-heist-case-study/
 - title: lazarus.day
   url: https://lazarus.day/incidents/bybit/
   tier: 2
   publisher: lazarus.day
+  archive_url: https://web.archive.org/web/20261010220302/https://lazarus.day/incidents/bybit/
 - title: FBI Public Service Announcement I-022625-PSA
   url: https://www.ic3.gov/PSA/2025/PSA250226
   tier: 1
   publisher: FBI
+  archive_url: https://web.archive.org/web/20261209231421/https://www.ic3.gov/psa/2025/psa250226
 - title: Safe Ecosystem Foundation Statement on Bybit Incident
   url: https://safefoundation.org/blog/safe-ecosystem-foundation-statement
   tier: 1
   publisher: Safe Ecosystem Foundation
+  archive_url: https://web.archive.org/web/20261208122950/https://safefoundation.org/blog/safe-ecosystem-foundation-statement

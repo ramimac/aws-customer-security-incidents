@@ -21,11 +21,14 @@ sources:
   url: https://www.justice.gov/usao-mn/pr/minnesota-man-pleads-guilty-cryptojacking-scheme
   tier: 1
   publisher: U.S. Department of Justice
+  archive_url: https://web.archive.org/web/20260525043921/https://www.justice.gov/usao-mn/pr/minnesota-man-pleads-guilty-cryptojacking-scheme
 - title: DOJ Indictment
   url: https://www.justice.gov/usao-mn/pr/northern-minnesota-man-indicted-cryptojacking-scheme
   tier: 1
   publisher: U.S. Department of Justice
+  archive_url: https://web.archive.org/web/20260814221553/https://www.justice.gov/usao-mn/pr/northern-minnesota-man-indicted-cryptojacking-scheme
 - title: Decrypt Sentencing Coverage
   url: https://decrypt.co/345323/man-earns-5-8k-in-ethereum-gets-three-years-probation
   tier: 3
   publisher: Decrypt
+  archive_url: https://web.archive.org/web/20260807222939/https://decrypt.co/345323/man-earns-5-8k-in-ethereum-gets-three-years-probation

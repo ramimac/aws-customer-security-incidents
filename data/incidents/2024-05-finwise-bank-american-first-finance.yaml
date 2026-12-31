@@ -25,11 +25,14 @@ sources:
   url: https://www.bleepingcomputer.com/news/security/finwise-insider-breach-impacts-689k-american-first-finance-customers/
   tier: 3
   publisher: BleepingComputer
+  archive_url: https://web.archive.org/web/20260910040740/https://www.bleepingcomputer.com/news/security/finwise-insider-breach-impacts-689k-american-first-finance-customers/
 - title: The Register
   url: https://www.theregister.com/2025/09/15/finwise_insider_data_breach/
   tier: 3
   publisher: The Register
+  archive_url: https://web.archive.org/web/20260326230643/https://www.theregister.com/2025/09/15/finwise_insider_data_breach/
 - title: Official Class Action Settlement Portal (Minter v. FinWise Bank)
   url: https://www.finwisedatasettlement.com
   tier: 1
   publisher: FinWise Data Settlement
+  archive_url: https://web.archive.org/web/20261004102249/https://finwisedatasettlement.com/

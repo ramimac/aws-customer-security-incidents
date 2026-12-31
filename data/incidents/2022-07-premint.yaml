@@ -27,11 +27,14 @@ sources:
   url: https://www.chaincatcher.com/en/article/2076680
   tier: 3
   publisher: ChainCatcher
+  archive_url: https://web.archive.org/web/20260510065211/https://www.chaincatcher.com/en/article/2076680
 - title: CertiK PREMINT Incident Analysis
   url: https://www.certik.com/blog/premint-nft-incident-analysis
   tier: 2
   publisher: CertiK
+  archive_url: https://web.archive.org/web/20261217022418/https://www.certik.com/blog/premint-nft-incident-analysis
 - title: PREMINT Victim Reimbursement Report
   url: https://decrypt.co/105809/should-victims-of-nft-hacks-be-compensated-by-creators
   tier: 3
   publisher: Decrypt
+  archive_url: https://web.archive.org/web/20250915153139/https://decrypt.co/105809/should-victims-of-nft-hacks-be-compensated-by-creators

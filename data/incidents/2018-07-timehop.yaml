@@ -33,7 +33,9 @@ sources:
   url: https://techcrunch.com/2018/07/09/timehop-discloses-july-4-data-breach-affecting-21-million/
   tier: 3
   publisher: TechCrunch
+  archive_url: https://web.archive.org/web/20260907235538/https://techcrunch.com/2018/07/09/timehop-discloses-july-4-data-breach-affecting-21-million/
 - title: Timehop Security Incident Report
   url: https://www.timehop.com/security
   tier: 1
   publisher: Timehop
+  archive_url: https://web.archive.org/web/20261222115555/https://www.timehop.com/security

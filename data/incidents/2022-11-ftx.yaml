@@ -30,15 +30,19 @@ sources:
   url: https://www.breaches.cloud/incidents/ftx/
   tier: 2
   publisher: breaches.cloud
+  archive_url: https://web.archive.org/web/20260613001603/https://www.breaches.cloud/incidents/ftx/
 - title: FTX Bankruptcy Docket and Interim Reports Portal
   url: https://restructuring.ra.kroll.com/FTX/
   tier: 1
   publisher: Kroll Restructuring Administration
+  archive_url: https://web.archive.org/web/20261013013853/https://restructuring.ra.kroll.com/FTX/
 - title: Cloud Security Alliance Analysis of FTX Hack
   url: https://cloudsecurityalliance.org/blog/2025/09/02/a-successful-sim-swap-attack-unpacking-the-2022-ftx-hack
   tier: 2
   publisher: Cloud Security Alliance
+  archive_url: https://web.archive.org/web/20261001231242/https://cloudsecurityalliance.org/blog/2025/09/02/a-successful-sim-swap-attack-unpacking-the-2022-ftx-hack
 - title: Federal Indictment Links SIM-Swapping Ring to FTX Hack
   url: https://krebsonsecurity.com/2024/02/arrests-in-400m-sim-swap-tied-to-heist-at-ftx/
   tier: 3
   publisher: Krebs on Security
+  archive_url: https://web.archive.org/web/20261121053346/https://krebsonsecurity.com/2024/02/arrests-in-400m-sim-swap-tied-to-heist-at-ftx/

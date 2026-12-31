@@ -34,7 +34,9 @@ sources:
   url: https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/
   tier: 1
   publisher: ScyllaDB
+  archive_url: https://web.archive.org/web/20261224081547/https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/
 - title: NebuSec Research
   url: https://nebusec.ai/research/scylladb-security-incident/
   tier: 2
   publisher: NebuSec
+  archive_url: https://web.archive.org/web/20261224081417/https://nebusec.ai/research/scylladb-security-incident/

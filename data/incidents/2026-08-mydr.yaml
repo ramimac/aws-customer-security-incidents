@@ -24,6 +24,7 @@ sources:
   url: https://therecord.media/poland-probes-mydr-healthcare-software-breach
   tier: 3
   publisher: The Record
+  archive_url: https://web.archive.org/web/20261114150810/https://therecord.media/poland-probes-mydr-healthcare-software-breach
 - title: GovInfoSecurity
   url: https://www.govinfosecurity.com/hack-on-med-software-firm-hits-half-polands-population-a-32580
   tier: 3
@@ -32,7 +33,9 @@ sources:
   url: https://uodo.gov.pl/pl/138/4538
   tier: 1
   publisher: UODO
+  archive_url: https://web.archive.org/web/20261109053511/https://uodo.gov.pl/pl/138/4538
 - title: UODO Q&A on MyDr Security Incident
   url: https://uodo.gov.pl/pl/615/4550
   tier: 1
   publisher: UODO
+  archive_url: https://web.archive.org/web/20261012160728/https://uodo.gov.pl/pl/615/4550

@@ -31,11 +31,14 @@ sources:
   url: https://krebsonsecurity.com/2024/04/why-cisa-is-warning-cisos-about-a-breach-at-sisense/
   tier: 3
   publisher: KrebsOnSecurity
+  archive_url: https://web.archive.org/web/20261224021707/https://krebsonsecurity.com/2024/04/why-cisa-is-warning-cisos-about-a-breach-at-sisense/
 - title: 'CISA Alert: Compromise of Sisense Customer Data'
   url: https://www.cisa.gov/news-events/alerts/2024/04/11/compromise-sisense-customer-data
   tier: 1
   publisher: CISA
+  archive_url: https://web.archive.org/web/20261224021707/https://www.cisa.gov/news-events/alerts/2024/04/11/compromise-sisense-customer-data
 - title: Sisense Official Security Incident Update
   url: https://www.sisense.com/blog/more-on-the-april-2024-security-incident/
   tier: 1
   publisher: Sisense
+  archive_url: https://web.archive.org/web/20260515164353/https://www.sisense.com/blog/more-on-the-april-2024-security-incident/

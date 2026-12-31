@@ -27,6 +27,7 @@ mitre_attack:
 - T1496.004
 sources:
 - title: New Phone, Who Dis? How Cloud Environments Are Exploited for Smishing Campaigns
-  url: https://permiso.io/blog/s/smishing-attack-on-aws-sms
+  url: https://permiso.io/blog/s/smishing-attack-on-aws-sms-new-phone-who-dis/
   tier: 2
   publisher: Permiso
+  archive_url: https://web.archive.org/web/20261105053601/https://permiso.io/blog/s/smishing-attack-on-aws-sms-new-phone-who-dis/

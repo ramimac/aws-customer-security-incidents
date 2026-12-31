@@ -34,7 +34,9 @@ sources:
   url: https://www.justice.gov/usao-ndca/pr/san-jose-man-sentenced-two-years-imprisonment-damaging-cisco-s-network
   tier: 1
   publisher: U.S. Department of Justice
+  archive_url: https://web.archive.org/web/20260915131814/https://www.justice.gov/usao-ndca/pr/san-jose-man-sentenced-two-years-imprisonment-damaging-cisco-s-network
 - title: DOJ Guilty Plea Press Release
   url: https://www.justice.gov/usao-ndca/pr/san-jose-man-pleads-guilty-damaging-cisco-s-network
   tier: 1
   publisher: U.S. Department of Justice
+  archive_url: https://web.archive.org/web/20261121075214/https://www.justice.gov/usao-ndca/pr/san-jose-man-pleads-guilty-damaging-cisco-s-network

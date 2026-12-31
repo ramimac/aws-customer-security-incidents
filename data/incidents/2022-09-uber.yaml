@@ -31,11 +31,14 @@ sources:
   url: https://www.uber.com/newsroom/security-update/
   tier: 1
   publisher: Uber
+  archive_url: https://web.archive.org/web/20260304000835/https://www.uber.com/newsroom/security-update
 - title: City of London Police Lapsus$ Hospital Order Release
   url: https://www.cityoflondon.police.uk/news/city-of-london/news/2023/december/city-of-london-police-urge-parents-to-be-aware-of-their-childrens-internet-usage-after-teenager-hackers-sentenced/
   tier: 1
   publisher: City of London Police
+  archive_url: https://web.archive.org/web/20261214131521/https://www.cityoflondon.police.uk/news/city-of-london/news/2023/december/city-of-london-police-urge-parents-to-be-aware-of-their-childrens-internet-usage-after-teenager-hackers-sentenced/
 - title: Lapsus$ Member Resentenced to Seven Years
   url: https://therecord.media/gta-vi-hacker-arion-kurtaj-released-on-license
   tier: 3
   publisher: The Record
+  archive_url: https://web.archive.org/web/20261209185034/https://therecord.media/gta-vi-hacker-arion-kurtaj-released-on-license

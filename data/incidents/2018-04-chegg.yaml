@@ -29,7 +29,9 @@ sources:
   url: https://www.ftc.gov/system/files/ftc_gov/pdf/2023151-Chegg-Complaint.pdf
   tier: 1
   publisher: Federal Trade Commission
+  archive_url: https://web.archive.org/web/20260529134729/https://www.ftc.gov/system/files/ftc_gov/pdf/2023151-Chegg-Complaint.pdf
 - title: SEC Form 8-K (September 25, 2018)
   url: https://www.sec.gov/Archives/edgar/data/1364954/000136495418000187/cyrus.htm
   tier: 1
   publisher: SEC
+  archive_url: https://web.archive.org/web/20260922101951/https://www.sec.gov/Archives/edgar/data/1364954/000136495418000187/cyrus.htm

@@ -37,11 +37,14 @@ sources:
   url: https://www.sysdig.com/blog/marimo-oss-python-notebook-rce-from-disclosure-to-exploitation-in-under-10-hours
   tier: 2
   publisher: Sysdig
+  archive_url: https://web.archive.org/web/20261209105947/https://www.sysdig.com/blog/marimo-oss-python-notebook-rce-from-disclosure-to-exploitation-in-under-10-hours
 - title: AI Agent 4-Pivot Intrusion
   url: https://webflow.sysdig.com/blog/ai-agent-at-the-wheel-how-an-attacker-used-llms-to-move-from-a-cve-to-an-internal-database-in-4-pivots
   tier: 2
   publisher: Sysdig
+  archive_url: https://web.archive.org/web/20260919144510/https://webflow.sysdig.com/blog/ai-agent-at-the-wheel-how-an-attacker-used-llms-to-move-from-a-cve-to-an-internal-database-in-4-pivots
 - title: 8-Second Python Exploit
   url: https://www.sysdig.com/blog/machine-speed-hold-the-ai-hand-rolled-marimo-cve-2026-39987-exploit
   tier: 2
   publisher: Sysdig
+  archive_url: https://web.archive.org/web/20261129054036/https://www.sysdig.com/blog/machine-speed-hold-the-ai-hand-rolled-marimo-cve-2026-39987-exploit

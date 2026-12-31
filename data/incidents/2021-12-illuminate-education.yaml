@@ -37,15 +37,19 @@ sources:
   url: https://www.ftc.gov/news-events/news/press-releases/2025/12/ftc-takes-action-against-education-technology-provider-failing-secure-students-personal-data
   tier: 1
   publisher: Federal Trade Commission
+  archive_url: https://web.archive.org/web/20261214155847/https://www.ftc.gov/news-events/news/press-releases/2025/12/ftc-takes-action-against-education-technology-provider-failing-secure-students-personal-data
 - title: California AG $5.1M Multistate Settlement
   url: https://oag.ca.gov/news/press-releases/attorney-general-bonta-joins-states-securing-51-million-settlements-education
   tier: 1
   publisher: California Attorney General
+  archive_url: https://web.archive.org/web/20260731081222/https://oag.ca.gov/news/press-releases/attorney-general-bonta-joins-states-securing-51-million-settlements-education
 - title: New York AG $5.1M Multistate Settlement
   url: https://ag.ny.gov/sites/default/files/settlements-agreements/illuminate-education-inc-assurance-of-discontinuance-2025.pdf
   tier: 1
   publisher: New York Attorney General
+  archive_url: https://web.archive.org/web/20260122131346/https://ag.ny.gov/sites/default/files/settlements-agreements/illuminate-education-inc-assurance-of-discontinuance-2025.pdf
 - title: Connecticut AG $5.1M Multistate Settlement
   url: https://portal.ct.gov/ag/press-releases/2025-press-releases/attorney-general-tong-enters-into-settlement-in-first-action-under-student-data-privacy-law
   tier: 1
   publisher: Connecticut Attorney General
+  archive_url: https://web.archive.org/web/20261116210824/https://portal.ct.gov/ag/press-releases/2025-press-releases/attorney-general-tong-enters-into-settlement-in-first-action-under-student-data-privacy-law

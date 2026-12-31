@@ -31,15 +31,19 @@ sources:
   url: https://www.beyondtrust.com/remote-support-saas-service-security-investigation
   tier: 1
   publisher: BeyondTrust
+  archive_url: https://web.archive.org/web/20261203073210/https://www.beyondtrust.com/remote-support-saas-service-security-investigation
 - title: BeyondTrust Security Advisory BT24-10
   url: https://www.beyondtrust.com/trust-center/security-advisories/bt24-10
   tier: 1
   publisher: BeyondTrust
+  archive_url: https://web.archive.org/web/20261211212552/https://www.beyondtrust.com/trust-center/security-advisories/bt24-10
 - title: CISA KEV Advisory for CVE-2024-12356
   url: https://www.cisa.gov/news-events/alerts/2024/12/19/cisa-adds-one-known-exploited-vulnerability-catalog
   tier: 1
   publisher: CISA
+  archive_url: https://web.archive.org/web/20260115081741/https://www.cisa.gov/news-events/alerts/2024/12/19/cisa-adds-one-known-exploited-vulnerability-catalog
 - title: Microsoft Threat Intelligence Analysis of Silk Typhoon
   url: https://www.microsoft.com/en-us/security/blog/2025/03/05/silk-typhoon-targeting-it-supply-chain/
   tier: 2
   publisher: Microsoft Threat Intelligence
+  archive_url: https://web.archive.org/web/20261213180320/https://www.microsoft.com/en-us/security/blog/2025/03/05/silk-typhoon-targeting-it-supply-chain/

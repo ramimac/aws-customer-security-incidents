@@ -30,15 +30,18 @@ sources:
   url: https://maia.crimew.gay/posts/how-to-hack-an-airline/
   tier: 2
   publisher: maia arson crimew
+  archive_url: https://web.archive.org/web/20261215215906/https://maia.crimew.gay/posts/how-to-hack-an-airline/
 - title: U.S. airline accidentally exposes ‘No Fly List’ on unsecured server
-  url: https://www.dailydot.com/debug/no-fly-list-us-tsa-unprotected-server-commuteair/
+  url: https://web.archive.org/web/20260727053338/https://dailydot.com/debug/no-fly-list-us-tsa-unprotected-server-commuteair
   tier: 3
   publisher: The Daily Dot
 - title: 'breaches.cloud Technical Summary: CommuteAir'
   url: https://www.breaches.cloud/incidents/commuteair/
   tier: 2
   publisher: breaches.cloud
+  archive_url: https://web.archive.org/web/20250814090325/https://www.breaches.cloud/incidents/commuteair/
 - title: TSA No-Fly List Leaked on Hacking Forum After CommuteAir Exposure
   url: https://www.bleepingcomputer.com/news/security/us-no-fly-list-shared-on-a-hacking-forum-government-investigating/
   tier: 3
   publisher: BleepingComputer
+  archive_url: https://web.archive.org/web/20260824062228/https://www.bleepingcomputer.com/news/security/us-no-fly-list-shared-on-a-hacking-forum-government-investigating/

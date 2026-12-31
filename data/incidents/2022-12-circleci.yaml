@@ -32,15 +32,19 @@ sources:
   url: https://circleci.com/blog/january-4-2023-security-alert/
   tier: 1
   publisher: CircleCI
+  archive_url: https://web.archive.org/web/20261223102707/https://circleci.com/blog/january-4-2023-security-alert/
 - title: CircleCI Jan 4, 2023 Security Incident Report
   url: https://circleci.com/blog/jan-4-2023-incident-report/
   tier: 1
   publisher: CircleCI
+  archive_url: https://web.archive.org/web/20261205142822/https://circleci.com/blog/jan-4-2023-incident-report/
 - title: Wiz Analysis of the CircleCI Breach
   url: https://threats.wiz.io/all-incidents/circleci-incident
   tier: 2
   publisher: Wiz
+  archive_url: https://web.archive.org/web/20260614003755/https://threats.wiz.io/all-incidents/circleci-incident
 - title: Palo Alto Networks Guidance on CircleCI Incident
   url: https://www.paloaltonetworks.com/blog/cloud-security/circleci-platform-query-credentials/
   tier: 2
   publisher: Palo Alto Networks
+  archive_url: https://web.archive.org/web/20260515203246/https://www.paloaltonetworks.com/blog/cloud-security/circleci-platform-query-credentials/

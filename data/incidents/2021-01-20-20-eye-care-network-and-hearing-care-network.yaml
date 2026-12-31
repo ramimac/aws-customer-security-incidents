@@ -25,10 +25,12 @@ sources:
   url: https://www.databreaches.net/20-20-eye-care-network-and-hearing-care-network-notify-3253822-health-plan-members-of-breach-that-deleted-contents-of-aws-buckets/
   tier: 3
   publisher: DataBreaches.net
+  archive_url: https://web.archive.org/web/20231004103800/https://www.databreaches.net/20-20-eye-care-network-and-hearing-care-network-notify-3253822-health-plan-members-of-breach-that-deleted-contents-of-aws-buckets/
 - title: California AG Data Breach Notification Filing
   url: https://oag.ca.gov/ecrime/databreach/reports/sb24-541414
   tier: 1
   publisher: California Office of the Attorney General
+  archive_url: https://web.archive.org/web/20261103123132/https://oag.ca.gov/ecrime/databreach/reports/sb24-541414
 - title: Desue v. 20/20 Eye Care Network Settlement Approval Order
   url: https://law.justia.com/cases/federal/district-courts/florida/flsdce/0:2021cv61275/594926/100/
   tier: 1

@@ -32,6 +32,7 @@ sources:
   tier: 2
   publisher: RiskIQ
 - title: CyberScoop
-  url: https://cyberscoop.com/magecart-amazon-s3-buckets-riskiq/
+  url: https://cyberscoop.com/magecart-misconfigured-s3-buckets-riskiq/
   tier: 3
   publisher: CyberScoop
+  archive_url: https://web.archive.org/web/20260606224926/https://cyberscoop.com/magecart-misconfigured-s3-buckets-riskiq/

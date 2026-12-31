@@ -30,7 +30,9 @@ sources:
   url: https://www.reuters.com/article/uk-uber-tech-lyft-hacking-exclusive/exclusive-in-lawsuit-over-hacking-uber-probes-ip-address-assigned-to-lyft-exec-sources-idUKKCN0S20D020151008
   tier: 3
   publisher: Reuters
+  archive_url: https://web.archive.org/web/20230330193705/https://www.reuters.com/article/uk-uber-tech-lyft-hacking-exclusive/exclusive-in-lawsuit-over-hacking-uber-probes-ip-address-assigned-to-lyft-exec-sources-idUKKCN0S20D020151008
 - title: A blameless post-mortem of USA v. Joseph Sullivan
   url: https://magoo.medium.com/a-blameless-post-mortem-of-usa-v-joseph-sullivan-a137162f7fc9
   tier: 2
   publisher: Ryan McGeehan (Medium)
+  archive_url: https://web.archive.org/web/20221211233921/https://magoo.medium.com/a-blameless-post-mortem-of-usa-v-joseph-sullivan-a137162f7fc9

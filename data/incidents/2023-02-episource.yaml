@@ -17,11 +17,14 @@ sources:
   url: https://www.hipaajournal.com/episource-data-breach/
   tier: 3
   publisher: The HIPAA Journal
+  archive_url: https://web.archive.org/web/20260917004031/https://www.hipaajournal.com/episource-data-breach/
 - title: California AG Data Breach Notification (Feb 2023 AWS Incident)
   url: https://oag.ca.gov/system/files/EpiSource%20Notice%20Letter%20%285.27.23%29.pdf
   tier: 1
   publisher: California Office of the Attorney General
+  archive_url: https://web.archive.org/web/20260405202339/https://oag.ca.gov/system/files/EpiSource%20Notice%20Letter%20%285.27.23%29.pdf
 - title: HIPAA Journal Report on Feb 2023 Episource AWS Breach
   url: https://www.hipaajournal.com/great-valley-cardiology-181700-data-breach/
   tier: 3
   publisher: The HIPAA Journal
+  archive_url: https://web.archive.org/web/20230621171317/https://www.hipaajournal.com/great-valley-cardiology-181700-data-breach/

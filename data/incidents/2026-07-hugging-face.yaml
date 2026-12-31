@@ -41,6 +41,7 @@ sources:
   url: https://huggingface.co/blog/agent-intrusion-technical-timeline
   tier: 1
   publisher: Hugging Face
+  archive_url: https://web.archive.org/web/20261229145042/https://huggingface.co/blog/agent-intrusion-technical-timeline
 - title: Security Incident Disclosure - July 2026
   url: https://huggingface.co/blog/security-incident-july-2026
   tier: 1
