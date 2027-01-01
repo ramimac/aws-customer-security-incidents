@@ -21,6 +21,7 @@ sources:
   url: https://www.bleepingcomputer.com/news/security/coffee-meets-bagel-says-recent-outage-caused-by-destructive-cyberattack/
   tier: 3
   publisher: BleepingComputer
+  archive_url: https://web.archive.org/web/20261201213708/https://www.bleepingcomputer.com/news/security/coffee-meets-bagel-says-recent-outage-caused-by-destructive-cyberattack/
 - title: Washington AG Data Breach Notification
   url: https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA26672.pdf
   tier: 1
